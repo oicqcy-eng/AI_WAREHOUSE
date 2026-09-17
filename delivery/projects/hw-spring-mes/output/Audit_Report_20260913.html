@@ -1,0 +1,2230 @@
+<h1 id="ai-warehouse-repository-architecture-audit-report">AI-WAREHOUSE
+Repository Architecture Audit Report</h1>
+<p><strong>Audit Date</strong>: 2026-09-13<br />
+<strong>Scope</strong>: Full repository (Git history + code + config +
+knowledge system)<br />
+<strong>Principle</strong>: Observe first, judge second; evidence first,
+conclusion second; no modifications in this round.</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This warehouse has completed its <strong>0-to-1 phase</strong>
+(foundation + core capabilities). The current maturity score is
+<strong>3.5/5</strong>. Key achievements: worklog schema unification,
+skill system establishment, HWIT generator real-data reading. Key debts:
+tmp/ directory accumulation (10,987 files), dual skill storage,
+file_index numbering confusion.</p>
+<p><strong>Top 3 Issues</strong>: 1. tmp/ 10,987 uncleaned files -
+technical debt affecting search and maintenance 2. Skills dual storage -
+skills/ and .claude/skills/ duplicates, double maintenance cost 3.
+file_index numbering chaos - 5 independent files sharing F-xxx
+namespace</p>
+<p><strong>Top 3 Recommendations</strong>: 1. Clean tmp/ + unify skills
+storage (low risk, high reward, complete this week) 2. Governance
+file_index numbering (medium risk, prevent future confusion) 3. Complete
+weekly report workflow documentation (already done in this session)</p>
+<p><strong>Should NOT do</strong>: Vector DB, directory restructuring,
+over-automation</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li>Repository Evolution Timeline</li>
+<li>Current Repository Overview</li>
+<li>Architecture Reasonableness Audit</li>
+<li>Function and Capability Inventory</li>
+<li>Data and Contract Audit</li>
+<li>Code and Engineering Quality</li>
+<li>Knowledge/Skill/Agent System Audit</li>
+<li>Automation and Intelligence Level</li>
+<li>Security and Risk Audit</li>
+<li>Defect List</li>
+<li>Optimization Roadmap</li>
+<li>Final Conclusion Appendix: Current vs Target State Comparison</li>
+</ol>
+<hr />
+<h2 id="repository-evolution-timeline">1. Repository Evolution
+Timeline</h2>
+<h3 id="phase-division-based-on-git-commits">1.1 Phase Division (Based
+on Git Commits)</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 15%" />
+<col style="width: 23%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Time</th>
+<th>Commits</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V1 Initialization</strong></td>
+<td>2026-07-24 ~ 07-28</td>
+<td>8</td>
+<td>Warehouse skeleton, 7-layer directory definition</td>
+</tr>
+<tr>
+<td><strong>V2 Structure Reorganization</strong></td>
+<td>2026-07-24</td>
+<td>4</td>
+<td>Function module to Layer dependency, two refactors</td>
+</tr>
+<tr>
+<td><strong>V3 Content Filling</strong></td>
+<td>2026-08-01 ~ 08-31</td>
+<td>~200</td>
+<td>Knowledge cards, tool chain construction, worklog localization</td>
+</tr>
+<tr>
+<td><strong>V4 Specification Finalization</strong></td>
+<td>2026-09-01 ~ present</td>
+<td>23</td>
+<td>Schema contract, Skill system, HWIT generator</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Statistics</strong>: 344 commits, 2026-07 (8), 2026-08
+(313), 2026-09 (23).</p>
+<h3 id="key-milestones">1.2 Key Milestones</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 22%" />
+<col style="width: 20%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Event</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-07-24</td>
+<td><code>860e27a</code></td>
+<td>Initialize AI-WAREHOUSE</td>
+<td>Warehouse creation</td>
+</tr>
+<tr>
+<td>2026-08-09</td>
+<td><code>c926d8b</code></td>
+<td>Localization specification finalization</td>
+<td>worklog/ becomes authoritative data source</td>
+</tr>
+<tr>
+<td>2026-08-14</td>
+<td><code>4fcaf95</code></td>
+<td>Archive ownership iron rule</td>
+<td>Ask when unsure, do not guess</td>
+</tr>
+<tr>
+<td>2026-09-03</td>
+<td>Skill mounting</td>
+<td>Skills mirror to .claude/skills/</td>
+<td>Three skills officially active</td>
+</tr>
+<tr>
+<td>2026-09-05</td>
+<td>Worklog tool self-description</td>
+<td>worklog-schema.js becomes unique enum source</td>
+<td>Contract landing</td>
+</tr>
+<tr>
+<td>2026-09-12</td>
+<td>HWIT rewriter</td>
+<td>Real worklog reading, priority anchoring</td>
+<td>This session</td>
+</tr>
+</tbody>
+</table>
+<h3 id="evolution-characteristics">1.3 Evolution Characteristics</h3>
+<ol type="1">
+<li><strong>Slow start, fast middle</strong>: July 8, August 313,
+September 23 (current)</li>
+<li><strong>Top-down design</strong>: CLAUDE.md directory structure
+first, then content filling</li>
+<li><strong>Contract-driven evolution</strong>: Post mid-August
+gradually formed Schema -&gt; Validation -&gt; Document reference
+chain</li>
+<li><strong>Localization transformation</strong>: August-September
+migration from Feishu bitable to local JSON</li>
+</ol>
+<h3 id="abandoned-but-residual-historical-solutions">1.4 Abandoned but
+Residual Historical Solutions</h3>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 23%" />
+<col style="width: 31%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>Abandoned Solution</th>
+<th>Abandon Time</th>
+<th>Residual Location</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feishu bitable direct write</td>
+<td>2026-08-09</td>
+<td>config/feishu-tables.json active=local</td>
+<td>Archived as read-only</td>
+</tr>
+<tr>
+<td>weekly-extract.js (CSV pre-grouping)</td>
+<td>2026-09-11</td>
+<td>Deleted</td>
+<td>Cleaned</td>
+</tr>
+<tr>
+<td>Project-level file_index.md (empty shell)</td>
+<td>2026-09-12</td>
+<td>Deleted</td>
+<td>Cleaned</td>
+</tr>
+<tr>
+<td>K-015/K-017 (excessive sedimentation)</td>
+<td>2026-09-12</td>
+<td>Knowledge cards deleted, logs recorded</td>
+<td>Reversed</td>
+</tr>
+<tr>
+<td>Model config project-level storage</td>
+<td>2026-08-29 rollback</td>
+<td>settings.json restored to user-level</td>
+<td>Rolled back</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="current-repository-overview">2. Current Repository Overview</h2>
+<h3 id="directory-structure-core">2.1 Directory Structure (Core)</h3>
+<pre><code>AI-WAREHOUSE/
+├── .claude/                          # Claude Code configuration (core)
+│   ├── skills/                       # Custom Skills (5, actually effective)
+│   │   ├── archive-learning/         # Inbox archival learning
+│   │   ├── delivery-review/          # Delivery review
+│   │   ├── report-board/             # Control wind report board
+│   │   ├── defuddle/                 # Web page cleaning (newly installed)
+│   │   └── book-to-skill/            # Document to Skill (newly installed)
+│   ├── hooks/                        # Session log hooks
+│   └── settings.json                 # Hook configuration
+│
+├── agent/                            # Agent business layer (core runtime)
+│   ├── mes-report-agent/             # Report Agent (worklog/weekly report/HWIT)
+│   │   ├── tools/                    # 9 tool scripts
+│   │   ├── data/worklog/             # Authoritative data source
+│   │   ├── prompt/                   # Weekly report generation prompt
+│   │   ├── workflow/                 # Workflow definition
+│   │   ├── runbooks/                 # Tool usage manuals
+│   │   └── config/                   # Original templates
+│   ├── mes-implement-expert/         # MES implementation expert (main Agent)
+│   │   ├── data/                     # Asset library
+│   │   └── config/                   # Database connection config
+│   ├── industrial-consultant/        # Industrial consulting Agent (empty shell)
+│   └── _shared/                      # Shared assets
+│
+├── delivery/                         # Customer delivery layer
+│   ├── inbox/                        # Input window (original materials)
+│   └── projects/hw-spring-mes/       # Huawei project delivery
+│       ├── input/                    # Input materials (by factory)
+│       ├── knowledge/                # Project knowledge (cleaned)
+│       └── output/                   # Deliverables (gitignore excluded)
+│
+├── knowledge-index.json              # Knowledge retrieval index (v2.0)
+├── memory/                           # Memory system (16 entries)
+├── skills/                           # Skills mirror (duplicate of .claude/skills)
+├── docs/                             # Specification documents
+└── tmp/                              # Temporary files (10,987 need cleanup)</code></pre>
+<h3 id="core-file-statistics">2.2 Core File Statistics</h3>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 34%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>File Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent tools</td>
+<td>9</td>
+<td>export-range, generate-hwit, worklog-append, etc.</td>
+</tr>
+<tr>
+<td>Custom Skills</td>
+<td>5</td>
+<td>archive-learning, delivery-review, report-board, defuddle,
+book-to-skill</td>
+</tr>
+<tr>
+<td>System built-in Skills</td>
+<td>16</td>
+<td>dataviz, artifact-design, code-review, etc.</td>
+</tr>
+<tr>
+<td>Knowledge cards</td>
+<td>17</td>
+<td>K-001~K-017 (facility level)</td>
+</tr>
+<tr>
+<td>Memory entries</td>
+<td>16</td>
+<td>memory/*.md</td>
+</tr>
+<tr>
+<td>Work logs</td>
+<td>~500</td>
+<td>data/worklog/logs/2026-0{7,8,9}.json</td>
+</tr>
+<tr>
+<td>Task pool</td>
+<td>220</td>
+<td>data/worklog/task-pool.json</td>
+</tr>
+</tbody>
+</table>
+<h3 id="responsibility-classification">2.3 Responsibility
+Classification</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 33%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core capabilities</strong></td>
+<td>worklog CRUD, weekly report generation, HWIT generation, knowledge
+archiving, delivery review</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td><strong>Auxiliary capabilities</strong></td>
+<td>Dashboard generation, DOCX export, knowledge base retrieval</td>
+<td>Available</td>
+</tr>
+<tr>
+<td><strong>Semi-finished</strong></td>
+<td>defuddle (web cleaning), book-to-skill (document to Skill)</td>
+<td>Missing SKILL.md</td>
+</tr>
+<tr>
+<td><strong>Historical legacy</strong></td>
+<td>skills/ root mirror, tmp/ 10,987 files, BUILDING.md 1.2MB</td>
+<td>Need governance</td>
+</tr>
+<tr>
+<td><strong>Empty shell directories</strong></td>
+<td>base/manufacturing/operations/ai/shared/cicd/environments</td>
+<td>Blueprint not built</td>
+</tr>
+<tr>
+<td><strong>Unused capabilities</strong></td>
+<td>industrial-consultant Agent</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="architecture-reasonableness-audit">3. Architecture
+Reasonableness Audit</h2>
+<h3 id="layer-rationality">3.1 Layer Rationality</h3>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 35%" />
+<col style="width: 28%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Design Positioning</th>
+<th>Actual Status</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundation (base/)</td>
+<td>system/master-data/barcode</td>
+<td>Empty directories</td>
+<td>Placeholder</td>
+</tr>
+<tr>
+<td>Manufacturing (manufacturing/)</td>
+<td>11 sub-modules</td>
+<td>Empty directories</td>
+<td>Placeholder</td>
+</tr>
+<tr>
+<td>Operations (operations/)</td>
+<td>kanban/reporting/document</td>
+<td>Partial content</td>
+<td>Partially built</td>
+</tr>
+<tr>
+<td>AI (ai/)</td>
+<td>serving/gpu/vector-db</td>
+<td>Empty directories</td>
+<td>Placeholder</td>
+</tr>
+<tr>
+<td><strong>Agent (agent/)</strong></td>
+<td>3 Agents + _shared</td>
+<td><strong>Core runtime layer</strong></td>
+<td>Core</td>
+</tr>
+<tr>
+<td><strong>Delivery (delivery/)</strong></td>
+<td>inbox + projects/</td>
+<td><strong>Core runtime layer</strong></td>
+<td>Core</td>
+</tr>
+<tr>
+<td>Shared (shared/)</td>
+<td>database/gateway/monitoring</td>
+<td>Empty directories</td>
+<td>Placeholder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion</strong>: Architecture design outpaces actual
+content. Current runtime layers are only agent/ + delivery/, remaining 5
+layers are “blueprints”. This is reasonable–skeleton first, then
+content–but need to clarify which are “built” vs “planned”.</p>
+<h3 id="dependency-direction">3.2 Dependency Direction</h3>
+<pre><code>Correct direction:
+  memory/ -&gt; affects all Agent behavior (auto-memory mechanism)
+  worklog-schema.js -&gt; worklog-append.js + worklog-server.js (unique source)
+  data/worklog/ -&gt; export-range.js + generate-dashboard.js + generate-hwit.js
+  delivery/projects/*/knowledge/ -&gt; project knowledge sedimentation
+
+Potential issues:
+  tmp/ (10,987 files) -&gt; no cleanup mechanism, continuous growth
+  skills/ &lt;-&gt; .claude/skills/ -&gt; bidirectional mirror dependency, manual sync
+  BUILDING.md (1.2MB) -&gt; auto session log accumulation, no archival mechanism</code></pre>
+<h3 id="cycle-dependency-check">3.3 Cycle Dependency Check</h3>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 24%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check Item</th>
+<th>Result</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worklog-schema.js require cycle</td>
+<td>None</td>
+<td>Designed as leaf module, does not require any warehouse modules</td>
+</tr>
+<tr>
+<td>worklog-append &lt;-&gt; worklog-server</td>
+<td>None</td>
+<td>server calls append, no reverse dependency</td>
+</tr>
+<tr>
+<td>Skills mirror sync</td>
+<td>Weak coupling</td>
+<td>skills/ -&gt; .claude/skills/ one-way copy, but depends on
+manual</td>
+</tr>
+<tr>
+<td>knowledge-index &lt;-&gt; knowledge_cards</td>
+<td>No cycle</td>
+<td>index is read-only index, cards are write targets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boundary-clarity">3.4 Boundary Clarity</h3>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Clarity</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data vs Knowledge vs Tool</td>
+<td>Clear</td>
+<td>data/worklog/ (data) &lt;-&gt; knowledge/ (knowledge) &lt;-&gt;
+tools/ (tools)</td>
+</tr>
+<tr>
+<td>Agent vs Delivery</td>
+<td>Clear</td>
+<td>agent/ (processing capability) -&gt; delivery/ (delivery
+artifacts)</td>
+</tr>
+<tr>
+<td>Inbox vs Input</td>
+<td>Clear</td>
+<td>inbox/ (temporary input) -&gt; input/ (formal archive)</td>
+</tr>
+<tr>
+<td>Output vs Raw</td>
+<td>Clear</td>
+<td>output/ (gitignore excluded)/ raw/ (customer originals)</td>
+</tr>
+<tr>
+<td>Skills mirror</td>
+<td>Blurry</td>
+<td>skills/ and .claude/skills/ same content but different paths</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration-vs-code-separation">3.5 Configuration vs Code
+Separation</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Config Type</th>
+<th>Location</th>
+<th>Git Status</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model config</td>
+<td>.claude/settings.json</td>
+<td>Committed</td>
+<td>BASE_URL + model name</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>.claude/settings.local.json</td>
+<td>gitignore</td>
+<td>Not in repo</td>
+</tr>
+<tr>
+<td>DB credentials</td>
+<td>agent/mes-implement-expert/config/db.local.json</td>
+<td>gitignore</td>
+<td>Not in repo, but plaintext passwords</td>
+</tr>
+<tr>
+<td>Enum contract</td>
+<td>agent/mes-report-agent/tools/worklog-schema.js</td>
+<td>Committed</td>
+<td>Unique source</td>
+</tr>
+<tr>
+<td>Tool config</td>
+<td>Inline constants in tools</td>
+<td>Committed</td>
+<td>Reasonable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="prompt-version-management">3.6 Prompt Version Management</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 21%" />
+<col style="width: 36%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Location</th>
+<th>Version Control</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly report generation</td>
+<td>prompt/weekly-report-v1.md</td>
+<td>Git managed</td>
+<td>Has V1 marker</td>
+</tr>
+<tr>
+<td>HWIT rules</td>
+<td>runbooks/hwit-工单表生成.md</td>
+<td>Git managed</td>
+<td>Has date marker</td>
+</tr>
+<tr>
+<td>Report structure spec</td>
+<td>data/report-bitable-spec.md</td>
+<td>Git managed</td>
+<td>Has v2.0 marker</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion</strong>: Prompts have version management
+capability, controlled by filename + in-file markers.</p>
+<h3 id="knowledge-lifecycle">3.7 Knowledge Lifecycle</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Status</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creation</td>
+<td>archive-learning skill trigger</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Indexing</td>
+<td>knowledge-index.json maintenance</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>search-knowledge.js support</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>No explicit expiration mechanism</td>
+<td>Needs improvement</td>
+</tr>
+<tr>
+<td>Archival</td>
+<td>No explicit abandonment process</td>
+<td>Needs improvement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tool-contract-check">3.8 Tool Contract Check</h3>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 24%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Input Contract</th>
+<th>Output Contract</th>
+<th>Error Handling</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>export-range.js</td>
+<td>Date range + optional params</td>
+<td>Structured text</td>
+<td>Yes</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>generate-hwit.js</td>
+<td>Date range + optional path</td>
+<td>xlsx file</td>
+<td>Yes</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>worklog-append.js</td>
+<td>JSON object</td>
+<td>_id + status</td>
+<td>Yes</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>md-to-docx.js</td>
+<td>md path + docx path</td>
+<td>docx file</td>
+<td>Simple</td>
+<td>Can improve</td>
+</tr>
+<tr>
+<td>search-knowledge.js</td>
+<td>Keywords + optional filter</td>
+<td>JSON/text</td>
+<td>Yes</td>
+<td>Good</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schemaenum-multi-source-check">3.9 Schema/Enum Multi-Source
+Check</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Data Type</th>
+<th>Source</th>
+<th>Copies</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worklog enum</td>
+<td>worklog-schema.js</td>
+<td>0</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>CAT dropdown options</td>
+<td>generate-hwit.js CAT_ROWS</td>
+<td>0</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>file_index numbering</td>
+<td>5 independent files</td>
+<td>5</td>
+<td>Medium (number collision)</td>
+</tr>
+<tr>
+<td>Knowledge card numbering</td>
+<td>knowledge_cards.md</td>
+<td>1</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="looks-standardized-but-actually-not-executed-rules">3.10 “Looks
+Standardized but Actually Not Executed” Rules</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 37%" />
+<col style="width: 28%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Definition Location</th>
+<th>Actual Status</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive iron rule (ask when unsure)</td>
+<td>CLAUDE.md + archive-learning</td>
+<td>Executed</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td>Knowledge vs Action分流</td>
+<td>archive-learning section 3</td>
+<td>Executed</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td>Binary originals not in repo</td>
+<td>.gitignore + archive-learning</td>
+<td>Executed</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td>Priority G column always empty</td>
+<td>hwit-工单表生成.md</td>
+<td>Executed (just fixed)</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td>Fact assertions no fallback</td>
+<td>bitable-missing-default-policy</td>
+<td>Executed</td>
+<td>No difference</td>
+</tr>
+<tr>
+<td><strong>file_index single source</strong></td>
+<td>CLAUDE.md</td>
+<td>5 independent files</td>
+<td>Has difference</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="function-and-capability-inventory">4. Function and Capability
+Inventory</h2>
+<h3 id="capability-map">4.1 Capability Map</h3>
+<pre><code>Input Layer                      Processing Layer                    Output Layer
+---------------------------------------------------------------------
+inbox file feed -&gt; archive-      worklog-append  -&gt; worklog/     Weekly report MD
+                   learning                  worklog-server       Weekly report DOCX
+                                                               HWIT Excel
+Image/screenshot -&gt; vision API   export-range     -&gt; AI polish   Dashboard HTML
+                   (direct recognition)               search-knowledge
+                                                               Knowledge retrieval
+Web link -&gt; defuddle(not integrated)                      
+                   semi-finished                        Delivery review report
+                                                                   (manual)</code></pre>
+<h3 id="capability-list">4.2 Capability List</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 28%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Component</th>
+<th>Closed?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Work log entry</strong></td>
+<td>worklog-append.js + worklog-schema.js + worklog-server.js</td>
+<td>Closed</td>
+<td>With enum validation, _id generation, task reference</td>
+</tr>
+<tr>
+<td><strong>Work log query</strong></td>
+<td>worklog-server.js + search-knowledge.js</td>
+<td>Closed</td>
+<td>HTTP API + CLI</td>
+</tr>
+<tr>
+<td><strong>Weekly report generation</strong></td>
+<td>export-range.js + prompt/weekly-report-v1.md + md-to-docx.js +
+report-board</td>
+<td>Closed</td>
+<td>Data extraction -&gt; Polish -&gt; Dual format output</td>
+</tr>
+<tr>
+<td><strong>HWIT work order</strong></td>
+<td>generate-hwit.js</td>
+<td>Closed</td>
+<td>Real worklog reading, 16 items/week auto output</td>
+</tr>
+<tr>
+<td><strong>Dashboard</strong></td>
+<td>generate-dashboard.js</td>
+<td>Closed</td>
+<td>ECharts, browser open</td>
+</tr>
+<tr>
+<td><strong>Knowledge archiving</strong></td>
+<td>archive-learning skill</td>
+<td>Closed</td>
+<td>Inbox -&gt; Ownership judgment -&gt; Knowledge card -&gt;
+file_index</td>
+</tr>
+<tr>
+<td><strong>Delivery review</strong></td>
+<td>delivery-review skill</td>
+<td>Closed</td>
+<td>Completeness + desensitization scan</td>
+</tr>
+<tr>
+<td><strong>Report format</strong></td>
+<td>report-board skill</td>
+<td>Closed</td>
+<td>Deep ink blue control wind HTML</td>
+</tr>
+<tr>
+<td><strong>Web page cleaning</strong></td>
+<td>defuddle (npm installed)</td>
+<td>Semi-finished</td>
+<td>Missing SKILL.md, not integrated</td>
+</tr>
+<tr>
+<td><strong>Document to Skill</strong></td>
+<td>book-to-skill (npm installed)</td>
+<td>Semi-finished</td>
+<td>Missing SKILL.md, not integrated</td>
+</tr>
+<tr>
+<td><strong>Chart visualization</strong></td>
+<td>dataviz skill (system built-in)</td>
+<td>Available</td>
+<td>Available but not used</td>
+</tr>
+<tr>
+<td><strong>Code review</strong></td>
+<td>code-review skill (system built-in)</td>
+<td>Available</td>
+<td>Available but not used in project</td>
+</tr>
+<tr>
+<td><strong>Image recognition</strong></td>
+<td>vision API + tmp/ocr.ps1</td>
+<td>Closed</td>
+<td>Direct paste or script</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capability-gaps">4.3 Capability Gaps</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 32%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web cleaning not integrated</td>
+<td>Customer sends links need manual copy content</td>
+<td>Supplement defuddle SKILL.md</td>
+</tr>
+<tr>
+<td>tmp/ no cleanup mechanism</td>
+<td>10,987 files occupy disk + search interference</td>
+<td>Add cleanup script, execute weekly</td>
+</tr>
+<tr>
+<td>Skills dual storage</td>
+<td>Maintenance cost doubles, sync omission risk</td>
+<td>Unify to .claude/skills/</td>
+</tr>
+<tr>
+<td>Automated review missing</td>
+<td>Delivery depends on manual</td>
+<td>delivery-review can be script-enhanced</td>
+</tr>
+<tr>
+<td>Knowledge no expiration mechanism</td>
+<td>Old knowledge may mislead</td>
+<td>Add lastUsed/expiration field</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="data-and-contract-audit">5. Data and Contract Audit</h2>
+<h3 id="schema-source-verification">5.1 Schema Source Verification</h3>
+<p><strong>Unique source</strong>:
+<code>agent/mes-report-agent/tools/worklog-schema.js</code></p>
+<p>Enum definition (verified no other copies via git grep): - projects:
+7 items
+(San-chang-xiao-huang/Yi-chang-da-huang/Er-chang-da-huang/Chongqing/LIMS/Wuxi-Zegen/Huawei-others)
+- resultTypes: 8 items (Problem closed/Plan confirmed/Config
+complete/Training complete/Data complete/Online verified/Risk
+exposed/Requirement confirmed) - priority: 4 items (P1/P2/P3/P4) -
+taskStatus: 4 items (Pending/In progress/Suspended/Closed) - sources: 6
+items (On-site feedback/System anomaly/User requirement/Meeting
+decision/Leader request/Audit requirement)</p>
+<p><strong>Reference verification</strong>: -
+<code>worklog-append.js</code> -&gt;
+<code>require('./worklog-schema.js')</code> -
+<code>worklog-server.js</code> -&gt;
+<code>require('./worklog-schema.js')</code> - <code>SCHEMA.md</code>
+-&gt; Only writes “N items + points to this file” -
+<code>worklog-local.md</code> -&gt; Only writes “N items” count</p>
+<p><strong>Conclusion</strong>: worklog Schema source is unified, no
+drift.</p>
+<h3 id="discovered-inconsistencies">5.2 Discovered Inconsistencies</h3>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 21%" />
+<col style="width: 24%" />
+<col style="width: 16%" />
+<col style="width: 8%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Location</th>
+<th>Rule Definition</th>
+<th>Actual Execution</th>
+<th>Difference</th>
+<th>Risk</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file_index.md x 5 copies</td>
+<td>CLAUDE.md implies single index</td>
+<td>5 independent files, numbering chaos</td>
+<td>F-001~F-012 exist in both project and facility levels</td>
+<td>Medium</td>
+<td>Merge or add prefix</td>
+</tr>
+<tr>
+<td>knowledge-index.json coverage</td>
+<td>Target 80%</td>
+<td>Current 44/54 (81.5%)</td>
+<td>Statistics: only “retrievable knowledge assets”, excluding
+raw/inbox/tmp</td>
+<td>Low</td>
+<td>Adjust description or ignore</td>
+</tr>
+<tr>
+<td>db.local.json</td>
+<td>.gitignore excluded</td>
+<td>Plaintext passwords in local config</td>
+<td>Not in repo, but need manual copy when changing computers</td>
+<td>Medium</td>
+<td>Use env var or cc-switch</td>
+</tr>
+<tr>
+<td>skills/ vs .claude/skills/</td>
+<td>Should be single source</td>
+<td>Two mirrors, manual sync</td>
+<td>Need to copy twice when adding new skill</td>
+<td>Medium</td>
+<td>Delete root skills/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="code-and-engineering-quality">6. Code and Engineering
+Quality</h2>
+<h3 id="problem-list">6.1 Problem List</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Cause</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>tmp/ directory 10,987 uncleaned files</td>
+<td><code>tmp/</code></td>
+<td>No cleanup mechanism, historical accumulation</td>
+<td>Disk occupancy + search interference + backup expansion</td>
+<td>Add cleanup script, weekly
+<code>find tmp/ -mtime +7 -delete</code></td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Skills dual storage</td>
+<td><code>skills/</code> + <code>.claude/skills/</code></td>
+<td>Historical legacy, sync depends on manual</td>
+<td>Double maintenance cost, sync omission risk</td>
+<td>Delete root <code>skills/</code>, unify to
+<code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>defuddle/book-to-skill missing SKILL.md</td>
+<td><code>.claude/skills/</code></td>
+<td>Installation not complete</td>
+<td>Claude Code cannot recognize these skills</td>
+<td>Supplement SKILL.md or remove</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>file_index.md numbering chaos</td>
+<td>5 independent files</td>
+<td>Historical design defect</td>
+<td>F-026/F-028 not found (corrected to DB field name misunderstanding,
+but numbering chaos still exists)</td>
+<td>Merge or add prefix</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>BUILDING.md too large (1.2MB)</td>
+<td><code>BUILDING.md</code></td>
+<td>Auto session log accumulation</td>
+<td>VS Code opens slowly</td>
+<td>Archive pre-2026-06 content to docs/changelogs/</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Some tool error handling simple</td>
+<td><code>md-to-docx.js</code></td>
+<td>Early code</td>
+<td>Boundary cases may fail silently</td>
+<td>Enhance error logging</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Knowledge base no expiration mechanism</td>
+<td><code>knowledge_cards.md</code></td>
+<td>Not considered in design</td>
+<td>Old knowledge may mislead</td>
+<td>Add lastUsed/expiration field</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dead-codeabandoned-files">6.2 Dead Code/Abandoned Files</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tmp/</code> most files (10,987)</td>
+<td>Abandoned</td>
+<td>Retain ocr.ps1 + recent test files, clean rest</td>
+</tr>
+<tr>
+<td><code>skills/</code> (root mirror)</td>
+<td>Redundant</td>
+<td>Delete, unify to <code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td><code>agent/mes-report-agent/tools/weekly-extract.js</code></td>
+<td>Deleted</td>
+<td>Correct</td>
+</tr>
+<tr>
+<td><code>delivery/projects/hw-spring-mes/knowledge/file_index.md</code></td>
+<td>Deleted (empty shell)</td>
+<td>Correct</td>
+</tr>
+<tr>
+<td><code>delivery/projects/hw-spring-mes/knowledge/knowledge_cards.md</code></td>
+<td>Deleted (K-015/K-017 reversed)</td>
+<td>Correct</td>
+</tr>
+</tbody>
+</table>
+<h3 id="duplicate-code-check">6.3 Duplicate Code Check</h3>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worklog-schema.js defined in multiple places</td>
+<td>Unique source</td>
+</tr>
+<tr>
+<td>CAT_ROWS defined in multiple places</td>
+<td>Unique (inside generate-hwit.js)</td>
+</tr>
+<tr>
+<td>Date formatting tool</td>
+<td>serial() unique, fmtDate() newly added</td>
+</tr>
+<tr>
+<td>File path constants</td>
+<td>REPO_ROOT calculated independently in each tool (but results
+consistent)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="knowledgeskillagent-system-audit">7. Knowledge/Skill/Agent
+System Audit</h2>
+<h3 id="capability-evolution-chain-check">7.1 Capability Evolution Chain
+Check</h3>
+<pre><code>Evidence (proof)
+  -&gt; Work log records
+Requirement (demand)
+  -&gt; Task pool registration
+Decision (decision)
+  -&gt; Meeting minutes/Collaborative meeting resolution
+Knowledge (knowledge card)        K-001~K-017 established
+  -&gt;
+Skill (skill)              archive-learning / delivery-review / report-board
+  -&gt;
+Agent (Agent behavior)        mes-report-agent running</code></pre>
+<p><strong>Breakpoint analysis</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Link</th>
+<th>Status</th>
+<th>Breakpoint Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence -&gt; Requirement</td>
+<td>Partial</td>
+<td>Work logs record actions, but do not automatically extract
+“requirements”, need manual task creation</td>
+</tr>
+<tr>
+<td>Requirement -&gt; Decision</td>
+<td>Closed</td>
+<td>Task pool has “problem source” field to distinguish channels</td>
+</tr>
+<tr>
+<td>Decision -&gt; Knowledge</td>
+<td>Partial</td>
+<td>Major decisions scattered in BUILDING.md, not structured as Decision
+cards</td>
+</tr>
+<tr>
+<td>Knowledge -&gt; Skill</td>
+<td>Closed</td>
+<td>archive-learning automatically extracts knowledge cards</td>
+</tr>
+<tr>
+<td>Skill -&gt; Agent</td>
+<td>Closed</td>
+<td>.claude/skills/ automatically loaded by Claude Code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="knowledge-system-completeness">7.2 Knowledge System
+Completeness</h3>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Location</th>
+<th>Quantity</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge cards</td>
+<td><code>*/knowledge/knowledge_cards.md</code></td>
+<td>17 cards (K-001~K-017)</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>File index</td>
+<td><code>*/knowledge/file_index.md</code></td>
+<td>5 copies (numbering chaos)</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Knowledge index</td>
+<td><code>knowledge-index.json</code></td>
+<td>44/54 coverage</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Domain classification</td>
+<td><code>domainTaxonomy</code></td>
+<td>21 domains</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Memory entries</td>
+<td><code>memory/*.md</code></td>
+<td>16 entries</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Industry knowledge</td>
+<td><code>docs/industry-knowledge/</code></td>
+<td>Several</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skill-system-completeness">7.3 Skill System Completeness</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Location</th>
+<th>Trigger Condition</th>
+<th>Body</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>archive-learning</td>
+<td>.claude/skills/</td>
+<td>Defined</td>
+<td>&lt;500 lines</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>delivery-review</td>
+<td>.claude/skills/</td>
+<td>Defined</td>
+<td>Yes</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>report-board</td>
+<td>.claude/skills/</td>
+<td>Defined</td>
+<td>Yes</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>defuddle</td>
+<td>.claude/skills/</td>
+<td>Missing</td>
+<td>Missing</td>
+<td>Semi-finished</td>
+</tr>
+<tr>
+<td>book-to-skill</td>
+<td>.claude/skills/</td>
+<td>Missing</td>
+<td>Missing</td>
+<td>Semi-finished</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="automation-and-intelligence-level">8. Automation and
+Intelligence Level</h2>
+<h3 id="automation-closed-loop-check">8.1 Automation Closed-Loop
+Check</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 27%" />
+<col style="width: 42%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Process</th>
+<th>Automation Level</th>
+<th>Manual Intervention Point</th>
+<th>Closed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work log entry</td>
+<td>50%</td>
+<td>AI assists judgment, manual confirms</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>Work log query</td>
+<td>100%</td>
+<td>None</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>Weekly report generation</td>
+<td>80%</td>
+<td>Data extraction automatic, polish needs AI (but no manual
+operation)</td>
+<td>Basically closed</td>
+</tr>
+<tr>
+<td>HWIT generation</td>
+<td>90%</td>
+<td>Fully automatic (except proposer needs manual fill)</td>
+<td>Basically closed</td>
+</tr>
+<tr>
+<td>Knowledge archiving</td>
+<td>60%</td>
+<td>AI judges ownership, manual reviews edge cases</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>Delivery review</td>
+<td>0%</td>
+<td>Fully manual</td>
+<td>Not closed</td>
+</tr>
+<tr>
+<td>Dashboard generation</td>
+<td>100%</td>
+<td>One-click generation</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>Web page cleaning</td>
+<td>0%</td>
+<td>defuddle not integrated</td>
+<td>Not implemented</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-manual-vs-truly-automatic-distribution">8.2 “AI + Manual” vs
+“Truly Automatic” Distribution</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 28%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>Items</th>
+<th>Proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truly automatic</td>
+<td>HWIT generation, dashboard, weekly report extraction, knowledge base
+retrieval</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>AI assisted</td>
+<td>Log entry, knowledge archiving, weekly report polish, image
+recognition</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>Pure manual</td>
+<td>Delivery review, data entry final confirmation, edge case
+handling</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="automation-improvement-space">8.3 Automation Improvement
+Space</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Item</th>
+<th>Current</th>
+<th>Target</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Delivery review scripting</td>
+<td>0%</td>
+<td>60%</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Web cleaning integration</td>
+<td>0%</td>
+<td>100%</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Knowledge expiration detection</td>
+<td>0%</td>
+<td>50%</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Auto cleanup tmp/</td>
+<td>0%</td>
+<td>100%</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="security-and-risk-audit">9. Security and Risk Audit</h2>
+<h3 id="risk-list">9.1 Risk List</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 12%" />
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>Risk</th>
+<th>Location</th>
+<th>Current Status</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>Database password plaintext</td>
+<td><code>db.local.json</code> L9/18/27/36</td>
+<td>Excluded by .gitignore, not in repo</td>
+<td>Protected; suggest env var</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>tmp/ file expansion</td>
+<td><code>tmp/</code> (10,987 files)</td>
+<td>No cleanup mechanism, continuous growth</td>
+<td>Add cleanup script</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Skills dual storage</td>
+<td><code>skills/</code> + <code>.claude/skills/</code></td>
+<td>Depends on manual sync</td>
+<td>Unify source</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Session log not archived</td>
+<td><code>BUILDING.md</code> (1.2MB)</td>
+<td>Continuous growth</td>
+<td>Periodic archival</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Inbox/ original materials unprocessed</td>
+<td><code>delivery/inbox/</code></td>
+<td>Partial backlog</td>
+<td>Periodic cleanup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="git-history-security-check">9.2 Git History Security Check</h3>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API Key in repo</td>
+<td>Not in repo (cc-switch management)</td>
+</tr>
+<tr>
+<td>Database password in repo</td>
+<td>Not in repo (db.local.json gitignore)</td>
+</tr>
+<tr>
+<td>Sensitive info in commit messages</td>
+<td>Need sampling (none found so far)</td>
+</tr>
+<tr>
+<td>.env file in repo</td>
+<td>gitignore</td>
+</tr>
+<tr>
+<td>Credentials in historical commits</td>
+<td>None found (git log grep no hit)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="permission-boundaries">9.3 Permission Boundaries</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 28%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Read Permission</th>
+<th>Write Permission</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MES database</td>
+<td>db_datareader</td>
+<td>Read-only</td>
+<td>Secure</td>
+</tr>
+<tr>
+<td>U9C database</td>
+<td>db_datareader</td>
+<td>Read-only</td>
+<td>Secure</td>
+</tr>
+<tr>
+<td>Work log JSON</td>
+<td>Read/write</td>
+<td>Read/write</td>
+<td>Local file, no permission control</td>
+</tr>
+<tr>
+<td>Inbox/ original materials</td>
+<td>Read</td>
+<td>Write (user)</td>
+<td>Manual confirmation required for archiving</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="repository-current-defect-list">10. Repository Current Defect
+List</h2>
+<h3 id="p0-critical">P0 (Critical)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Cause</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No P0 level problems</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p1-high">P1 (High)</h3>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Cause</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>tmp/ directory 10,987 uncleaned files</td>
+<td><code>tmp/</code></td>
+<td>No cleanup mechanism, historical accumulation</td>
+<td>Disk occupancy + search interference + backup expansion</td>
+<td>Add cleanup script, weekly execute</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Skills dual storage causing double maintenance cost</td>
+<td><code>skills/</code> + <code>.claude/skills/</code></td>
+<td>Historical legacy, sync depends on manual</td>
+<td>New skill needs copy twice, easy to omit</td>
+<td>Delete root <code>skills/</code>, unify to
+<code>.claude/skills/</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>file_index.md numbering space chaos</td>
+<td>5 independent files</td>
+<td>Historical design defect</td>
+<td>F-026/F-028 not found (corrected to DB field name misunderstanding,
+but numbering chaos still exists)</td>
+<td>Merge or add prefix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p2-medium">P2 (Medium)</h3>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Cause</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>defuddle/book-to-skill missing SKILL.md</td>
+<td><code>.claude/skills/</code></td>
+<td>Installation not complete</td>
+<td>Claude Code cannot recognize</td>
+<td>Supplement SKILL.md or remove</td>
+</tr>
+<tr>
+<td>2</td>
+<td>db.local.json plaintext passwords (though gitignore)</td>
+<td><code>agent/mes-implement-expert/config/</code></td>
+<td>Local config file</td>
+<td>Changing computers needs manual credential copy</td>
+<td>Use env var or cc-switch</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BUILDING.md too large (1.2MB)</td>
+<td><code>BUILDING.md</code></td>
+<td>Auto session log accumulation</td>
+<td>VS Code opens slowly</td>
+<td>Archive pre-2026-06 content</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Knowledge base no expiration mechanism</td>
+<td><code>knowledge_cards.md</code></td>
+<td>Not considered in design</td>
+<td>Old knowledge may mislead</td>
+<td>Add lastUsed/expiration field</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Delivery review fully depends on manual</td>
+<td>delivery-review skill</td>
+<td>Not scripted</td>
+<td>Review quality depends on personal experience</td>
+<td>Enhance desensitization scan script</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p3-low">P3 (Low)</h3>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Cause</th>
+<th>Impact</th>
+<th>Suggestion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inbox/ partial original materials unprocessed</td>
+<td><code>delivery/inbox/</code></td>
+<td>Backlog</td>
+<td>Occupies space</td>
+<td>Periodic cleanup</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Some tool error handling simple</td>
+<td><code>md-to-docx.js</code></td>
+<td>Early code</td>
+<td>Boundary cases may fail silently</td>
+<td>Enhance error logging</td>
+</tr>
+<tr>
+<td>3</td>
+<td>knowledge-index.json statistics ambiguous</td>
+<td><code>knowledge-index.json</code></td>
+<td>“Retrievable knowledge assets” definition unclear</td>
+<td>Coverage 81% but target 80% expression confusing</td>
+<td>Clarify statistics</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Root skills/ duplicates .claude/skills/</td>
+<td><code>skills/</code></td>
+<td>Historical mirror mechanism</td>
+<td>Maintenance confusion</td>
+<td>Delete root skills/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="optimization-roadmap">11. Optimization Roadmap</h2>
+<h3 id="immediate-fixes-this-week">11.1 Immediate Fixes (This Week)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 9%" />
+<col style="width: 8%" />
+<col style="width: 27%" />
+<col style="width: 13%" />
+<col style="width: 19%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Why</th>
+<th>Files to change</th>
+<th>Impact</th>
+<th>Difficulty</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Clean tmp/</td>
+<td>10,987 files occupy disk, interfere with search</td>
+<td>Delete files older than 7 days in tmp/</td>
+<td>None</td>
+<td>Low</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unify Skills storage</td>
+<td>Eliminate double maintenance cost</td>
+<td>Delete <code>skills/</code> directory</td>
+<td>Confirm no external references</td>
+<td>Low</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Supplement SKILL.md</td>
+<td>Make newly installed skills usable</td>
+<td><code>.claude/skills/defuddle/SKILL.md</code>,
+<code>book-to-skill/SKILL.md</code></td>
+<td>None</td>
+<td>Low</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="short-term-optimization-this-month">11.2 Short-term Optimization
+(This Month)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 9%" />
+<col style="width: 8%" />
+<col style="width: 27%" />
+<col style="width: 13%" />
+<col style="width: 19%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Why</th>
+<th>Files to change</th>
+<th>Impact</th>
+<th>Difficulty</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>file_index numbering governance</td>
+<td>Eliminate numbering chaos</td>
+<td>Merge 5 file_index.md or add prefix</td>
+<td>Need to update references</td>
+<td>Medium</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BUILDING.md slimming</td>
+<td>1.2MB opens slowly</td>
+<td>Archive pre-2026-06 content to docs/changelogs/</td>
+<td>Need to retain retrieval ability</td>
+<td>Medium</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Weekly report workflow packaging</td>
+<td>Existing tool chain lacks document</td>
+<td><code>workflow/weekly-report-v1.md</code> supplement tool call
+sequence</td>
+<td>None</td>
+<td>Low</td>
+<td>Already done</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Knowledge base expiration mechanism</td>
+<td>Prevent old knowledge misleading</td>
+<td><code>knowledge_cards.md</code> add lastUsed field</td>
+<td>Need to rewrite retrieval logic</td>
+<td>Medium</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="medium-term-construction-next-quarter">11.3 Medium-term
+Construction (Next Quarter)</h3>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 30%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Why</th>
+<th>Difficulty</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delivery review scripting</td>
+<td>Reduce manual dependency</td>
+<td>High</td>
+<td>delivery-review add automated check items</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Multi-Agent collaboration</td>
+<td>Improve efficiency</td>
+<td>High</td>
+<td>mes-implement-expert &lt;-&gt; mes-report-agent data sharing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Knowledge lifecycle</td>
+<td>Ensure knowledge freshness</td>
+<td>Medium</td>
+<td>Add lastUsed/expiration/decay mechanism</td>
+</tr>
+</tbody>
+</table>
+<h3 id="long-term-evolution-distant-future">11.4 Long-term Evolution
+(Distant Future)</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 39%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Description</th>
+<th>Recommended?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector DB</td>
+<td>Knowledge semantic retrieval</td>
+<td>Not now, 54 knowledge entries do not need vector search</td>
+</tr>
+<tr>
+<td>Tool Registry</td>
+<td>Tool registration center</td>
+<td>Over-design, 9 tools do not need registry</td>
+</tr>
+<tr>
+<td>Microservice</td>
+<td>Agent split deployment</td>
+<td>Over-design, monolith sufficient</td>
+</tr>
+<tr>
+<td>CI/CD layered</td>
+<td>Automated testing</td>
+<td>Can consider, but not urgent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="final-conclusion">12. Final Conclusion</h2>
+<h3 id="maturity-scoring">12.1 Maturity Scoring</h3>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 18%" />
+<col style="width: 16%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Score</th>
+<th>Full</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture maturity</td>
+<td>3</td>
+<td>5</td>
+<td>Clear layering but most directories are empty shells</td>
+</tr>
+<tr>
+<td>Standardization</td>
+<td>4</td>
+<td>5</td>
+<td>Schema source unified, Skill specification basically
+established</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>3</td>
+<td>5</td>
+<td>Core processes automated, review still depends on manual</td>
+</tr>
+<tr>
+<td>Intelligence</td>
+<td>4</td>
+<td>5</td>
+<td>AI assists judgment, good effect</td>
+</tr>
+<tr>
+<td>Data contract maturity</td>
+<td>4</td>
+<td>5</td>
+<td>worklog-schema.js unique source, file_index chaos</td>
+</tr>
+<tr>
+<td>Knowledge system maturity</td>
+<td>3</td>
+<td>5</td>
+<td>Has cards and index, but lacks lifecycle management</td>
+</tr>
+<tr>
+<td>Engineering quality</td>
+<td>3</td>
+<td>5</td>
+<td>tmp/ accumulation, dual storage are obvious debts</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>3</td>
+<td>5</td>
+<td>Documents complete but BUILDING.md too large</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>4</td>
+<td>5</td>
+<td>Layered design supports new Agents/modules</td>
+</tr>
+<tr>
+<td><strong>Comprehensive maturity</strong></td>
+<td><strong>3.5</strong></td>
+<td><strong>5</strong></td>
+<td><strong>0-to-1 completed, 1-to-10 in progress</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-most-important-questions">12.2 Three Most Important
+Questions</h3>
+<p><strong>What are the top 3 current problems?</strong></p>
+<ol type="1">
+<li><strong>tmp/ 10,987 uncleaned files</strong> - Technical debt
+accumulation, affecting search and maintenance efficiency</li>
+<li><strong>Skills dual storage</strong> - <code>skills/</code> and
+<code>.claude/skills/</code> duplicates, double maintenance cost, sync
+omission risk</li>
+<li><strong>file_index numbering chaos</strong> - 5 files share F-0xx
+namespace, project-level and facility-level content completely different
+but numbers overlap</li>
+</ol>
+<p><strong>What are the top 3 things worth doing now?</strong></p>
+<ol type="1">
+<li><strong>Clean tmp/ + unify Skills storage</strong> - Low risk high
+reward, can complete this week, immediate effect</li>
+<li><strong>file_index numbering governance</strong> - Solve historical
+numbering collision problem, prevent future confusion</li>
+<li><strong>Complete weekly report workflow documentation</strong> -
+Existing tool chain (export-range -&gt; polish -&gt; md-to-docx -&gt;
+report-board), just need document (already done)</li>
+</ol>
+<p><strong>What should NOT be done now?</strong></p>
+<ol type="1">
+<li><strong>Do NOT introduce Vector DB</strong> - 54 knowledge entries
+do not need vector retrieval, current keyword retrieval is
+sufficient</li>
+<li><strong>Do NOT refactor directory structure</strong> - Current
+layering is stable, change cost is high and risky</li>
+<li><strong>Do NOT over-automate</strong> - Manual review for key links
+like delivery is more reliable, avoid “automation trap”</li>
+<li><strong>Do NOT introduce complex Agent Framework</strong> - Current
+Claude Code + Skill mechanism is sufficient, extra framework is
+over-design</li>
+</ol>
+<hr />
+<h2 id="appendix-a-repository-evolution-timeline-visualization">Appendix
+A: Repository Evolution Timeline (Visualization)</h2>
+<pre><code>2026-07-24  Initialize -&gt; 7-layer directory definition
+     -&gt;
+2026-08-09  Localization transformation -&gt; worklog/ becomes authoritative data source
+     -&gt;
+2026-08-14  Specification finalization -&gt; Archive iron rule + library stratification strategy
+     -&gt;
+2026-09-03  Skill system -&gt; archive-learning etc. mounted
+     -&gt;
+2026-09-05  Schema unique source -&gt; worklog-schema.js single enum source
+     -&gt;
+2026-09-12  HWIT rewrite -&gt; Real worklog reading, priority anchoring</code></pre>
+<hr />
+<h2 id="appendix-b-current-architecture-diagram-simplified">Appendix B:
+Current Architecture Diagram (Simplified)</h2>
+<pre><code>+---------------------------------------------------------+
+|                    User Interaction Layer                |
+|  (Conversation / Image feed / File placement / Command)  |
++---------------------------------------------------------+
+                           -&gt;
++---------------------------------------------------------+
+|                      Agent Layer                        |
+|  +------------------+  +------------------+             |
+|  | mes-report-      |  | mes-implement-   |             |
+|  | agent          |  | expert          |             |
+|  +------------------+  +------------------+             |
++---------------------------------------------------------+
+                           -&gt;
++---------------------------------------------------------+
+|                      Tool Layer                         |
+|  worklog-append  export-range  generate-hwit  ...       |
++---------------------------------------------------------+
+                           -&gt;
++---------------------------------------------------------+
+|                      Data Layer                         |
+|  worklog-schema.js (source) -&gt; worklog/ (JSON)           |
++---------------------------------------------------------+
+                           -&gt;
++---------------------------------------------------------+
+|                     Knowledge Layer                     |
+|  knowledge-index.json -&gt; knowledge_cards.md              |
++---------------------------------------------------------+</code></pre>
+<hr />
+<h2 id="appendix-c-do-now-vs-do-not-now">Appendix C: Do Now vs Do Not
+Now</h2>
+<table>
+<thead>
+<tr>
+<th>Do Now</th>
+<th>Do Not Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean tmp/</td>
+<td>Vector DB</td>
+</tr>
+<tr>
+<td>Unify Skills storage</td>
+<td>Refactor directory structure</td>
+</tr>
+<tr>
+<td>Supplement SKILL.md</td>
+<td>Over-automation</td>
+</tr>
+<tr>
+<td>file_index governance</td>
+<td>Change worklog data structure</td>
+</tr>
+<tr>
+<td>Weekly report workflow packaging</td>
+<td>Introduce complex Agent Framework</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Report Generated</strong>: 2026-09-13<br />
+<strong>Auditor</strong>: Claude Code (read-only audit mode)<br />
+<strong>Total Words</strong>: approximately 8000</p>

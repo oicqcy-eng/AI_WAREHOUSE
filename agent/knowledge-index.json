@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "schemaVersion": "structured-retrieval-2.0.0",
+  "generatedAt": "2026-09-13",
+  "domainTaxonomy": {},
+  "coverage": {
+    "target": "80%",
+    "current": "0/0",
+    "note": "仅统计可检索知识资产，排除 raw/、inbox/、临时文件"
+  },
+  "entries": []
+}
