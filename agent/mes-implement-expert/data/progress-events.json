@@ -1,6 +1,7 @@
 [
   {
     "event_id": "PE-001",
+    "week": "2026-W38",
     "date": "2026-09-19",
     "source": "T-8bf07fdaa8",
     "project": "三厂小簧sMES",
@@ -22,6 +23,7 @@
   },
   {
     "event_id": "PE-002",
+    "week": "2026-W38",
     "date": "2026-09-19",
     "source": "T-6fad6b13a3",
     "project": "三厂小簧sMES",
@@ -43,6 +45,7 @@
   },
   {
     "event_id": "PE-003",
+    "week": "2026-W38",
     "date": "2026-09-17",
     "source": "L-98df403515",
     "project": "三厂小簧sMES",

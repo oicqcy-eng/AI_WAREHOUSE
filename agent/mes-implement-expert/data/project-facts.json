@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "project": "三厂小簧sMES",
+    "asOf": "2026-09-19",
+    "note": "口径来源：三厂小簧设备数采清单（权威来源），禁止估算"
+  },
+  "facts": [
+    {
+      "id": "FACT-EQP-001",
+      "name": "设备数采设备总数",
+      "value": 106,
+      "unit": "台",
+      "source": "三厂小簧设备数采清单",
+      "update_date": "2026-09-19"
+    },
+    {
+      "id": "FACT-MAT-001",
+      "name": "产品品号总数",
+      "value": null,
+      "unit": "个",
+      "source": null,
+      "update_date": null,
+      "note": "待计划部+工艺部提供完整清单"
+    }
+  ]
+}
