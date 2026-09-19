@@ -1,0 +1,78 @@
+[
+  {
+    "event_id": "PE-001",
+    "date": "2026-09-19",
+    "source": "T-8bf07fdaa8",
+    "project": "三厂小簧sMES",
+    "domain": "机",
+    "capability": "设备数采",
+    "event_type": "STATE_CHANGE",
+    "description": "完成44台设备通讯协议联调",
+    "before_status": "待联调",
+    "after_status": "联调完成",
+    "impact": "设备数采累计 44/106 台完成通讯协议确认",
+    "direction": "UP",
+    "evidence": {
+      "source_type": "task",
+      "source_id": "T-8bf07fdaa8"
+    },
+    "confidence": "CONFIRMED"
+  },
+  {
+    "event_id": "PE-002",
+    "date": "2026-09-19",
+    "source": "T-6fad6b13a3",
+    "project": "三厂小簧sMES",
+    "domain": "法",
+    "capability": "生产任务/派工",
+    "event_type": "DELIVERY",
+    "description": "完成控制计划源资料导出",
+    "before_status": "待导出",
+    "after_status": "已导出",
+    "impact": "10个产品控制计划源资料导出完成",
+    "direction": "UP",
+    "evidence": {
+      "source_type": "task",
+      "source_id": "T-6fad6b13a3"
+    },
+    "confidence": "CONFIRMED"
+  },
+  {
+    "event_id": "PE-003",
+    "date": "2026-09-19",
+    "source": "L-98df403515",
+    "project": "三厂小簧sMES",
+    "domain": "法",
+    "capability": "系统管理",
+    "event_type": "STATE_CHANGE",
+    "description": "完成需求蓝图确认",
+    "before_status": "待确认",
+    "after_status": "已确认",
+    "impact": "三厂小簧MES周会纪要完成，需求蓝锁定",
+    "direction": "UP",
+    "evidence": {
+      "source_type": "worklog",
+      "source_id": "L-98df403515"
+    },
+    "confidence": "CONFIRMED"
+  },
+  {
+    "event_id": "PE-004",
+    "date": "2026-09-19",
+    "source": "L-e4024e279d",
+    "project": "三厂小簧sMES",
+    "domain": "法",
+    "capability": "系统管理",
+    "event_type": "DELIVERY",
+    "description": "生成W38周报",
+    "before_status": "待生成",
+    "after_status": "已生成",
+    "impact": "W38周报（9/15-9/18）完成生成",
+    "direction": "UP",
+    "evidence": {
+      "source_type": "worklog",
+      "source_id": "L-e4024e279d"
+    },
+    "confidence": "CONFIRMED"
+  }
+]
