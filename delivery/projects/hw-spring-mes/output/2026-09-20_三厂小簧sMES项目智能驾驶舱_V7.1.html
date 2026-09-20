@@ -6,7 +6,7 @@
 <title>华纬 sMES · 三厂小簧项目智能驾驶舱 V7.1</title>
 <style>
 :root {
-  --bg:#0d1624;--bg-rail:#0a111c;--surface:#152238;--surface-2:#1b2e47;
+  --bg:#0d1624;--surface:#152238;--surface-2:#1b2e47;
   --ink:#eaf0f8;--ink-dim:#93a7c4;--ink-faint:#5f7696;
   --signal:#4fd1c5;--warn:#ffb454;--danger:#ff6b5e;--ok:#5acb7c;--ghost:#3c5678;
   --mono:'Consolas',monospace;--sans:'Microsoft YaHei',sans-serif;
@@ -22,20 +22,11 @@ table{width:100%;border-collapse:collapse;font-size:13px;}
 th{background:var(--surface-2);padding:10px;text-align:left;color:var(--ink-dim);font-weight:700;}
 td{padding:10px;border-bottom:1px solid var(--line);}
 tr:hover{background:var(--surface);}
-.chip{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;margin:2px;}
-.chip.ok{background:rgba(90,203,124,0.2);color:var(--ok);}
-.chip.warn{background:rgba(255,180,84,0.2);color:var(--warn);}
-.chip.danger{background:rgba(255,107,94,0.2);color:var(--danger);}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0;}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:15px;text-align:center;}
 .card .key{font-size:24px;font-weight:900;color:var(--signal);}
 .card .label{font-size:12px;color:var(--ink-dim);}
 .card .value{font-size:14px;font-weight:700;margin-top:5px;}
-.matrix{overflow-x:auto;}
-.matrix table{min-width:800px;}
-.matrix td{text-align:center;vertical-align:middle;}
-.matrix .domain{font-size:20px;font-weight:900;color:var(--signal);text-align:center;}
-.matrix .status{font-size:11px;}
 .milestone{display:flex;gap:20px;padding:10px 0;border-bottom:1px solid var(--line);}
 .milestone.overdue{border-left:3px solid var(--danger);}
 .milestone.at_risk{border-left:3px solid var(--warn);}
@@ -51,6 +42,10 @@ tr:hover{background:var(--surface);}
 .risk-item{font-weight:700;}
 .risk-domain{font-size:11px;padding:2px 6px;background:var(--surface-2);border-radius:4px;}
 .risk-overdue.hot{color:var(--warn);font-weight:700;}
+.matrix{overflow-x:auto;}
+.matrix table{min-width:800px;}
+.matrix td{text-align:center;vertical-align:middle;}
+.matrix .domain{font-size:20px;font-weight:900;color:var(--signal);text-align:center;}
 footer{margin-top:40px;font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:20px;}
 </style>
 </head>
@@ -67,7 +62,7 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-faint);border-top:1px soli
       <div class="card"><div class="key">料</div><div class="label">物料</div><div class="value" style="color:var(--ghost)">待启动</div></div>
       <div class="card"><div class="key">法</div><div class="label">流程</div><div class="value" style="color:var(--ok)">推进中</div></div>
       <div class="card"><div class="key">测</div><div class="label">质量</div><div class="value" style="color:var(--danger)">🔴停滞<br><span style="font-size:9px">39天无活动</span></div></div>
-      <div class="card"><div class="key">溯</div><div class="label">追溯</div><div class="value" style="color:var(--signal)">🟢已形成</div></div>
+      <div class="card"><div class="key">溯</div><div class="label">追溯</div><div class="value" style="color:var(--signal)">6</div></div>
     </div>
   </section>
 
@@ -132,9 +127,9 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-faint);border-top:1px soli
   <section class="sec">
     <div class="sec-title">风险行动表</div>
     <div class="risk-list">
-      <div class="risk-row"><div class="risk-item">设备参数提供</div><div><span class="risk-domain">机</span></div><div>国庆后分组上线</div><div class="risk-overdue hot">19天</div><div class="who">数采实施方</div><div>设备通讯协议确认</div></div>
-      <div class="risk-row"><div class="risk-item">控制计划源资料导出</div><div><span class="risk-domain">测/法</span></div><div>品号资料导入→模拟执行</div><div class="risk-overdue hot">22天</div><div class="who">彭理想</div><div>10个产品控制计划源资料</div></div>
-      <div class="risk-row"><div class="risk-item">品号基础资料不足（仅7个）</div><div><span class="risk-domain">料/法</span></div><div>全流程模拟→国庆上线</div><div class="risk-overdue hot">阻塞</div><div class="who">计划部+工艺部</div><div>花式/品号清单+基础资料导入</div></div>
+      <div class="risk-row"><div class="risk-item">设备参数提供</div><div><span class="risk-domain">机</span></div><div>国庆后分组上线</div><div class="hot">19天</div><div class="who">数采实施方</div><div>设备通讯协议确认</div></div>
+      <div class="risk-row"><div class="risk-item">控制计划源资料导出</div><div><span class="risk-domain">测/法</span></div><div>品号资料导入→模拟执行</div><div class="hot">22天</div><div class="who">彭理想</div><div>10个产品控制计划源资料</div></div>
+      <div class="risk-row"><div class="risk-item">品号基础资料不足（仅7个）</div><div><span class="risk-domain">料/法</span></div><div>全流程模拟→国庆上线</div><div class="hot">阻塞</div><div class="who">计划部+工艺部</div><div>花式/品号清单+基础资料导入</div></div>
     </div>
   </section>
 
