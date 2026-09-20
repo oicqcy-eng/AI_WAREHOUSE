@@ -352,7 +352,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
-            <td style="text-align:center;font-size:11px"><span style="color:var(--surge)">🟡 联调中</span><br><span style="font-size:9px;color:var(--surge)">13/27台</span></td>
+            <td style="text-align:center;font-size:11px"><span style="color:var(--surge)">🟡 联调中</span><br><span style="font-size:9px;color:var(--surge)">32/32台</span></td>
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
             <td class="row-total surge">44</td>
@@ -485,49 +485,42 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>风险项</th><th>影响域</th><th>影响里程碑</th><th>逾期</th><th>责任方</th><th>交付物</th></tr></thead>
-        <tbody>
-          <tr><td style="font-weight:700">设备参数提供</td><td><span class="dom">机</span></td><td>国庆后分组上线</td><td class="when hot">19 天</td><td class="who">数采实施方</td><td>设备通讯协议确认</td></tr>
-          <tr><td style="font-weight:700">控制计划源资料导出</td><td><span class="dom">测</span> <span class="dom">法</span></td><td>品号资料导入 → 模拟执行</td><td class="when hot">22 天</td><td class="who">彭理想</td><td>10 个产品控制计划源资料</td></tr>
-          <tr><td style="font-weight:700">品号基础资料不足（仅7个）</td><td><span class="dom">料</span> <span class="dom">法</span></td><td>全流程模拟 → 国庆上线</td><td class="when hot">阻塞</td><td class="who">计划部 + 工艺部</td><td>花式/品号清单 + 基础资料导入</td></tr>
-          <tr><td style="font-weight:700">质量模块 39 天无活动</td><td><span class="dom">测</span></td><td>模拟执行（IQC/PQC）</td><td class="when">待核实</td><td class="who">樊正毅 / 业务方</td><td>确认状态：暂停 or 遗漏</td></tr>
-        </tbody>
+        <tbody><tr><td style="font-weight:700">10台卷簧机IO采集方案</td><td><span class="dom">机</span></td><td>数采进度48%</td><td class="when">待请购</td><td class="who">陈佳宇</td><td>IO采集需求提交</td></tr>
+          <tr><td style="font-weight:700">外来料上料卡控需求</td><td><span class="dom">料</span></td><td>扫码上料功能</td><td class="when">待确认</td><td class="who">郑少青</td><td>外来料方案</td></tr>
+          <tr><td style="font-weight:700">质量模块对接</td><td><span class="dom">测</span></td><td>质量功能上线</td><td class="when hot">阻塞</td><td class="who">质量部</td><td>对接方案确认</td></tr></tbody>
       </table>
     </div>
 
     <!-- 决策区 -->
-    <div class="decision-grid">
-      <div class="decision-card">
+<div class="decision-card">
         <span class="dec-num">①</span>
-        <h3>设备数采资源协调</h3>
-        <dl><dt>现状</dt><dd>106 台设备中仅 <b>40 台</b> 有进展，<b>88 台</b> 前置未完成，逾期 <b>19 天</b></dd><dt>需拍板</dt><dd class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</dd><dt>不拍板后果</dt><dd>国庆上线无法执行，88 台设备无法进入调试阶段</dd></dl>
+        <h3>10台卷簧机IO采集方案</h3>
+        <dl><dt>现状</dt><dd>27 台设备中仅 <b>13 台</b> 有进展，<b>14 台</b> 前置未完成；老旧设备鼎捷判定仅支持 IO 采集，无法系统对接</dd><dt>需拍板</dt><dd class="hl">是否推进 IO 采集请购流程？预计投入金额？</dd><dt>不拍板后果</dt><dd>14 台设备无法进入调试阶段，数采覆盖率卡在 48%</dd></dl>
       </div>
       <div class="decision-card">
         <span class="dec-num">②</span>
-        <h3>品号资料责任确认</h3>
-        <dl><dt>现状</dt><dd>品号基础资料仅 <b>7 个</b>，无法满足「每组 7 个品号」模拟要求，<b>工单/物料/看板三模块零记录</b></dd><dt>需拍板</dt><dd class="hl">计划部 + 工艺部责任是否确认？何时可提供完整清单？</dd><dt>不拍板后果</dt><dd>全流程模拟无法开展，国庆上线延期风险上升</dd></dl>
+        <h3>外来料上料卡控方案确认</h3>
+        <dl><dt>现状</dt><dd>内部材料加料次数卡控已明确，外来料（南京/委外）方案待确认，<b>物料和单号不匹配</b>问题需商讨</dd><dt>需拍板</dt><dd class="hl">外来料条码上料方案是否确认？责任方谁主导？</dd><dt>不拍板后果</dt><dd>扫码上料功能无法上线，物料追溯链断裂</dd></dl>
       </div>
       <div class="decision-card">
         <span class="dec-num">③</span>
-        <h3>质量模块状态核实</h3>
-        <dl><dt>现状</dt><dd>最近活动 <b>08-11</b>，已 <b>39 天</b> 无活动；模拟剧本含 IQC/PQC 全流程</dd><dt>需拍板</dt><dd class="hl">确认是否暂停实施？如暂停则标注 <b>NOT_IN_SCOPE</b>，避免误判为「停滞」</dd><dt>不拍板后果</dt><dd>质量模块状态误判，影响资源调配和上线风险评估</dd></dl>
+        <h3>质量模块对接方案</h3>
+        <dl><dt>现状</dt><dd>质量模块仅 <b>1 条</b> 日志，最近活动 <b>07-29</b>，已停滞 <b>53 天</b>；基础资料收集对接人已确认</dd><dt>需拍板</dt><dd class="hl">确认质量模块是否暂停？如暂停则标注 <b>NOT_IN_SCOPE</b></dd><dt>不拍板后果</dt><dd>质量模块状态误判，影响上线风险评估</dd></dl>
       </div>
-    </div>
-  </section>
-
-  <!-- 收尾 -->
+<!-- 收尾 -->
   <section class="closer">
     <div class="lbl">总结 · 三句话带走</div>
     <ol>
-      <li><b>机（设备数采）覆盖最强，但 88 台前置逾期是国庆上线的最大阻塞</b><span>——需要数采实施方立即响应，9/25 前完成通讯确认。</span></li>
-      <li><b>料（物料管控）完全空白，根因在品号资料不足</b><span>——工单、物料、看板三模块零记录不是不做，是条件不具备，需计划部+工艺部 9/22 前提供清单。</span></li>
-      <li><b>测（质量模块）39 天无活动需核实</b><span>——如确实暂停则标注 NOT_IN_SCOPE；如遗漏则立即补录，避免误导状态判断。</span></li>
+      <li><b>机（设备数采）进展中等，14台前置逾期是国庆上线的阻塞</b><span>——10台卷簧机IO采集请购需拍板，鼎捷判定老旧设备仅支持IO，无法系统对接。</span></li>
+      <li><b>料（物料管控）方案待确认，外来料上料卡控阻塞扫码上料功能</b><span>——物料和单号不匹配问题需商讨，南京/委外来料方案需责任方主导。</span></li>
+      <li><b>测（质量模块）53天无活动需核实</b><span>——基础资料已收集，对接人确认，需确认是否暂停或遗漏。</span></li>
     </ol>
   </section>
 
-  <div class="foot">
-    数据来源：Worklog（119条）+ Task Pool（43条）+ Progress-Event（4条）· 证据模型 [evidence-model] · 模块映射 [mes-module-taxonomy] · 进展事件规则 [progress-event-rules]<br>
-    配套文档：<code>三厂小簧MES管理视图_v0.2_20260919.md</code> · <code>三厂小簧适用范围矩阵_v0.1_20260919.md</code><br>
-    本页仅供投影展示 · 生成时间 2026-09-19 · V7
+<div class="foot">
+    数据来源：Worklog（69条）+ Task Pool（34条）+ Progress-Event（11项）· 证据模型 [evidence-model] · 模块映射 [mes-module-taxonomy] · 进展事件规则 [progress-event-rules]<br>
+    配套文档：<code>一厂大簧MES管理视图_v0.2_20260920.md</code> · <code>一厂大簧适用范围矩阵_v0.1_20260920.md</code><br>
+    本页仅供投影展示 · 生成时间 2026-09-20 · V7.1
   </div>
 </div>
 </body>
