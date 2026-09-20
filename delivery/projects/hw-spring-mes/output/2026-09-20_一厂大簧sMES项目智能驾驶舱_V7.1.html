@@ -231,11 +231,9 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>事件</th><th>影响</th><th>方向</th><th>对应的能力域·功能描述·模块</th></tr></thead>
-        <tbody>
-          <tr><td style="font-weight:700">一厂大簧数采进度更新</td><td>设备数采由待联调→联调完成，<b>+13台</b>（累计13/27）</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备整合 / IIoT</div><div style="font-size:10px;color:var(--ink-faint)">设备联网·PLC·机台数据·自动采集</div><div style="font-size:10px;color:var(--ink-faint)">设备数采</div></td></tr>
-          <tr><td style="font-weight:700">完成控制计划源资料导出</td><td>控制计划导入由待导出→已导出，<b>+10个产品</b>控制计划源资料</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">生产任务/派工</div><div style="font-size:10px;color:var(--ink-faint)">生产任务·派工·工序流转</div><div style="font-size:10px;color:var(--ink-faint)">工单管理（派工侧）</div></td></tr>
-          <tr><td style="font-weight:700">一厂大簧MES周会：模拟流程验证完成，国庆后分组上线策略确立</td><td>项目实施策略由待定→已锁定，<b>+10%全流程模拟</b>，数采进度48%，关键卡点确认</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">系统管理</div><div style="font-size:10px;color:var(--ink-faint)">周会纪要·策略确认·关键节点</div><div style="font-size:10px;color:var(--ink-faint)">系统管理</div></td></tr>
-        </tbody>
+        <tbody>          <tr><td style="font-weight:700">一厂大簧数采专题会</td><td>10台卷簧机确认IO采集方案</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备数采</div></td></tr>
+          <tr><td style="font-weight:700">一厂大簧设备二维码生成完成</td><td>设备基础资料完整度提升</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备管理</div></td></tr>
+          <tr><td style="font-weight:700">一厂大簧外来料上料卡控需求明确</td><td>需求由模糊→明确，已形成任务</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">物料管控</div></td></tr></tbody>
       </table>
     </div>
   </section>
@@ -479,8 +477,10 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
 
     <!-- 里程碑时间线 -->
     <div style="margin-bottom:20px;">
-      <div class="milestone-list">
-        <div class="mile-row overdue"><div class="mile-date">08-28</div><div class="mile-name">控制计划导入（10个产品）</div><div><span class="mile-badge overdue">逾期 22 天</span></div></div>
+      <div class="milestone-list">        <div class="mile-row milestone"><div class="mile-date">09-15</div><div class="mile-name">设备二维码生成完成</div><div><span class="mile-badge milestone">里程碑</span></div></div>
+        <div class="mile-row at_risk"><div class="mile-date">09-20</div><div class="mile-name">外来料上料卡控方案确认</div><div><span class="mile-badge at_risk">高风险</span></div></div>
+        <div class="mile-row at_risk"><div class="mile-date">09-30</div><div class="mile-name">10台卷簧机IO采集请购</div><div><span class="mile-badge at_risk">高风险</span></div></div>
+        <div class="mile-row milestone"><div class="mile-date">10-15</div><div class="mile-name">MES系统培训启动</div><div><span class="mile-badge milestone">里程碑</span></div></div></div><div class="mile-name">控制计划导入（10个产品）</div><div><span class="mile-badge overdue">逾期 22 天</span></div></div>
         <div class="mile-row overdue"><div class="mile-date">08-31</div><div class="mile-name">设备参数提供（88台前置）</div><div><span class="mile-badge overdue">逾期 19 天</span></div></div>
         <div class="mile-row overdue"><div class="mile-date">09-11</div><div class="mile-name">全流程模拟执行（仅跑通 1 张工单）</div><div><span class="mile-badge overdue">逾期 8 天</span></div></div>
         <div class="mile-row at_risk"><div class="mile-date">09-21</div><div class="mile-name">虚拟设备绑定无实体工序</div><div><span class="mile-badge at_risk">高风险</span></div></div>
@@ -508,7 +508,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
       <div class="decision-card">
         <span class="dec-num">①</span>
         <h3>设备数采资源协调</h3>
-        <dl><dt>现状</dt><dd>106 台设备中仅 <b>40 台</b> 有进展，<b>88 台</b> 前置未完成，逾期 <b>19 天</b></dd><dt>需拍板</dt><dd class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</dd><dt>不拍板后果</dt><dd>国庆上线无法执行，88 台设备无法进入调试阶段</dd></dl>
+        <dl><dt>现状</dt><dd>27 台设备中仅13 台有进展, 14 台前置未完成</dd><dt>需拍板</dt><dd class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</dd><dt>不拍板后果</dt><dd>14台设备无法进入调试阶段</dd></dl>
       </div>
       <div class="decision-card">
         <span class="dec-num">②</span>
