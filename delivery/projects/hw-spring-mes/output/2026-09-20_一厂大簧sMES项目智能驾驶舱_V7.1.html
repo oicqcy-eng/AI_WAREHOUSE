@@ -146,7 +146,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
   <div class="eyebrow"><span class="tick"></span>华纬科技 · sMES · 一厂大簧 · 项目智能驾驶舱 V7.1</div>
 
   <header class="hero">
-    <h1>一厂大簧 sMES<br><span class="accent">项目智能驾驶舱 V7.1</span></h1>
+    <h1>一厂大簧 sMES<br><span class="accent">项目智能驾驶舱 V7</span></h1>
     <p class="sub">汇报日期 <b>09-19</b> · 数据源：Worklog <b>69条</b> + Task Pool <b>34条</b> + Progress-Event <b>11项</b> · 数采进度 <b>48%</b></p>
     
   <!-- 项目态势定位 -->
@@ -231,9 +231,9 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>事件</th><th>影响</th><th>方向</th><th>对应的能力域·功能描述·模块</th></tr></thead>
-        <tbody>          <tr><td style="font-weight:700">一厂大簧数采专题会</td><td>10台卷簧机确认IO采集方案</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备数采</div></td></tr>
-          <tr><td style="font-weight:700">一厂大簧设备二维码生成完成</td><td>设备基础资料完整度提升</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备管理</div></td></tr>
-          <tr><td style="font-weight:700">一厂大簧外来料上料卡控需求明确</td><td>需求由模糊→明确，已形成任务</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">物料管控</div></td></tr></tbody>
+        <tbody><tr><td style="font-weight:700">一厂大簧数采专题会</td><td>10台卷簧机确认IO采集方案（鼎捷判定老旧设备仅支持IO）</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备整合 / IIoT</div><div style="font-size:10px;color:var(--ink-faint)">设备联网·PLC·机台数据·自动采集</div><div style="font-size:10px;color:var(--ink-faint)">设备数采</div></td></tr>
+          <tr><td style="font-weight:700">一厂大簧设备二维码生成完成</td><td>设备基础资料完整度提升，<b>13/27台</b>已完成</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">设备管理</div><div style="font-size:10px;color:var(--ink-faint)">设备台账·状态·点检·保养·维修·稼动</div><div style="font-size:10px;color:var(--ink-faint)">设备维保</div></td></tr>
+          <tr><td style="font-weight:700">一厂大簧外来料上料卡控需求明确</td><td>需求由模糊→明确，已形成任务</td><td><span style="color:var(--signal)">↑ UP</span></td><td><div style="font-size:12px;font-weight:700">物料管理</div><div style="font-size:10px;color:var(--ink-faint)">物料·领料·退料·上线·线边物料·批次</div><div style="font-size:10px;color:var(--ink-faint)">物料管控</div></td></tr></tbody>
       </table>
     </div>
   </section>
@@ -244,29 +244,27 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>决策项</th><th>功能模块</th><th>现状</th><th>需拍板</th><th>不拍板后果</th></tr></thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:700">设备数采资源协调</td>
+        <tbody><tr>
+            <td style="font-weight:700">10台卷簧机IO采集方案</td>
             <td><div style="font-size:12px;font-weight:700">设备整合 / IIoT</div><div style="font-size:10px;color:var(--ink-faint)">设备联网·PLC·机台数据·自动采集</div><div style="font-size:10px;color:var(--ink-faint)">设备数采</div></td>
-            <td>27台设备中仅40台有进展，88台前置未完成，逾期19天</td>
-            <td class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</td>
-            <td>14台设备无法进入调试阶段</td>
+            <td>27台设备中仅13台有进展，14台前置未完成；鼎捷判定老旧设备仅支持IO采集</td>
+            <td class="hl">是否推进IO采集请购流程？预计投入金额？</td>
+            <td>14台设备无法进入调试阶段，数采覆盖率卡在48%</td>
           </tr>
           <tr>
-            <td style="font-weight:700">品号资料责任确认</td>
+            <td style="font-weight:700">外来料上料卡控方案确认</td>
             <td><div style="font-size:12px;font-weight:700">物料管理</div><div style="font-size:10px;color:var(--ink-faint)">物料·领料·退料·上线·线边物料·批次</div><div style="font-size:10px;color:var(--ink-faint)">物料管控</div></td>
-            <td>品号基础资料仅7个，无法满足「每组7个品号」模拟要求，工单/物料/看板三模块零记录</td>
-            <td class="hl">计划部+工艺部责任是否确认？何时提供完整清单？</td>
-            <td>全流程模拟无法开展，国庆上线延期风险上升</td>
+            <td>内部材料加料次数卡控已明确，外来料（南京/委外）方案待确认，物料和单号不匹配问题需商讨</td>
+            <td class="hl">外来料条码上料方案是否确认？责任方谁主导？</td>
+            <td>扫码上料功能无法上线，物料追溯链断裂</td>
           </tr>
           <tr>
-            <td style="font-weight:700">质量模块状态核实</td>
+            <td style="font-weight:700">质量模块对接方案</td>
             <td><div style="font-size:12px;font-weight:700">质量管理</div><div style="font-size:10px;color:var(--ink-faint)">IQC·IPQC·FQC·检验·质量数据·不良</div><div style="font-size:10px;color:var(--ink-faint)">质量模块</div></td>
-            <td>最近活动08-11，已39天无活动；模拟剧本含IQC/PQC全流程</td>
-            <td class="hl">确认是否暂停实施？如暂停则标注NOT_IN_SCOPE</td>
-            <td>质量模块状态误判，影响资源调配和上线风险评估</td>
-          </tr>
-        </tbody>
+            <td>质量模块仅1条日志，最近活动07-29，已停滞53天；基础资料收集对接人已确认</td>
+            <td class="hl">确认是否暂停？如暂停则标注NOT_IN_SCOPE</td>
+            <td>质量模块状态误判，影响上线风险评估</td>
+          </tr></tbody>
       </table>
     </div>
   </section>
@@ -354,7 +352,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
-            <td style="text-align:center;font-size:11px"><span style="color:var(--surge)">🟡 联调中</span><br><span style="font-size:9px;color:var(--surge)">44/106台</span></td>
+            <td style="text-align:center;font-size:11px"><span style="color:var(--surge)">🟡 联调中</span><br><span style="font-size:9px;color:var(--surge)">13/27台</span></td>
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
             <td class="row-total surge">44</td>
@@ -440,7 +438,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
             <td style="text-align:center;font-size:11px">🟡 推进中</td>
             <td style="text-align:center;font-size:11px">🟡 推进中</td>
             <td style="text-align:center;font-size:11px">—</td>
-            <td style="text-align:center;font-size:11px"><span style="color:var(--danger)">🔴 停滞</span><br><span style="font-size:9px;color:var(--danger)">39天无活动</span></td>
+            <td style="text-align:center;font-size:11px"><span style="color:var(--danger)">🔴 停滞</span><br><span style="font-size:9px;color:var(--danger)">53天无活动</span></td>
             <td style="text-align:center;font-size:11px">—</td>
             <td style="text-align:center;font-size:11px">—</td>
             <td class="row-total">4</td>
@@ -468,7 +466,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
           </td></tr>
         </tfoot>
       </table>
-    </div>
+    </div>/div>/div>/div>/div>
   </section>
 
   <!-- ══ 第 3 屏：里程碑偏差 + 风险决策 ══ -->
@@ -477,11 +475,16 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
 
     <!-- 里程碑时间线 -->
     <div style="margin-bottom:20px;">
-      <div class="milestone-list">
-        <div class="mile-row milestone"><div class="mile-date">09-15</div><div class="mile-name">设备二维码生成完成</div><div><span class="mile-badge milestone">里程碑</span></div></div>
+      <div class="milestone-list"><div class="mile-row milestone"><div class="mile-date">09-15</div><div class="mile-name">设备二维码生成完成</div><div><span class="mile-badge milestone">里程碑</span></div></div>
         <div class="mile-row at_risk"><div class="mile-date">09-20</div><div class="mile-name">外来料上料卡控方案确认</div><div><span class="mile-badge at_risk">高风险</span></div></div>
         <div class="mile-row at_risk"><div class="mile-date">09-30</div><div class="mile-name">10台卷簧机IO采集请购</div><div><span class="mile-badge at_risk">高风险</span></div></div>
-        <div class="mile-row milestone"><div class="mile-date">10-15</div><div class="mile-name">MES系统培训启动</div><div><span class="mile-badge milestone">里程碑</span></div></div>
+        <div class="mile-row milestone"><div class="mile-date">10-15</div><div class="mile-name">MES系统培训启动</div><div><span class="mile-badge milestone">里程碑</span></div></div><div class="mile-name">控制计划导入（10个产品）</div><div><span class="mile-badge overdue">逾期 22 天</span></div></div>
+        <div class="mile-row overdue"><div class="mile-date">08-31</div><div class="mile-name">设备参数提供（88台前置）</div><div><span class="mile-badge overdue">逾期 19 天</span></div></div>
+        <div class="mile-row overdue"><div class="mile-date">09-11</div><div class="mile-name">MES系统培训启动</div><div><span class="mile-badge overdue">逾期 8 天</span></div></div>
+        <div class="mile-row at_risk"><div class="mile-date">09-21</div><div class="mile-name">虚拟设备绑定无实体工序</div><div><span class="mile-badge at_risk">高风险</span></div></div>
+        <div class="mile-row at_risk"><div class="mile-date">09-22</div><div class="mile-name">品号资料导入（保障每组 7 个品号模拟）</div><div><span class="mile-badge at_risk">阻塞源</span></div></div>
+        <div class="mile-row milestone"><div class="mile-date">09-30</div><div class="mile-name">班组长培训验收签字</div><div><span class="mile-badge milestone">里程碑</span></div></div>
+        <div class="mile-row milestone"><div class="mile-date">10-08</div><div class="mile-name">国庆后分组上线</div><div><span class="mile-badge milestone">里程碑</span></div></div>
       </div>
     </div>
 
@@ -492,7 +495,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
         <tbody>
           <tr><td style="font-weight:700">设备参数提供</td><td><span class="dom">机</span></td><td>国庆后分组上线</td><td class="when hot">19 天</td><td class="who">数采实施方</td><td>设备通讯协议确认</td></tr>
           <tr><td style="font-weight:700">控制计划源资料导出</td><td><span class="dom">测</span> <span class="dom">法</span></td><td>品号资料导入 → 模拟执行</td><td class="when hot">22 天</td><td class="who">彭理想</td><td>10 个产品控制计划源资料</td></tr>
-          <tr><td style="font-weight:700">品号基础资料不足（仅7个）</td><td><span class="dom">料</span> <span class="dom">法</span></td><td>全流程模拟 → 国庆上线</td><td class="when hot">阻塞</td><td class="who">计划部 + 工艺部</td><td>花式/品号清单 + 基础资料导入</td></tr>
+          <tr><td style="font-weight:700">品号基础资料不足（仅7个）</td><td><span class="dom">料</span> <span class="dom">法</span></td><td>扫码上料 → 质量功能</td><td class="when hot">阻塞</td><td class="who">计划部 + 工艺部</td><td>花式/品号清单 + 基础资料导入</td></tr>
           <tr><td style="font-weight:700">质量模块 39 天无活动</td><td><span class="dom">测</span></td><td>模拟执行（IQC/PQC）</td><td class="when">待核实</td><td class="who">樊正毅 / 业务方</td><td>确认状态：暂停 or 遗漏</td></tr>
         </tbody>
       </table>
@@ -503,12 +506,12 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
       <div class="decision-card">
         <span class="dec-num">①</span>
         <h3>设备数采资源协调</h3>
-        <dl><dt>现状</dt><dd>27 台设备中仅13 台有进展, 14 台前置未完成</dd><dt>需拍板</dt><dd class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</dd><dt>不拍板后果</dt><dd>14台设备无法进入调试阶段</dd></dl>
+        <dl><dt>现状</dt><dd>106 台设备中仅 <b>40 台</b> 有进展，<b>88 台</b> 前置未完成，逾期 <b>19 天</b></dd><dt>需拍板</dt><dd class="hl">是否协调数采实施方 9/25 前完成剩余设备通讯协议确认？</dd><dt>不拍板后果</dt><dd>国庆上线无法执行，88 台设备无法进入调试阶段</dd></dl>
       </div>
       <div class="decision-card">
         <span class="dec-num">②</span>
         <h3>品号资料责任确认</h3>
-        <dl><dt>现状</dt><dd>品号基础资料仅 <b>7 个</b>，无法满足「每组 7 个品号」模拟要求，<b>工单/物料/看板三模块零记录</b></dd><dt>需拍板</dt><dd class="hl">计划部 + 工艺部责任是否确认？何时可提供完整清单？</dd><dt>不拍板后果</dt><dd>全流程模拟无法开展，国庆上线延期风险上升</dd></dl>
+        <dl><dt>现状</dt><dd>品号基础资料仅 <b>7 个</b>，无法满足「每组 7 个品号」模拟要求，<b>工单/物料/看板三模块零记录</b></dd><dt>需拍板</dt><dd class="hl">计划部 + 工艺部责任是否确认？何时可提供完整清单？</dd><dt>不拍板后果</dt><dd>扫码上料功能无法上线，国庆上线延期风险上升</dd></dl>
       </div>
       <div class="decision-card">
         <span class="dec-num">③</span>
@@ -530,7 +533,7 @@ td.dom{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;bac
 
   <div class="foot">
     数据来源：Worklog（119条）+ Task Pool（43条）+ Progress-Event（4条）· 证据模型 [evidence-model] · 模块映射 [mes-module-taxonomy] · 进展事件规则 [progress-event-rules]<br>
-    配套文档：<code>一厂大簧MES管理视图_v0.2_20260919.md</code> · <code>一厂大簧适用范围矩阵_v0.1_20260919.md</code><br>
+    配套文档：<code>三厂小簧MES管理视图_v0.2_20260919.md</code> · <code>三厂小簧适用范围矩阵_v0.1_20260919.md</code><br>
     本页仅供投影展示 · 生成时间 2026-09-19 · V7
   </div>
 </div>
