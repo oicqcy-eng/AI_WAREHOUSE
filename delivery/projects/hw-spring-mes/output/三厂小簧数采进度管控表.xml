@@ -1,0 +1,1827 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="设备明细">
+  <Table>
+   <Column ss:Width="60"/>
+   <Column ss:Width="80"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="100"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="150"/>
+   <Column ss:Width="80"/>
+   <Column ss:Width="350"/>
+   <Row ss:Height="25">
+    <Cell><Data ss:Type="String">序号</Data></Cell>
+    <Cell><Data ss:Type="String">车间</Data></Cell>
+    <Cell><Data ss:Type="String">设备名称</Data></Cell>
+    <Cell><Data ss:Type="String">设备编号</Data></Cell>
+    <Cell><Data ss:Type="String">品牌/厂家</Data></Cell>
+    <Cell><Data ss:Type="String">型号</Data></Cell>
+    <Cell><Data ss:Type="String">通讯接口</Data></Cell>
+    <Cell><Data ss:Type="String">任务进度</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">40全自动弹簧立定机（新增）</Data></Cell>
+    <Cell><Data ss:Type="String">XY09</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨市沐栩机械厂</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">2</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">80型立式气型动立定机</Data></Cell>
+    <Cell><Data ss:Type="String">XY13</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">3</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">80型立式气型动立定机</Data></Cell>
+    <Cell><Data ss:Type="String">XY12</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨市瀚栩自动化科技有限公司</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">4</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">车间二楼4台倒角机</Data></Cell>
+    <Cell><Data ss:Type="String">XQ57-60</Data></Cell>
+    <Cell><Data ss:Type="String">华纬自研</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">无</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">5</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">弹簧立定机</Data></Cell>
+    <Cell><Data ss:Type="String">XY07</Data></Cell>
+    <Cell><Data ss:Type="String">杭州聚晨机械有限公司</Data></Cell>
+    <Cell><Data ss:Type="String">EC-1050</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">6</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">弹簧长度分选机</Data></Cell>
+    <Cell><Data ss:Type="String">XF04</Data></Cell>
+    <Cell><Data ss:Type="String">杭州卓易特科技有限公司</Data></Cell>
+    <Cell><Data ss:Type="String">ECL6</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">7</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">倒角机</Data></Cell>
+    <Cell><Data ss:Type="String">XQ52</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">8</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">电子式拉压试验机</Data></Cell>
+    <Cell><Data ss:Type="String">XF01</Data></Cell>
+    <Cell><Data ss:Type="String">凯镭迪</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">9</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">电子式拉压试验机</Data></Cell>
+    <Cell><Data ss:Type="String">XF03</Data></Cell>
+    <Cell><Data ss:Type="String">凯镭迪</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">10</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">电子式拉压试验机</Data></Cell>
+    <Cell><Data ss:Type="String">XF02</Data></Cell>
+    <Cell><Data ss:Type="String">凯镭迪</Data></Cell>
+    <Cell><Data ss:Type="String">KLD-FS01B</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">11</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM09</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">12</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM13</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">GA12-2E</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ⚠
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">13</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM01</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW-250/12</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">14</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM02</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW-250/12</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">15</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM05</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW180/6</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">16</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM03</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW250</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">17</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM04</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW250/9</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">18</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM07</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">MW400/9</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">19</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM06</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">MW50/2</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">20</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM11</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">SGM2-400</Data></Cell>
+    <Cell><Data ss:Type="String">422串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">21</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM10</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">SGM6</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">22</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM12</Data></Cell>
+    <Cell><Data ss:Type="String">湖北之江智能</Data></Cell>
+    <Cell><Data ss:Type="String">SGM9-2E</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">23</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">端面磨床</Data></Cell>
+    <Cell><Data ss:Type="String">XM14</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">WNM12-2E</Data></Cell>
+    <Cell><Data ss:Type="String">端子485</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">24</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH01</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨恒玉</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ⚠
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">25</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH02</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨恒玉</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ⚠
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">26</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH04</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨恒玉</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">27</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH03</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨恒玉</Data></Cell>
+    <Cell><Data ss:Type="String">AR-17</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ⚠
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">28</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH12</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CN420</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">29</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH06</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC315</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">30</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH07</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC420</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ⚠
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">31</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH13</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC420</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">32</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH14</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC420</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">33</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH10</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC520</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">34</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH11</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC520</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">35</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH08</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC650</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">36</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉</Data></Cell>
+    <Cell><Data ss:Type="String">XH09</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC650</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">37</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉(新）</Data></Cell>
+    <Cell><Data ss:Type="String">XH17</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC420</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">38</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">连续式热风回火炉(新）</Data></Cell>
+    <Cell><Data ss:Type="String">XH18</Data></Cell>
+    <Cell><Data ss:Type="String">杭州三立</Data></Cell>
+    <Cell><Data ss:Type="String">CNC650</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">39</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">履带式抛丸机</Data></Cell>
+    <Cell><Data ss:Type="String">XP06</Data></Cell>
+    <Cell><Data ss:Type="String">中元</Data></Cell>
+    <Cell><Data ss:Type="String">QSNB-11</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">40</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">履带式抛丸清理机</Data></Cell>
+    <Cell><Data ss:Type="String">XP04</Data></Cell>
+    <Cell><Data ss:Type="String">中元</Data></Cell>
+    <Cell><Data ss:Type="String">QSNB-11</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">41</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">全自动弹簧立定机（新增）</Data></Cell>
+    <Cell><Data ss:Type="String">XY10</Data></Cell>
+    <Cell><Data ss:Type="String">诸暨市沐栩机械厂</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">42</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">数控卷簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ36</Data></Cell>
+    <Cell><Data ss:Type="String">光虹机械股份</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">43</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">数控卷簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ51</Data></Cell>
+    <Cell><Data ss:Type="String">光虹机械股份</Data></Cell>
+    <Cell><Data ss:Type="String">CNC 8HS</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">44</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">通过式抛丸机</Data></Cell>
+    <Cell><Data ss:Type="String">XP05</Data></Cell>
+    <Cell><Data ss:Type="String">中元</Data></Cell>
+    <Cell><Data ss:Type="String">QSCCA1</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">45</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">同心度检测机</Data></Cell>
+    <Cell><Data ss:Type="String">XQ61</Data></Cell>
+    <Cell><Data ss:Type="String">杭州卓易特科技有限公司</Data></Cell>
+    <Cell><Data ss:Type="String">TJC-D2536-L60120</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">46</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ46</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">47</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ55</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">48</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ56</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">49</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ65</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">50</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ69</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">51</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ57</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY60--7WB</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">52</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ59</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY7--7WB</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">53</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ58</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY70--7WB</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">54</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ47</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY80-8</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">55</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ20</Data></Cell>
+    <Cell><Data ss:Type="String">麦斯max</Data></Cell>
+    <Cell><Data ss:Type="String">MAX WB80-7A</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">56</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ21</Data></Cell>
+    <Cell><Data ss:Type="String">麦斯Max</Data></Cell>
+    <Cell><Data ss:Type="String">MAX-WB60-8A</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">57</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ37</Data></Cell>
+    <Cell><Data ss:Type="String">麦斯max</Data></Cell>
+    <Cell><Data ss:Type="String">WB100-8A</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">58</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">线成型机（八轴多功能电脑）</Data></Cell>
+    <Cell><Data ss:Type="String">XJ30</Data></Cell>
+    <Cell><Data ss:Type="String">麦斯max</Data></Cell>
+    <Cell><Data ss:Type="String">WB100-8A</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">59</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ04</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">60</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ10</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">61</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ39</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">62</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ44</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">63</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ33</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK660</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">64</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ38</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK660</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">65</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ42</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK660</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">66</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ43</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK660</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">67</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ01</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技(金狮)</Data></Cell>
+    <Cell><Data ss:Type="String">CK660</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">68</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ34</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK690</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">69</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ68</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CK690(新）</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">70</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ14</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技(金狮)</Data></Cell>
+    <Cell><Data ss:Type="String">CK8</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">71</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ03</Data></Cell>
+    <Cell><Data ss:Type="String">SIMCO</Data></Cell>
+    <Cell><Data ss:Type="String">CSC-250</Data></Cell>
+    <Cell><Data ss:Type="String">无</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">72</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ29</Data></Cell>
+    <Cell><Data ss:Type="String">自如行自动化</Data></Cell>
+    <Cell><Data ss:Type="String">ES30W</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">73</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ32</Data></Cell>
+    <Cell><Data ss:Type="String">湖北江一特智能科技有限公司</Data></Cell>
+    <Cell><Data ss:Type="String">JTC740</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">74</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ40</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-335</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">75</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ09</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-335A</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">76</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ45</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-335A</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">77</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ05</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-426</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">78</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ26</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-550</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">79</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ27</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-550</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">80</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ25</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK-590</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">81</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ41</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK335A</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">82</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">压簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ12</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">TK580</Data></Cell>
+    <Cell><Data ss:Type="String">无</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">83</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ49</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">84</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ50</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">85</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ48</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">86</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ52</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">87</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ53</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">88</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ61</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">89</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ62</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">90</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ63</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">91</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ64</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">92</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ76</Data></Cell>
+    <Cell><Data ss:Type="String">东莞新永腾</Data></Cell>
+    <Cell><Data ss:Type="String">CMM-12-236R</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">93</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ75</Data></Cell>
+    <Cell><Data ss:Type="String">东莞新永腾</Data></Cell>
+    <Cell><Data ss:Type="String">CMM-12-23R</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">94</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ08</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">CMM-12-600RW</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">95</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ15</Data></Cell>
+    <Cell><Data ss:Type="String">SIMCO</Data></Cell>
+    <Cell><Data ss:Type="String">CNC-620RE</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">96</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ22</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">CNC-625Z</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">97</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ23</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CNC-626A</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">98</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ35</Data></Cell>
+    <Cell><Data ss:Type="String">浙江万能弹簧机械</Data></Cell>
+    <Cell><Data ss:Type="String">CNC635Z</Data></Cell>
+    <Cell><Data ss:Type="String">串口</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">99</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ24</Data></Cell>
+    <Cell><Data ss:Type="String">创宇科技</Data></Cell>
+    <Cell><Data ss:Type="String">CNC642A</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">100</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ60</Data></Cell>
+    <Cell><Data ss:Type="String">自如行自动化</Data></Cell>
+    <Cell><Data ss:Type="String">ES30W</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">101</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ28</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY10-12</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">102</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ17</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY28A-12R</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">103</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ07</Data></Cell>
+    <Cell><Data ss:Type="String">麦斯max</Data></Cell>
+    <Cell><Data ss:Type="String">MAX 35T-3A</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">104</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机</Data></Cell>
+    <Cell><Data ss:Type="String">XJ54</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">YJ50-13R</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">105</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">异形簧机（无凸轮七轴电脑弹簧机）</Data></Cell>
+    <Cell><Data ss:Type="String">XJ31</Data></Cell>
+    <Cell><Data ss:Type="String">精业机械</Data></Cell>
+    <Cell><Data ss:Type="String">JY60-7</Data></Cell>
+    <Cell><Data ss:Type="String"></Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☐
+②开放ModbusTCP协议 ☐
+③提供数据点位地址表 ☐
+④厂家处理通讯接口/开放信息 ☐
+⑤DB支持MySQL/CSV格式 ☐
+⑥安装天枢控制器 ☐
+⑦调试完成（数据校对） ☐
+⑧MES对接完成 ☐</Data></Cell>
+   </Row>
+   <Row ss:Height="130">
+    <Cell><Data ss:Type="Number">106</Data></Cell>
+    <Cell><Data ss:Type="String">小簧车间</Data></Cell>
+    <Cell><Data ss:Type="String">油移印机（新）</Data></Cell>
+    <Cell><Data ss:Type="String">XA01</Data></Cell>
+    <Cell><Data ss:Type="String">宁波志远印刷设备制造有限公司</Data></Cell>
+    <Cell><Data ss:Type="String">ZY-170AT-PLC</Data></Cell>
+    <Cell><Data ss:Type="String">RJ45</Data></Cell>
+    <Cell ss:WrapText="1" ss:VerticalAlign="Top"><Data ss:Type="String">①IP及端口号 ☑
+②开放ModbusTCP协议 ☑
+③提供数据点位地址表 ☑
+④厂家处理通讯接口/开放信息 ☑
+⑤DB支持MySQL/CSV格式 ☑
+⑥安装天枢控制器 ☑
+⑦调试完成（数据校对） ☑
+⑧MES对接完成 ☑</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

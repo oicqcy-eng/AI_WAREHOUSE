@@ -29,10 +29,24 @@
 
 ## 卡片索引
 
-| # | 日期 | 系统 | 厂区 | 报错简述 | 状态 |
-|---|------|------|------|---------|------|
-| 1 | 2026-08-15 | sMES | 一厂大簧 | digiwin.kmi.smes 报错（截图待补全内容） | ⏳ 待补全 |
+| 🚀 **[快速判定规则](快速判定规则.md)** — 5 分钟定位根因方向
+
+| # | 日期 | 系统 | 厂区 | 报错简述 | 涉及表 | 状态 |
+|---|------|------|------|---------|------|------|
+| 1 | 2026-08-15 | sMES | 一厂大簧 | digiwin.kmi.smes 报错（截图待补全内容） | TBD | ⏳ 待补全 |
 | 2 | 2026-08-15 | sMES | 一厂大簧 | 首站扫码上料「条码不存在MES中」 | ✅ 根因已定：U9 未发料/未同步（详见卡内证据链） |
+| 3 | 2026-08-16 | sMES | 一厂大簧 | 扫码上料数量核对 | Tbloemomateriallist | ✅ |
+| 4 | 2026-08-21 | sMES | 三厂小簧 | 派工调度中心无权限按钮 | TBLOPGROUPPERMISSION | ✅ |
+| 5 | 2026-09-24 | sMES | 二厂大簧 | 车间 MES 上不了料（工单未同步） | TBLOEMOBASIS, esb_iqc_receipt_outbox | ✅ |
+| 6 | 2026-09-24 | sMES | 一厂大簧 | 工单二维码打印失败_无产品流程 | TBLPRSPROCESSBASIS | ✅ |
+| 7 | 2026-09-24 | sMES | 一厂大簧 | U9到MES同步失败_多工单缺失 | TBLOEMOBASIS | ✅ |
+| 8 | 2026-09-25 | sMES | 一厂大簧 | 前置作业打印流程卡失败_全量未同步 | — | ✅ |
+| 9 | 2026-09-25 | sMES | 一厂大簧 | 前置作业打印流程卡失败_数据已同步 | — | ✅ |
+| 10 | 2026-10-04 | sMES | 一厂大簧 | 扫码上料「条码不存在ESB」（MATERIALLOTNO异常） | ESB_IssueWoItem_Queue, TBLOEMOMATERIALINBASIS_ERP | ✅ |
+| 11 | 2026-10-04 | sMES | 一厂大簧 | 子作业报工倒角「报不了」（已报过工） | TBLWIPSUBOPCONT_PARTIALOUT | ✅ |
+| 12 | 2026-10-04 | sMES | 一厂大簧 | 扫码上料「有发料清单但无发料现况」 | TBLWIPEQPMATERIALSTATE, Tbloemomateriallist | ✅ |
+| 14 | 2026-10-08 | sMES | 二厂大簧 | 流程卡无炉号 | MO_MO.DescFlexField_PrivateDescSeg1 | ✅ |
+| 13 | 2026-10-08 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」 | TBLWIPSUBOPCONT_PARTIALOUT, TBLPRDSUBOPBASIS | ✅ |
 
 ## 规则
 
@@ -40,3 +54,4 @@
 2. **跨厂区共库的报错**（如 Home 共库各厂都有）→ 放本项目根级一张卡，标注涉及厂区；**厂区专属** → 卡内标注，可拆子目录
 3. **同类报错复发** → 在对应卡上追加「复发记录」，不另建卡
 4. 每次排查在 worklog 建任务（所属项目=`华纬MES项目`，类型=系统维护），卡上回填任务号
+5. **定期复核**：每 30 天复核一次所有排障卡的表名/字段/结论有效性，过期结论标注失效并指向正确版本（详见 [trcard-stale-detection](memory/trcard-stale-detection.md)）

@@ -8,3 +8,9 @@
 - [worklog缺字段填法](memory/bitable-missing-default-policy.md) — 结果类型/业务模块/项目阶段/问题来源无兜底，判不了问用户
 
 - [源头治理原则](source-governance-principle.md) — 仓库治理指导原则：写入点约束优先于事后清理；4个边界条件+决策矩阵
+- [no-change-without-approval](no-change-without-approval.md) — 禁止在未确认目的前做任何变更，所有更改必须用户同意才能执行，不得乱猜
+- [sMES表名错误修正](smes-table-errors-fixed.md) — TBLOEMOBASIS≠TBLORDERBASIS，产品流程需两步查（09-25复盘修正）
+- [零行反推规则](zero-row-reversal-rule.md) — 连续2张表查不到时先怀疑表错了，不要直接下结论
+- [inbox资料审计](output/2026-09-25_inbox-资料审计验证报告.md) — 2026-09-25 对 inbox/资料/ 22 个文件的连库验证与归档建议
+- [排障卡定期复核](trcard-stale-detection.md) — 每30天复核 ops-knowledge/ 下排障卡的表名/字段/结论有效性（09-25 发现卡003结论已过期）
+- [FreeLLMAPI升级方法](freellmapi-upgrade.md) — git tag发布制+.env/data受gitignore保护，升级不丢密钥
