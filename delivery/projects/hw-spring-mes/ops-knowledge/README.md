@@ -45,8 +45,15 @@
 | 10 | 2026-10-04 | sMES | 一厂大簧 | 扫码上料「条码不存在ESB」（MATERIALLOTNO异常） | ESB_IssueWoItem_Queue, TBLOEMOMATERIALINBASIS_ERP | ✅ |
 | 11 | 2026-10-04 | sMES | 一厂大簧 | 子作业报工倒角「报不了」（已报过工） | TBLWIPSUBOPCONT_PARTIALOUT | ✅ |
 | 12 | 2026-10-04 | sMES | 一厂大簧 | 扫码上料「有发料清单但无发料现况」 | TBLWIPEQPMATERIALSTATE, Tbloemomateriallist | ✅ |
-| 14 | 2026-10-08 | sMES | 二厂大簧 | 流程卡无炉号 | MO_MO.DescFlexField_PrivateDescSeg1 | ✅ |
 | 13 | 2026-10-08 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」 | TBLWIPSUBOPCONT_PARTIALOUT, TBLPRDSUBOPBASIS | ✅ |
+| 14 | 2026-10-08 | sMES | 二厂大簧 | 流程卡无炉号 | MO_MO.DescFlexField_PrivateDescSeg1 | ✅ |
+
+## 参考文档
+
+| 文档 | 用途 | 更新日期 |
+|------|------|---------|
+| **[快速判定规则](快速判定规则.md)** | 5分钟定位报错根因方向 | 2026-10-09 |
+| **[sMES ERRORNO字典](sMES_ERRORNO字典.md)** | 199条错误码→中文描述映射（来源：TBLQCREASONBASIS） | 2026-10-09 |
 
 ## 规则
 
