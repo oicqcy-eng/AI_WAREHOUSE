@@ -35,6 +35,39 @@ description: 处理 inbox 新资料——判断归属(项目/厂区/共用)、�
 
 **注意**：图片识别是 AI 能力，不需要 OCR 脚本。只有当图片太大/格式特殊时，才用 `.claude/skills/archive-learning/scripts/ocr.ps1` 预处理。
 
+#### 1.3 视频/录屏型资料（inbox 投喂）
+
+**触发条件**：用户在 `delivery/inbox/` 放入视频文件（.mp4/.avi/.mov/.mkv 等）。
+
+**处理流程**：
+1. **提取关键帧**：用 ffmpeg 按 1帧/2秒 抽取（可调 fps），scale 到 1200px 宽以提升 OCR 准确率
+2. **OCR 文字识别**：对每帧用 Windows 内置 OCR 引擎识别文字，带时间戳标注
+3. **语音转文字**（可选）：提取音频后用 Whisper 转写（适合口述/讲解类视频）
+4. **综合分析**：将 OCR 结果 + 转写结果 + 帧截图综合，判断视频内容
+5. **判断归属**（参照 §2 归属判断表）
+6. **归档**：原始视频留 `inbox/`，提炼结果按类型归档
+
+**脚本**：
+- `.claude/skills/archive-learning/scripts/video-ocr.ps1` — 提取帧 + OCR（屏幕录制/界面演示/文字内容）
+- `.claude/skills/archive-learning/scripts/video-analyze.ps1` — 提取音频 + Whisper 转写（口述/讲解内容）
+- `.claude/skills/archive-learning/scripts/ocr.ps1` — 单张图片 OCR（Windows 内置，兜底用）
+
+**用法**：
+```powershell
+# 文字/屏幕录制（OCR）
+.\video-ocr.ps1 -Path "C:\path\to\video.mp4"
+.\video-ocr.ps1 -Path "video.mp4" -Fps 1/5 -Width 1200
+
+# 口述内容（Whisper 转写）
+.\video-analyze.ps1 -Path "video.mp4"
+.\video-analyze.ps1 -Path "video.mp4" -Model small
+```
+
+**最佳实践**：两个工具配合使用
+- `video-ocr.ps1` 用于界面截图、文字叠加、操作演示
+- `video-analyze.ps1` 用于语音讲解、口述内容
+- 混合内容时两个都跑，合并结果
+
 ### 2. 判断归属（先问"以后谁会用"）
 
 **核心启发**：先问一句「以后谁会用」。不用纠结太细。
