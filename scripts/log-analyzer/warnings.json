@@ -1,0 +1,24 @@
+{
+  "decode_fail": [],
+  "parse_fail": [
+    {
+      "file": "..\\..\\delivery\\inbox\\Logs\\ERROR_2026-09-08-14.log",
+      "line": 148,
+      "reason": "partial",
+      "preview": "2026-09-08 14:17:31.6165|ERROR[185]无法载入服务 []|无法载入服务 []    在 sMES_Base.Methods.Providers.ServiceProvider.GetServiceClass(ServiceInfo _ServiceInfo)\n   在 sMES_Base.Methods.Providers.ServiceProvider.LoadS"
+    },
+    {
+      "file": "..\\..\\delivery\\inbox\\Logs\\ERROR_2026-09-08-14.log",
+      "line": 152,
+      "reason": "partial",
+      "preview": "2026-09-08 14:17:34.5931|ERROR[200]无法载入服务 []|无法载入服务 []    在 sMES_Base.Methods.Providers.ServiceProvider.GetServiceClass(ServiceInfo _ServiceInfo)\n   在 sMES_Base.Methods.Providers.ServiceProvider.LoadS"
+    },
+    {
+      "file": "..\\..\\delivery\\inbox\\Logs\\ERROR_2026-09-08-14.log",
+      "line": 156,
+      "reason": "partial",
+      "preview": "2026-09-08 14:17:34.7863|ERROR[17]无法载入服务 []|无法载入服务 []    在 sMES_Base.Methods.Providers.ServiceProvider.GetServiceClass(ServiceInfo _ServiceInfo)\n   在 sMES_Base.Methods.Providers.ServiceProvider.LoadSe"
+    }
+  ],
+  "orphan_lines": []
+}
