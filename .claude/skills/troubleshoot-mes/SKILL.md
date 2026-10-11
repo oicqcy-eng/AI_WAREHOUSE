@@ -1,6 +1,8 @@
 ---
 name: troubleshoot-mes
 description: MES/U9C 报错诊断工作流——收到报错截图/信息后，提取证据、定位系统、只读排查、输出诊断结论。Use when: 用户发 MES/U9C 报错截图、说"排查""报错""异常""错误""为什么上不了料""为什么扫不了码""帮我查一下这个报错""帮我定位"等。需同时满足两个条件之一：(1) 消息含截图/图片 且 (2) 出现 MES/U9C/LIMS 相关报错语义。勿用于普通文档阅读、代码审查、数据报表（该用其他 skill）。
+version: 1.0.0
+lastUpdated: 2026-10-11
 ---
 
 # troubleshoot-mes — MES/U9C 报错诊断工作流

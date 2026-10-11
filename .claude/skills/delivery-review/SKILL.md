@@ -1,6 +1,8 @@
 ---
 name: delivery-review
 description: 复核客户项目交付物(各项目 output/ 成品)的质量、合规脱敏与完整性，确保达到交付标准。Use when: 交付前把关、收到新交付物/报告要复核、用户说"复核""检查交付物""交付把关""验收"。勿用于代码/PR 审查（该用 code-review）与现场技术排查。
+version: 1.0.0
+lastUpdated: 2026-10-11
 ---
 
 # 交付物复核

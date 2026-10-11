@@ -1,3 +1,13 @@
+---
+name: defuddle
+description: >
+  从网页中提取干净的正文内容，移除侧边栏、广告、注释和导航。
+  触发条件：用户提供 URL 并要求"提取内容""清理页面""转 Markdown"。
+  不要用于：图片识别、代码生成、数据分析。
+version: 1.0.0
+lastUpdated: 2026-10-11
+---
+
 # Defuddle — Web Page Content Extraction
 
 Extract clean article content from web pages, removing clutter like sidebars, ads, comments, and navigation.

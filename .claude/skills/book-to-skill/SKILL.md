@@ -1,3 +1,13 @@
+---
+name: book-to-skill
+description: >
+  将书籍、课程、访谈、文档转换为可复用的 Claude Code Skill。
+  触发条件：用户提供文档（PDF/Markdown/课程内容）并要求"转 Skill""做成 skill""提取为技能"。
+  不要用于：直接阅读文档、代码审查、数据处理。
+version: 1.0.0
+lastUpdated: 2026-10-11
+---
+
 # Book-to-Skill — Convert Documents to Claude Code Skills
 
 Convert books, courses, interviews, and documentation into reusable Claude Code skills.

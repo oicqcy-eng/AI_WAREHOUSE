@@ -3,6 +3,8 @@ name: contract-keeper
 description: 架构质检员——检查仓库的数据格式、字段定义、工具接口、Agent约定是否被破坏。在修改仓库前后运行，发现契约违规时报告给人类。不要自动修复，只报告问题。
 disable-model-invocation: true
 allowed-tools: Bash(node scripts/validate-contract.js*)
+version: 1.0.0
+lastUpdated: 2026-10-11
 ---
 
 # Contract Keeper — 架构质检员

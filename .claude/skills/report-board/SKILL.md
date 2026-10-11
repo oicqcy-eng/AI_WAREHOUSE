@@ -1,6 +1,8 @@
 ---
 name: report-board
 description: 用「控制台风汇报板」模板生成模块化 HTML 汇报页——深墨蓝底+青绿信号+琥珀警示+等宽日期，6 标准区块按需拼装，浏览器投影。Use when: 要出 HTML 汇报/投影版(协同会/周例会/专项汇报)、用户说"汇报版""主持人版""生成汇报页"。勿用于纯 MD 汇报或强交互数据看板（该用 dataviz）。
+version: 1.0.0
+lastUpdated: 2026-10-11
 ---
 
 # 控制台风汇报板（report-board）
