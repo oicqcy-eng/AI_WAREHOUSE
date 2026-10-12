@@ -23,10 +23,12 @@ function specFor(type) {
   if (!spec) throw new Error('彩票类型必须是 dlt 或 ssq');
   return spec;
 }
+
 function readJson(file) {
   const resolved = path.resolve(file);
   return JSON.parse(fs.readFileSync(resolved, 'utf8'));
 }
+
 function validateDraws(type, draws, { requireChronological = true } = {}) {
   const spec = specFor(type);
   const errors = [];
@@ -68,6 +70,7 @@ function validateDraws(type, draws, { requireChronological = true } = {}) {
   });
   return errors;
 }
+
 function makeRng(seed) {
   let state = (Number(seed) >>> 0) || 0x6d2b79f5;
   return function rng() {
@@ -78,6 +81,7 @@ function makeRng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
 function sampleWithoutReplacement(min, max, count, rng = Math.random) {
   const pool = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   for (let i = pool.length - 1; i > 0; i--) {
@@ -86,9 +90,11 @@ function sampleWithoutReplacement(min, max, count, rng = Math.random) {
   }
   return pool.slice(0, count).sort((a, b) => a - b);
 }
+
 function numberList(draw, pool) {
   return pool.scalar ? [draw[pool.key]] : draw[pool.key];
 }
+
 function statsForPool(draws, pool) {
   const frequency = Object.fromEntries(Array.from({length: pool.max-pool.min+1}, (_,i) => [pool.min+i, 0]));
   for (const draw of draws) for (const n of numberList(draw, pool)) frequency[n]++;
@@ -102,6 +108,7 @@ function statsForPool(draws, pool) {
   }
   return { frequency, omission };
 }
+
 function combinationFromStrategy(type, draws, strategy, rng = Math.random) {
   const spec = specFor(type);
   return Object.fromEntries(spec.pools.map(pool => {
@@ -111,23 +118,63 @@ function combinationFromStrategy(type, draws, strategy, rng = Math.random) {
     }
     const stats = statsForPool(draws, pool);
     let ranked = Array.from({length: pool.max-pool.min+1}, (_,i) => pool.min+i);
+
+    // 添加随机扰动，避免生成完全相同的组合
+    const shuffle = () => {
+      for (let i = ranked.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [ranked[i], ranked[j]] = [ranked[j], ranked[i]];
+      }
+    };
+
     if (strategy === 'hot') {
+      // 先按频率排序，然后局部洗牌允许同频率号码随机排列
       ranked.sort((a,b) => stats.frequency[b]-stats.frequency[a] || a-b);
+      // 对相同频率的号码进行洗牌
+      let i = 0;
+      while (i < ranked.length) {
+        const freq = stats.frequency[ranked[i]];
+        let j = i;
+        while (j < ranked.length && stats.frequency[ranked[j]] === freq) j++;
+        if (j - i > 1) {
+          const segment = ranked.slice(i, j);
+          segment.sort(() => rng() - 0.5);
+          ranked.splice(i, j - i, ...segment);
+        }
+        i = j;
+      }
     } else if (strategy === 'cold') {
+      // 先按遗漏值排序，然后局部洗牌
       ranked.sort((a,b) => {
         const oa = stats.omission[a], ob = stats.omission[b];
         if (oa === null && ob !== null) return -1;
         if (ob === null && oa !== null) return 1;
         return (ob ?? -1) - (oa ?? -1) || a-b;
       });
+      // 对相同遗漏值的号码进行洗牌
+      let i = 0;
+      while (i < ranked.length) {
+        const omA = stats.omission[ranked[i]];
+        let j = i;
+        while (j < ranked.length && stats.omission[ranked[j]] === omA) j++;
+        if (j - i > 1) {
+          const segment = ranked.slice(i, j);
+          segment.sort(() => rng() - 0.5);
+          ranked.splice(i, j - i, ...segment);
+        }
+        i = j;
+      }
     } else throw new Error(`未知策略：${strategy}`);
+
     const nums = ranked.slice(0, pool.count).sort((a,b) => a-b);
     return [pool.key, pool.scalar ? nums[0] : nums];
   }));
 }
+
 function intersectionCount(a, b) {
   const arrA = Array.isArray(a) ? a : [a];
   const arrB = Array.isArray(b) ? b : [b];
   return arrA.filter(n => arrB.includes(n)).length;
 }
+
 module.exports = { SPECS, specFor, readJson, validateDraws, makeRng, sampleWithoutReplacement, statsForPool, combinationFromStrategy, intersectionCount };
