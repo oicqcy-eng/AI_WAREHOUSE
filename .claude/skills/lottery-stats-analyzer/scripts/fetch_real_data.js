@@ -63,10 +63,11 @@ function isSafeURL(urlStr) {
 }
 
 async function fetchFromURL(url, type) {
-  console.log(`正在从 ${url} 获取数据...`);
-
   // SSRF 防护：验证 URL 安全性
   isSafeURL(url);
+  // 日志中只输出域名和路径，不输出完整 URL（避免泄露凭据）
+  const safeUrl = new URL(url);
+  console.log(`正在从 ${safeUrl.origin}${safeUrl.pathname} 获取数据...`);
 
   const response = await fetch(url, {
     headers: { 'Accept': 'application/json' },

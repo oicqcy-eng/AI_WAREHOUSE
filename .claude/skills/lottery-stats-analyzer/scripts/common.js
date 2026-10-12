@@ -24,8 +24,15 @@ function specFor(type) {
   return spec;
 }
 
+// 允许读取数据的目录（防止路径穿越攻击）
+const ALLOWED_DATA_DIR = path.resolve(__dirname, '..', 'data');
+
 function readJson(file) {
   const resolved = path.resolve(file);
+  // 路径穿越防护：确保文件在允许的目录内
+  if (!resolved.startsWith(ALLOWED_DATA_DIR + path.sep) && resolved !== ALLOWED_DATA_DIR) {
+    throw new Error(`拒绝访问：文件路径 ${resolved} 不在允许的数据目录 ${ALLOWED_DATA_DIR} 内`);
+  }
   return JSON.parse(fs.readFileSync(resolved, 'utf8'));
 }
 
