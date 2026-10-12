@@ -24,8 +24,49 @@ const KNOWN_SOURCES = {
   // ssq: 'https://example.com/api/ssq/history'
 };
 
+function isSafeURL(urlStr) {
+  try {
+    const url = new URL(urlStr);
+    const hostname = url.hostname.toLowerCase();
+
+    // Block private/reserved IP ranges and localhost
+    const unsafePatterns = [
+      /^127\./,           // 127.0.0.0/8 - Loopback
+      /^10\./,            // 10.0.0.0/8 - Private
+      /^172\.(1[6-9]|2\d|3[01])\./,  // 172.16.0.0/12 - Private
+      /^192\.168\./,      // 192.168.0.0/16 - Private
+      /^169\.254\./,      // 169.254.0.0/16 - Link-local
+      /^::1$/,            // IPv6 loopback
+      /^fe80:/i,          // IPv6 link-local
+      /^localhost$/,      // localhost
+      /^unix:/i,          // Unix sockets
+      /^file:/i,          // Local files
+      /^data:/i           // Data URIs
+    ];
+
+    for (const pattern of unsafePatterns) {
+      if (pattern.test(hostname)) {
+        throw new Error(`拒绝访问不安全地址：${hostname}（可能是内网地址）`);
+      }
+    }
+
+    // Only allow https:// and http:// protocols
+    if (!/^https?:$/i.test(url.protocol)) {
+      throw new Error(`不支持的协议：${url.protocol}（仅允许 https:// 或 http://）`);
+    }
+
+    return true;
+  } catch (e) {
+    if (e.message.includes('拒绝') || e.message.includes('不支持')) throw e;
+    throw new Error(`URL 格式无效：${e.message}`);
+  }
+}
+
 async function fetchFromURL(url, type) {
   console.log(`正在从 ${url} 获取数据...`);
+
+  // SSRF 防护：验证 URL 安全性
+  isSafeURL(url);
 
   const response = await fetch(url, {
     headers: { 'Accept': 'application/json' },
