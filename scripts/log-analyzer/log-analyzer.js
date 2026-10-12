@@ -13,6 +13,7 @@
  *   - 不做根因诊断、不给出 P0/P1、不修改原始日志
  *   - 规则可配置扩展（见 rules.js）
  *   - 同一事件聚类标注可信程度，避免把时间接近直接当成同一故障
+ *   - 防止路径遍历攻击：仅允许访问 delivery/inbox/Logs/ 及其子目录
  */
 
 const fs = require('fs');
@@ -20,6 +21,31 @@ const path = require('path');
 const { RULES } = require('./rules.js');
 const { parseFileBuffer } = require('./lib/parser.js');
 const { cluster } = require('./lib/cluster.js');
+
+/**
+ * 验证提供的路径是否在安全基础目录内（解决路径遍历和符号链接风险）
+ * @param {string} pathToCheck - 要检查的文件或目录路径
+ * @param {string} baseDir - 安全基础目录
+ * @returns {boolean} - 如果在安全范围内返回true
+ */
+function isSafeDir(pathToCheck, baseDir) {
+  let resolvedPath;
+  let resolvedBase;
+
+  try {
+    // 使用 realpathSync 解析符号链接并获取实际路径
+    resolvedPath = fs.realpathSync(path.resolve(pathToCheck));
+    resolvedBase = fs.realpathSync(path.resolve(baseDir));
+  } catch {
+    // 如果路径不存在或无法访问，则视为不安全
+    return false;
+  }
+
+  // 确保解析后的路径以基础目录开头（并在末尾添加路径分隔符以避免前缀匹配问题）
+  // 允许路径正是基础目录本身，或是其子路径
+  return resolvedPath === resolvedBase ||
+         resolvedPath.startsWith(resolvedBase + path.sep);
+}
 
 /** 解析目录下所有 *.log 文件（不递归；可按前缀过滤，如 ERROR） */
 function parseDir(dirPath, filterPrefix) {
@@ -42,6 +68,11 @@ function parseDir(dirPath, filterPrefix) {
   };
 
   for (const file of files) {
+    // 安全检查：确保文件在允许的目录范围内
+    if (!isSafeDir(file, path.join(process.cwd(), 'delivery', 'inbox', 'Logs'))) {
+      continue; // 跳过不在安全范围内的文件
+    }
+
     const buf = fs.readFileSync(file);
     const parsed = parseFileBuffer(buf, path.relative(process.cwd(), file));
 
@@ -358,6 +389,12 @@ function main() {
   }
 
   // 只处理 ERROR 日志，避免把巨大的 DEBUG/TRACE 读进内存
+  // 安全检查：确保目录在允许的范围内
+  const baseDir = path.join(process.cwd(), 'delivery', 'inbox', 'Logs');
+  if (!isSafeDir(dir, baseDir)) {
+    console.error(`错误：指定目录超出允许范围（仅限 ${baseDir} 及其子目录）`);
+    process.exit(1);
+  }
   const { records, warnings } = parseDir(dir, 'ERROR');
   const analysis = buildAnalysis(records, warnings, dir);
 
