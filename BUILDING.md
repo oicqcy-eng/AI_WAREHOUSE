@@ -323,6 +323,21 @@ skills/            ★ 可复用 Claude Skills（SKILL.md 格式）
 
 ## 🗒️ 自动会话日志
 
+### 2026-10-12 11:18 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    4bb05c1f chore: 提交仪表盘数据修正和 BUILDING.md 更新
+    2b37530d chore: 清理 tmp/ 目录，备份重要脚本到 scripts/
+    7fad3305 fix: 修正三厂小簧仪表盘生成时间（应为 2026-10-12）
+    f16898ad feat: 新增变更影响审计 Skill
+    387bded5 docs: 新增变更影响审计报告，建立变更控制意识
+    7c828154 fix: 修正仪表盘数据不一致问题
+    50f715fa docs: 新增 MES 领域知识库（v7仪表盘方法论+点检控管规则+故障案例）
+    db6b1c5f docs: 新增排障卡-三厂小簧TBLWIPEQPQCLISTDETAIL主键冲突（XY01案例）
+    45ce700b fix: 修正三厂小簧 V7.3 逾期天数为 32 天（基准8-31，截至10-12）
+    55b49e6b fix: 修正重庆 sMES V7.3 数采进度为 100%（32台一期已完成）
+```
+
 ### 2026-10-12 10:56 (session: unknown)
 本次会话相关提交（去重，最近10条）:
 ```
