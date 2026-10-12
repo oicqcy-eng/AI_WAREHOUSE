@@ -14,7 +14,11 @@
 ```
 docs/industry-knowledge/
 ├── README.md            ← 本文件(索引入口)
-├── mes/                 MES 领域知识（鼎华SMES 等）
+├── mes/                 MES 领域知识（鼎华SMES 等）【2026-10-12 新增】
+│   ├── README.md        ← MES 知识索引
+│   ├── v7-dashboard-lessons.md  ← 仪表盘开发方法论（含数据核验铁律）
+│   ├── equipment-checkup-control-modes.md  ← 点检控管模式定义
+│   └── cases/           ← 故障案例库
 ├── erp/                 ERP 领域知识（鼎捷U9 等）
 ├── automotive/          汽配行业知识与案例
 ├── lean/                精益生产/改善方法论
