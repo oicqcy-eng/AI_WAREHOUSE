@@ -4,6 +4,7 @@
  * 使用卡方检验、游程检验等方法
  */
 
+const path = require('node:path');
 const { specFor, readJson, validateDraws, statsForPool } = require('./common');
 
 // ========== 卡方检验 ==========
@@ -175,8 +176,18 @@ if (!type || !file) {
   process.exit(2);
 }
 
+// 路径验证：防止路径穿越攻击
+const SCRIPT_DIR = path.resolve(__dirname);
+const DATA_DIR = path.resolve(SCRIPT_DIR, '..', 'data');
+const resolvedFile = path.resolve(file);
+if (!resolvedFile.startsWith(DATA_DIR + path.sep) && resolvedFile !== DATA_DIR) {
+  console.error(`❌ 路径访问被拒绝：${file}`);
+  console.error(`   允许的路径: ${DATA_DIR}/`);
+  process.exit(1);
+}
+
 try {
-  const data = readJson(file);
+  const data = readJson(resolvedFile);
   const errors = validateDraws(type, data);
   if (errors.length) throw new Error(errors.join('\n'));
 
