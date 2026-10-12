@@ -179,8 +179,11 @@ if (!type || !file) {
 // 路径验证：防止路径穿越攻击
 const SCRIPT_DIR = path.resolve(__dirname);
 const DATA_DIR = path.resolve(SCRIPT_DIR, '..', 'data');
-const resolvedFile = path.resolve(file);
-if (!resolvedFile.startsWith(DATA_DIR + path.sep) && resolvedFile !== DATA_DIR) {
+// 处理相对路径：相对于脚本目录解析（与readJson保持一致）
+const resolvedFile = path.resolve(SCRIPT_DIR, '..', file);
+const normalizedResolved = resolvedFile.replace(/\\/g, '/');
+const normalizedDataDir = DATA_DIR.replace(/\\/g, '/');
+if (!normalizedResolved.startsWith(normalizedDataDir + '/') && normalizedResolved !== normalizedDataDir) {
   console.error(`❌ 路径访问被拒绝：${file}`);
   console.error(`   允许的路径: ${DATA_DIR}/`);
   process.exit(1);
