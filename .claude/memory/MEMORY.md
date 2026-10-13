@@ -1,0 +1,66 @@
+# Memory Index
+
+- [weekly-report-data-pack](weekly-report-data-pack.md) — 周报取数先跑 export-range.js 数据包（勿手工探测/整段打印卡点）；字段契约 data/worklog/SCHEMA.md
+- [not-responsible-er-chang](not-responsible-er-chang.md) — 二厂大簧sMES项目非用户职责范围，盘点/资产/优化默认排除该厂区
+- [knowledge-sedimentation-not-logged](knowledge-sedimentation-not-logged.md) — 知识沉淀/认知更新类动作无需默认登记日志或任务（文档/卡片本身即记录）；只有用户明确要求或属实际工作动作才记
+- [report-board-html-style](report-board-html-style.md) — 用户认可的控制台风 HTML 汇报版式：深墨蓝+青绿信号+琥珀警示，已沉淀 report-board skill，投影版汇报默认复用
+- [report-deliverables-default-md](report-deliverables-default-md.md) — 汇报文件默认只出 MD；DOCX/HTML 按需补，DOCX 本地脚本转换不耗模型 token 随时免费补
+- [worklog-dashboard-on-demand](worklog-dashboard-on-demand.md) — 写日志/任务后默认不生成 dashboard.html（本地脚本全量渲染不费模型 token），需要时再跑
+- [delegated-task-autonomy](delegated-task-autonomy.md) — 用户派发任务后离开时，授权我自主决定所有权限确认（推荐选择即可），不打断不追问；优先用PowerShell少弹窗
+- [cq-daily-report-means-report-data](cq-daily-report-means-report-data.md) — 重庆/报工语境"X日工作日报"=连库跑当日报工数据报表，非工作内容记录(8-19误解被纠正)
+- [module-onboarding-log](module-onboarding-log.md) — 模块上线进程日志：新功能模块单独列【模块上线进程】条，一眼看出全项目模块上线轨迹
+- [field-interpretation-priority](field-interpretation-priority.md) — 字段取值准则：尽可能从描述解读最合适选项，拿不准关键字段随时问用户选择，不硬猜不偷懒
+- [chongqing-opno-translation](chongqing-opno-translation.md) — 重庆OPNO译名铁律：LW=冷弯(非拉弯)；翻译OPNO前必查工序作业站字典，不凭记忆(08-15报表再犯被纠正)
+- [worklog-tools-pitfalls](worklog-tools-pitfalls.md) — worklog工具6坑：update是部分字段合并/日期用本地时间/findTask返回{rec,file}/停服务再写/路径/同步三处输出
+- [smes-vs-jiukun-system-boundary](smes-vs-jiukun-system-boundary.md) — 鼎捷sMES vs 老MES(玖坤)两个系统：SQL/字典全是sMES，玖坤只涉点检表导出
+- [smes-vs-lims-system-boundary](smes-vs-lims-system-boundary.md) — 多系统/多服务器拓扑：共库sMES_Home_Prod(除重庆/泽根外的sMES)、独立服务器(重庆sMES/泽根sMES/LIMS)、独立系统(U9C/玖坤)
+- [u9c-db-connected](u9c-db-connected.md) — U9C ERP数据库已连库启用(2026-08-21)：192.168.200.16/HWAWAYU9CDB/--profile u9c/只读，IQC对接核心表esb_iqc_receipt_outbox，资产data/u9-sql/
+- [smes-dictionary-coverage-gap](smes-dictionary-coverage-gap.md) — sMES查表结构四层查找(192主字典→09补录68表→设计文档raw原件580张→连库)；主字典只覆盖生产库1472表13%，1281缺口=580设计文档可查+701真生产独有(2026-08-23甄审复核确认)
+- [qms-iqc-needs-u9-pqc-independent](qms-iqc-needs-u9-pqc-independent.md) — QMS检验边界：IQC(来料检)需对接U9不对接用不起来；PQC(过程检)独立可用不受IQC阻塞
+- [feishu-active-table-copy](feishu-active-table-copy.md) — 工作日志已完全本地化(worklog/)，飞书表归档为历史只读，写入走本地工具不走API
+- [bitable-missing-default-policy](bitable-missing-default-policy.md) — 缺字段填法：结果类型/业务模块/项目阶段禁止兜底（判不了问用户或留空），优先级等仍取最低档
+- [inbox-meeting-input-window](inbox-meeting-input-window.md) — 日常工作数据输入窗口=纪要文件读取来源，读取后归类写入飞书工作日志
+- [feishu-option-name-not-id](feishu-option-name-not-id.md) — 飞书写记录单选字段必须用选项名而非选项ID，否则生成垃圾选项
+- [always-settle-knowledge](always-settle-knowledge.md) — 每次新知识/认知/纠错都要沉淀到对应文档，不只本次会话有效
+- [xiao-huang-issue-tracker-unreadable](xiao-huang-issue-tracker-unreadable.md) — 小簧问题管制表是钉钉在线表，无法导出/读取，只记维护活动不编造问题项
+- [warehouse-priority-mes-ops](warehouse-priority-mes-ops.md) — 用户长期重点是搭建MES实施运维仓库；MES只读连库已于2026-08-14启用
+- [smes-v61-training-library](smes-v61-training-library.md) — 鼎捷MES V6.1官方培训沉淀库(smes-v61-training/)：标准功能vs客户实测差异视角，完整捕获功能点位；用户会持续投放剩余模块
+- [mes-readonly-db-connected](mes-readonly-db-connected.md) — MES(sMES_Home_Prod)只读连库已启用：query-mes.js工具+db.local.json凭据+账号仅db_datareader
+- [weekly-monthly-report-scope](weekly-monthly-report-scope.md) — 周报每周固定、月报手动触发；周报取数=任务池为主+日志按结果类型参与（关键类标"否"也进周报）
+- [ai-proactive-task-formation](ai-proactive-task-formation.md) — AI主动判定建任务：识别非流水账事项（有意义/需汇报/可汇报，含拿不准的）主动形成任务表数据，不依赖标"是"，宁建不漏
+- [worklog-daily-action-vs-overall-progress](worklog-daily-action-vs-overall-progress.md) — 日志记当日动作、任务记整体进度，写清量纲(当日X个/累计Y/N)防误读；当日完成可标完成但任务不闭环
+- [backfill-logs-data-only](backfill-logs-data-only.md) — 补录历史日志默认只更新原始数据层(日志+任务池+dashboard)，不动周报/月报/简报，除非用户明确要求
+- [delivery-project-per-customer](delivery-project-per-customer.md) — 客户交付项目目录：一个客户一个项目目录(delivery/projects/<客户>/)，厂区用input/子目录，跨厂区产出统一output/
+- [input-archive-ask-when-unclear](input-archive-ask-when-unclear.md) — 【铁律】提交的资料必须先判定归属(具体项目/厂区 or 共用项目)才进行下一步；判不了请用户判断，不硬猜不归错
+- [db-asset-layering-policy](db-asset-layering-policy.md) — 连库资料沉淀策略(2026-08-14定版)：四类分层——结构按需验证/主数据抽口径(08-15例外:设备人员工序全量快照对冲断连)/流水不沉淀/查询知识必沉淀；用到即识别跑通即沉淀
+- [data-validation-methodology](data-validation-methodology.md) — 口径验证四坑清单(2026-08-14报工二轮审计)：证伪式审计/结论带适用条件/GROUP BY聚合防DISTINCT合并漏算/JOIN双侧时间过滤/字段语义实测；完整方法见docs/industry-knowledge/数据口径验证方法.md
+- [user-input-priority](user-input-priority.md) — 用户给建议时禁止直接动手：先分析批判→形成自己的结论→决策权归用户
+- [ops-error-screenshot-feed](ops-error-screenshot-feed.md) — 运维报错投喂闭环(2026-08-15)：截图扔 inbox/日常运维报错截图/ → 排查后沉淀排障卡进 ops-knowledge/；截全图+补操作上下文
+- [report-sections-user-select](report-sections-user-select.md) — 报工报表7节板块(2026-08-16)：每次输出前先展示清单让用户勾选，不默认全量必出
+- [query-limit-raise](query-limit-raise.md) — 跑报表取数遇limit截断提示主动调大(2026-08-16)：limit只截显示不拉内存，默认已1000，明细/人员500、全量导出6000+
+- [ocr-screenshot-read](ocr-screenshot-read.md) — 截图无法Read时用Windows内置OCR(WinRT)+InMemoryRandomAccessStream绕过StorageFile bug识别，SQL截图连库验证后再沉淀
+- [chongqing-shucai-32-scope](chongqing-shucai-32-scope.md) — 重庆数采一期范围权威口径=32台（《项目管理共识纪要》V1.0），初期规划50台超范围，48/43/24为错误口径；数采32台≠报工86台
+- [customer-tool-source-disassembly](customer-tool-source-disassembly.md) — 客户侧工具源码/小程序可自由拆解分析并入库（用户确认不涉产权无纠纷），拆解产物沉淀解析规则卡
+- [cp-template-sip-mes-pipeline](cp-template-sip-mes-pipeline.md) — 三厂小簧CP标准作业流(2026-09-08确立)：7份最新CP(陈海林投喂,F-018)为模板基准→转换工具v4.5(F-025)生成SIP+产品流程→导入MES；清洗段Follow母表特性易误判计数需核对
+- [hwit-generation-workflow](hwit-generation-workflow.md) — HWIT工单表生成：定位=个人重复登记消除器(非项目沉淀)，真读worklog，影响度/紧急性按任务池优先级锚定，优先级G列恒空
+- [worklog-data-model-decisions](worklog-data-model-decisions.md) — worklog数据模型定版(C1-C4，09-12已落地)：字段职责单一化/三条兜底已删/必填集以代码为准/计划完成日期保持不必填
+- [image-ocr-utility](image-ocr-utility.md) — Windows 内置 OCR 工具（.claude/skills/archive-learning/scripts/ocr.ps1），支持 PNG/JPG/GIF/BMP/WebP；Claude Code 对话中可直接粘贴/拖入图片
+- [bootstrap-config-hub](bootstrap-config-hub.md) — 换机配置中枢 bootstrap/：模型接入真值随仓库走，deploy.ps1 部署到 ~/.claude/settings.json；PS 脚本必须 UTF-8 with BOM
+- [git-github-needs-proxy](git-github-needs-proxy.md) — git push 报 schannel 握手失败 = git 没走代理（不读 Windows 系统代理）；已给 github 单独配 127.0.0.1:7897
+- [contract-validation-layer](contract-validation-layer.md) — 架构质检员 contract-keeper：四大维度校验（Data Schema/Tool Contract/Knowledge Index/Skills Reference），发现 5 个 FAIL（关联任务引用不存在任务 ID）需治理
+- [capability-vs-sedimentation-gap](capability-vs-sedimentation-gap.md) — 勿把"我方沉淀进度"当成"鼎捷能力缺口"：能力存在≠已沉淀≠厂区已实施，三层必须分开
+- [v7-dashboard-lessons](v7-dashboard-lessons.md) — V7智能驾驶舱开发经验：三屏职责分离/进展事件量化/数据一致性铁律/版本冻结机制/双格式交付默认
+- [freellmapi-upgrade](freellmapi-upgrade.md) — FreeLLMAPI 升级：git tag 发布制+.env/data 受 gitignore 保护+/api/update 只提醒不自动升级+僵尸进程抢端口陷阱
+- [scada-point-table-structure](scada-point-table-structure.md) — 数采点位表CSV三文件结构：basic(点位属性33字段)/link(PLC地址映射)/his(历史采样)，GBK编码，命名规律5LLCX1_TG1，2026-10-10客户投喂已分析
+- [smes-cleanup-tool-config-audit](smes-cleanup-tool-config-audit.md) — SMES_TOOL.exe清库配置审计：4个JSON共1098张表(Oracle)，非SQL Server，配置为审计记录非执行授权
+- [self-developed-tools-inventory](tools-inventory.md) — 自研工具清单：流程卡打印.exe(34.7MB)/工单同步刷新.exe(11MB)/日志查看V0.4.exe(已验证)
+- [node-signature-print-failure-verified](node-signature-print-failure-verified.md) — 节点签核与打印失败因果关系：数据库确认个案(21102-001168 CS11全未签核)，但TBLWIPPRINTLOG无PRODUCTNO字段，无法从数据库证明通用规则；用户决策：保持"个案验证"状态，不升级为通用规则
+- [video-reading-capability](video-reading-capability.md) — 视频识别组合(video-ocr.ps1抽帧OCR+video-analyze.ps1 Whisper转写)；两局限：中文OCR部分识别、Whisper静音幻听；PS5.1的Floor返回Double坑
+- [smes-equipment-checkup-fields](smes-equipment-checkup-fields.md) — sMES点检字段纠错：IsEnabled=是否执行点检(改否停用)≠ISSUESTATE(签核状态)；注意IsEnabled全库均为1，无0样本，结论来自业务逻辑推断
+- [new-product-process-binding-check](new-product-process-binding-check.md) — 新产品从ERP同步后必须检查TBLPRDPRODUCTPROCESS是否绑定作业流程，否则二维码打印/报工会失败；2026-10-11二厂大簧OTS件案例
+- [equipment-checkup-control-modes](equipment-checkup-control-modes.md) — sMES点检控管三种模式（检验/仅警告/不检验）区别：IsEnabled=配置是否存在，CheckControl=是否强制执行；2026-10-12 XY01主键冲突案例
+- [device-inspection-pk-conflict-confirmed](device-inspection-pk-conflict-confirmed.md) — 设备点检主键冲突根因：点检表导入时检查项名称重复导致PRIMARY KEY冲突；含二厂大簧(10-10)和三厂小簧XY01(10-12)两个案例及修复方案
+- [data-validation](data-validation.md) — 数据一致性自动校验 Skill：检查 Worklog/Task Pool/仪表盘数据一致性，避免"数据错位"问题
+- [dashboard-generator](dashboard-generator.md) — 标准化仪表盘生成 Skill：先验证数据源，再替换模板，最后检查一致性，防止"顾头不顾尾"
+- [knowledge-indexer](knowledge-indexer.md) — 知识库索引自动维护 Skill：新增知识文件后自动更新 MEMORY.md 索引，确保知识可检索
+- [lottery-stats-analyzer](lottery-stats-analyzer.md) — 彩票历史数据统计分析 Skill：大乐透/双色球频率统计、遗漏值计算、随机/热号/冷号组合生成，仅供娱乐参考- [progress-tracking-table-format](memory/progress-tracking-table-format.md) — 进度汇报按时间序列轨迹表格式，每次新增一列历史保留
