@@ -47,6 +47,11 @@
 | 12 | 2026-10-04 | sMES | 一厂大簧 | 扫码上料「有发料清单但无发料现况」 | TBLWIPEQPMATERIALSTATE, Tbloemomateriallist | ✅ |
 | 13 | 2026-10-08 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」 | TBLWIPSUBOPCONT_PARTIALOUT, TBLPRDSUBOPBASIS | ✅ |
 | 14 | 2026-10-08 | sMES | 二厂大簧 | 流程卡无炉号 | MO_MO.DescFlexField_PrivateDescSeg1 | ✅ |
+| 15 | 2026-10-22 | U9C | 跨厂区 | **生产领料单表名纠正**（误查 MO_IssueDoc） | 生产领料单、MO_IssueDoc | ✅ 含防复发措施；🔧 已升级为工具级强制（`query-mes.js --profile u9c` 自动扫描本卡） |
+| 16 | 2026-10-08 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」— 中间工序漏报 | TBLWIPSUBOPCONT_PARTIALOUT, TBLPRDSUBOPBASIS | ✅ |
+| 17 | 2026-10-24 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」— 首道工序未报工（批次流程节点排查法） | TBLOEMOPROCESS, TBLWIPSUBOPCONT_PARTIALOUT | ✅ |
+| 16 | 2026-10-10 | sMES | 二厂大簧 | 二维码打印失败 — 流程未签核 | TBLPRDPRODUCTPROCESS | ✅ |
+| 17 | 2026-10-22 | sMES | 二厂大簧 | **流程卡打印失败 — 工单未同步**（MO1012610160096） | TBLOEMOBASIS, TBLWIPLOTBASIS, esb_mes_wo_create | ✅ 根因：ESB入队成功但同步从未执行（esbmodifytime=NULL）；U9C U9端工单已审核（DocState=2） |
 
 ## 参考文档
 

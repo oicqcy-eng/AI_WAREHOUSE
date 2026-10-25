@@ -64,3 +64,8 @@
 - [dashboard-generator](dashboard-generator.md) — 标准化仪表盘生成 Skill：先验证数据源，再替换模板，最后检查一致性，防止"顾头不顾尾"
 - [knowledge-indexer](knowledge-indexer.md) — 知识库索引自动维护 Skill：新增知识文件后自动更新 MEMORY.md 索引，确保知识可检索
 - [lottery-stats-analyzer](lottery-stats-analyzer.md) — 彩票历史数据统计分析 Skill：大乐透/双色球频率统计、遗漏值计算、随机/热号/冷号组合生成，仅供娱乐参考- [progress-tracking-table-format](memory/progress-tracking-table-format.md) — 进度汇报按时间序列轨迹表格式，每次新增一列历史保留
+- [xiaohuang-mes-go-live](xiaohuang-mes-go-live.md) — 三厂小簧MES于2026-10-08正式切换上线运行
+- [cq-mes-m4-complete](cq-mes-m4-complete.md) — 重庆MES项目M4报告已签字盖章完毕
+- [yichang-shucai-schedule](yichang-shucai-schedule.md) — 一厂大簧数采安装调试10/14-15计划
+- [方法论手册](../docs/industry-knowledge/methodology/README.md) — 统一知识库：复利思维/二八原则/四步法排查/资产思维/蒸馏流程/排障卡模板/向上管理九原则
+- [warehouse-structure-constraint](warehouse-structure-constraint.md) — AI-WAREHOUSE 仓库为复合结构（交付+能力+知识+骨架），是刻意选择；拆分约束的触发条件（独立客户≥3 或 agent 模块≥4）和评估标准（检索成本/边界模糊/认知负担 三条中两条命中）

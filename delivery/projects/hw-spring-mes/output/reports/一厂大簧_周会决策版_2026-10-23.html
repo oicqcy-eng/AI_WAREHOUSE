@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>一厂大簧 周会决策版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1c2e; --surface: #162a42; --surface-2: #1d3550;
+  --ink: #e8f0f8; --ink-dim: #8ea4bf; --ink-faint: #5a7a9e;
+  --line: rgba(127, 163, 208, 0.2); --line-strong: rgba(127, 163, 208, 0.4);
+  --signal: #4fd1c5; --signal-soft: rgba(79, 209, 197, 0.12);
+  --warn: #ffb454; --warn-soft: rgba(255, 180, 84, 0.12);
+  --danger: #ff6b5e; --danger-soft: rgba(255, 107, 94, 0.12);
+  --ok: #5acb7c; --ok-soft: rgba(90, 203, 124, 0.12);
+  --ghost: #4a6a8a;
+  --sans: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'IBM Plex Mono', 'Cascadia Mono', monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f7fb; --surface: #ffffff; --surface-2: #eef3f8;
+    --ink: #1a2d42; --ink-dim: #4a6480; --ink-faint: #7a94ae;
+    --line: rgba(26, 45, 66, 0.12); --line-strong: rgba(26, 45, 66, 0.22);
+    --signal: #0d7a82; --signal-soft: rgba(13, 122, 130, 0.08);
+    --warn: #a46500; --warn-soft: rgba(164, 101, 0, 0.08);
+    --danger: #c0392b; --danger-soft: rgba(192, 57, 43, 0.08);
+    --ok: #1e7a40; --ok-soft: rgba(30, 122, 64, 0.08);
+    --ghost: #6a8aaa;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 60px max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Slide system */
+.slide { display: none; opacity: 0; transition: opacity 0.25s ease; }
+.slide.active { display: block; opacity: 1; }
+
+/* Nav */
+.nav { display: flex; gap: 8px; margin-bottom: 24px; align-items: center; }
+.nav-btn { background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim); padding: 6px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; font-family: var(--sans); }
+.nav-btn:hover { border-color: var(--signal); color: var(--signal); }
+.nav-btn.active { background: var(--signal); color: var(--bg); border-color: var(--signal); }
+.nav-dots { flex: 1; display: flex; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ghost); opacity: 0.4; }
+.dot.active { opacity: 1; background: var(--signal); }
+
+/* KPI row */
+.kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+.kpi-card .label { font-size: 12px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.kpi-card .value { font-size: 28px; font-weight: 900; font-family: var(--mono); color: var(--ink); line-height: 1; }
+.kpi-card .value.warn { color: var(--warn); }
+.kpi-card .value.danger { color: var(--danger); }
+.kpi-card .value.signal { color: var(--signal); }
+.kpi-card .unit { font-size: 13px; color: var(--ink-dim); margin-top: 4px; }
+.kpi-card .note { font-size: 11px; color: var(--ink-faint); margin-top: 6px; }
+
+/* Section headers */
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.section-label::before { content: ""; width: 16px; height: 2px; background: var(--signal); border-radius: 2px; }
+.section-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+
+/* Decision card */
+.decision-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-bottom: 14px; }
+.decision-card.urgent { border-color: rgba(255, 107, 94, 0.4); background: linear-gradient(135deg, var(--surface) 60%, rgba(255, 107, 94, 0.06)); }
+.decision-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.decision-id { font-size: 11px; font-family: var(--mono); color: var(--ink-faint); letter-spacing: 0.05em; }
+.decision-title { font-size: 14px; font-weight: 700; color: var(--ink); flex: 1; line-height: 1.4; }
+.decision-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.decision-meta .meta-item { font-size: 12px; color: var(--ink-dim); }
+.decision-meta .meta-item b { color: var(--ink); font-weight: 600; }
+.decision-meta .deadline { font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+.decision-meta .deadline.ok { background: var(--ok-soft); color: var(--ok); }
+.decision-meta .deadline.warn { background: var(--warn-soft); color: var(--warn); }
+.decision-body { font-size: 13px; color: var(--ink-dim); line-height: 1.6; }
+.decision-body strong { color: var(--ink); }
+.decision-recommend { margin-top: 10px; padding: 8px 12px; background: var(--signal-soft); border-left: 3px solid var(--signal); border-radius: 0 6px 6px 0; font-size: 12px; color: var(--signal); }
+.decision-impact { margin-top: 8px; padding: 6px 10px; background: var(--warn-soft); border-radius: 6px; font-size: 12px; color: var(--warn); }
+
+/* Blockers table */
+.blockers { width: 100%; border-collapse: collapse; font-size: 13px; }
+.blockers th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); padding: 8px 12px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.blockers td { padding: 9px 12px; border-bottom: 1px solid rgba(127, 163, 208, 0.08); vertical-align: top; color: var(--ink-dim); }
+.blockers tr:last-child td { border-bottom: none; }
+.blockers tr:hover td { background: var(--surface-2); }
+.blockers .name { font-weight: 600; color: var(--ink); }
+.blockers .owner { color: var(--signal); font-weight: 600; font-size: 12px; }
+.blockers .days { font-family: var(--mono); font-weight: 700; color: var(--danger); font-size: 13px; }
+.blockers .type { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.blockers .type.block { background: var(--danger-soft); color: var(--danger); }
+.blockers .type.late { background: var(--warn-soft); color: var(--warn); }
+.blockers .action { color: var(--ink-dim); font-size: 12px; max-width: 260px; }
+
+/* Progress bar */
+.progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.progress-label { font-size: 12px; color: var(--ink-dim); width: 80px; flex-shrink: 0; }
+.progress-bar { flex: 1; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; }
+.progress-fill.green { background: var(--ok); }
+.progress-fill.yellow { background: var(--warn); }
+.progress-fill.red { background: var(--danger); }
+.progress-num { font-size: 12px; font-family: var(--mono); color: var(--ink-dim); width: 60px; text-align: right; flex-shrink: 0; }
+
+/* Alert banner */
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
+.alert.danger { background: var(--danger-soft); border: 1px solid rgba(255, 107, 94, 0.3); color: var(--danger); }
+.alert.warn { background: var(--warn-soft); border: 1px solid rgba(255, 180, 84, 0.3); color: var(--warn); }
+.alert.signal { background: var(--signal-soft); border: 1px solid rgba(79, 209, 197, 0.3); color: var(--signal); }
+.alert .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* Footer */
+.footer { font-size: 11px; color: var(--ink-faint); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer .src { font-family: var(--mono); font-size: 10px; }
+
+/* Print */
+@media print {
+  body { background: white !important; color: #1a2d42 !important; }
+  .slide { display: block !important; opacity: 1 !important; page-break-after: always; }
+  .nav { display: none !important; }
+  .kpi-card { border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn active" onclick="go(0)">① 健康度</button>
+  <button class="nav-btn" onclick="go(1)">② 决策</button>
+  <button class="nav-btn" onclick="go(2)">③ 阻塞清单</button>
+  <div class="nav-dots">
+    <div class="dot active" id="dot0"></div>
+    <div class="dot" id="dot1"></div>
+    <div class="dot" id="dot2"></div>
+  </div>
+</div>
+
+<!-- ===================== SLIDE 1: Health Status ===================== -->
+<div class="slide active" id="slide0">
+
+  <div class="section-label">一厂大簧 sMES ｜ 截止 2026-11-14</div>
+  <h1 style="font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.15; margin-bottom: 6px; text-wrap: balance;">项目健康度快照</h1>
+  <p style="font-size: 14px; color: var(--ink-dim); margin-bottom: 24px;">数据截止 2026-10-23 ｜ 剩余 22 天 ｜ 36 条任务</p>
+
+  <div class="kpi">
+    <div class="kpi-card">
+      <div class="label">任务闭环</div>
+      <div class="value signal">16/36</div>
+      <div class="unit">44% · 20 条待推进</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">逾期事项</div>
+      <div class="value danger">13</div>
+      <div class="unit">P2 × 11 · P3 × 2</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">待决策</div>
+      <div class="value warn">3</div>
+      <div class="unit">最早截止 10-25</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">设备数采</div>
+      <div class="value">0/28</div>
+      <div class="unit">通过业务验证<br><span style="font-size:11px;color:var(--ink-faint)">（设备维度数据待核实）</span></div>
+    </div>
+  </div>
+
+  <!-- Device progress -->
+  <div class="section-title" style="margin-top:8px">设备数采进度（F-051 口径，截止 2026-10-23）</div>
+  <div class="progress-row">
+    <span class="progress-label">已完成</span>
+    <div class="progress-bar"><div class="progress-fill green" style="width:14%"></div></div>
+    <span class="progress-num">4 台</span>
+  </div>
+  <div class="progress-row">
+    <span class="progress-label">已完装</span>
+    <div class="progress-bar"><div class="progress-fill green" style="width:25%"></div></div>
+    <span class="progress-num">7 台</span>
+  </div>
+  <div class="progress-row">
+    <span class="progress-label">已安装</span>
+    <div class="progress-bar"><div class="progress-fill yellow" style="width:54%"></div></div>
+    <span class="progress-num">15 台</span>
+  </div>
+  <div class="progress-row">
+    <span class="progress-label">未安装</span>
+    <div class="progress-bar"><div class="progress-fill red" style="width:7%"></div></div>
+    <span class="progress-num">2 台</span>
+  </div>
+  <div style="font-size:11px;color:var(--ink-faint);margin-top:6px">合计 28 台｜来源：F-051 一厂大簧数采设备安装情况-20261023</div>
+
+  <div class="alert warn" style="margin-top:20px">
+    <span class="icon">⚠</span>
+    <div>
+      <strong>本周必须关注：</strong>决策 D-20261023-YC-01（IO 盒采购）截止 10-25（2 天后），10 台卷簧机阻塞占全厂 36%，是当前最大单一阻塞点。
+    </div>
+  </div>
+
+  <div class="alert signal">
+    <span class="icon">💡</span>
+    <div>
+      <strong>数据缺口：</strong>预测日期 4 个工期参数均无来源（IO 到货/合同签署/安装调试/验收周期），<b>暂无可靠预测</b>。IO 盒 25 天到货为方案 A 假设值，待供应商书面确认。
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>数据来源：task-pool.json / decision-pool.json / risk-issue-pool.json</span>
+    <span class="src">基准日 2026-10-23</span>
+  </div>
+</div>
+
+<!-- ===================== SLIDE 2: Decisions ===================== -->
+<div class="slide" id="slide1">
+
+  <div class="section-label">决策跟踪</div>
+  <h1 style="font-size: clamp(26px, 4vw, 38px); font-weight: 900; margin-bottom: 6px; text-wrap: balance;">关键决策请求</h1>
+  <p style="font-size: 14px; color: var(--ink-dim); margin-bottom: 24px;">3 条待决策 ｜ 需总监/相关责任人拍板</p>
+
+  <!-- Decision 01 - URGENT -->
+  <div class="decision-card urgent">
+    <div class="decision-header">
+      <div>
+        <div class="decision-id">D-20261023-YC-01</div>
+        <div class="decision-title">IO 盒采购与到货：10 台卷簧机数采需 IO 盒，当前采购未完成，阻塞首批设备调试</div>
+      </div>
+      <span class="deadline">截止 10-25</span>
+    </div>
+    <div class="decision-meta">
+      <span class="meta-item">决策人：<b>陈宇</b></span>
+      <span class="meta-item">推荐：<b>方案 A</b>（立即下单，走紧急采购）</span>
+      <span class="meta-item">备选 B：<b>调用库存或借用</b>（1-3 天）</span>
+      <span class="meta-item">备选 C：<b>推迟数采，先保 18 台</b></span>
+    </div>
+    <div class="decision-body">
+      10 台卷簧机（AJ11/AJ41/AJ51/AJ52/BJ02/BJ04/BJ05/BJ06/BJ07/BJ11）占一厂 28 台的 <b>36%</b>，是最大单一阻塞点。IO 盒采购已逾期 <b>23 天</b>。
+    </div>
+    <div class="decision-recommend">
+      ✅ 推荐方案 A — 走紧急采购流程，25 天到货（⚠️ 待供应商书面确认）
+    </div>
+    <div class="decision-impact">
+      不决策的代价：10 台卷簧机无法数采，28 台目标不可达
+    </div>
+  </div>
+
+  <!-- Decision 02 -->
+  <div class="decision-card">
+    <div class="decision-header">
+      <div>
+        <div class="decision-id">D-20261023-YC-02</div>
+        <div class="decision-title">点位地址获取：AP11/AP12/AP41/AP42/AF41/AF51 共 6 台设备缺点位地址，阻塞鼎捷调试</div>
+      </div>
+      <span class="deadline warn">截止 10-28</span>
+    </div>
+    <div class="decision-meta">
+      <span class="meta-item">决策人：<b>孟铁军</b></span>
+      <span class="meta-item">推荐：<b>方案 A</b>（协调厂家提供通信信息和点位地址）</span>
+      <span class="meta-item">备选 B：<b>鼎捷替代采集方案</b>（IO 采集绕过）</span>
+    </div>
+    <div class="decision-body">
+      6 台设备共缺点位地址 191 个，需设备厂商配合提供通信信息。DH11 实际已有地址（西门子 DB22.DBX 格式），因字段偏移被误判。
+    </div>
+    <div class="decision-recommend">
+      ✅ 推荐方案 A — 点位地址是设备通信的基础数据，必须由厂家提供；方案 B 并行评估作为备选
+    </div>
+  </div>
+
+  <!-- Decision 03 -->
+  <div class="decision-card">
+    <div class="decision-header">
+      <div>
+        <div class="decision-id">D-20261023-YC-03</div>
+        <div class="decision-title">AP41/AP42/AP51/AP52 四台抛丸机北辰模块更换排期：加装串口模块会导致触摸屏无法使用</div>
+      </div>
+      <span class="deadline ok">截止 10-30</span>
+    </div>
+    <div class="decision-meta">
+      <span class="meta-item">决策人：<b>姜楠</b></span>
+      <span class="meta-item">推荐：<b>方案 A</b>（鼎捷优先更换北辰模块）</span>
+      <span class="meta-item">备选 B：<b>网口采集绕过</b></span>
+    </div>
+    <div class="decision-body">
+      4 台抛丸机需更换北辰模块（鼎捷标准组件），更换完成后加装串口模块调试。加装串口模块会导致触摸屏无法使用，需协调停机窗口。
+    </div>
+    <div class="decision-recommend">
+      ✅ 推荐方案 A — 北辰模块是鼎捷侧标准组件，应由鼎捷主导更换
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>3 条决策均关联 RiskIssue 阻塞项，决策后自动更新 ④ 阻塞清单</span>
+    <span class="src">decision-pool.json · 数据截止 2026-10-23</span>
+  </div>
+</div>
+
+<!-- ===================== SLIDE 3: Blockers ===================== -->
+<div class="slide" id="slide2">
+
+  <div class="section-label">阻塞与逾期清单</div>
+  <h1 style="font-size: clamp(26px, 4vw, 38px); font-weight: 900; margin-bottom: 6px; text-wrap: balance;">合并阻塞清单</h1>
+  <p style="font-size: 14px; color: var(--ink-dim); margin-bottom: 4px;">RiskIssue（7 条）+ 逾期任务（13 条）→ 按关联 ID 去重后 <b>13 条唯一事项</b></p>
+  <p style="font-size: 12px; color: var(--ink-faint); margin-bottom: 20px;">P2 × 11 · P3 × 2 · 无 P1 逾期</p>
+
+  <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--line)">
+    <table class="blockers">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>事项 ID</th>
+          <th>描述</th>
+          <th>责任人</th>
+          <th>逾期</th>
+          <th>等级</th>
+          <th>下一步行动</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="type block">阻塞</span> T-df9009dfcd<br><span style="font-size:10px;color:var(--ink-faint)">RI-DF9009 · D-02</span></td>
+          <td class="name">物料管控-计划下放后改物料/外来条码上料卡控</td>
+          <td class="owner">陈佳宇</td>
+          <td class="days">86 天</td>
+          <td>P2</td>
+          <td class="action">催办上料卡控方案；关联决策 D-02</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="type block">阻塞</span> T-a3c5aa6e4b<br><span style="font-size:10px;color:var(--ink-faint)">RI-A3C5AA</span></td>
+          <td class="name">物料管控-物料和单号不匹配问题商讨</td>
+          <td class="owner">陈佳宇</td>
+          <td class="days">79 天</td>
+          <td>P2</td>
+          <td class="action">催办物料单号不匹配解决方案</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="type late">逾期</span> T-18760297a2</td>
+          <td class="name">生产报工-钉钉报工提醒配置</td>
+          <td class="owner">陈宇</td>
+          <td class="days">65 天</td>
+          <td>P2</td>
+          <td class="action">催办，明确启动时间和交付要求</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="type block">阻塞</span> T-86e2e8e1ea<br><span style="font-size:10px;color:var(--ink-faint)">RI-86E2E8</span></td>
+          <td class="name">培训上线-MES上线动员与全员培训</td>
+          <td class="owner">陈宇</td>
+          <td class="days">53 天</td>
+          <td>P2</td>
+          <td class="action">催办培训启动时间；无进展则升级至总监</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="type block">阻塞</span> T-ebe789804f<br><span style="font-size:10px;color:var(--ink-faint)">RI-EBE789 · D-02</span></td>
+          <td class="name">物料管控-一批号多工单上料问题解决方案评估</td>
+          <td class="owner">陈佳宇</td>
+          <td class="days">42 天</td>
+          <td>P2</td>
+          <td class="action">催办确认一批号多工单方案</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="type block">阻塞</span> T-bf339ff0ad<br><span style="font-size:10px;color:var(--ink-faint)">RI-BF339F</span></td>
+          <td class="name">生产报工-新增二次复测力子工序</td>
+          <td class="owner">姜楠</td>
+          <td class="days">42 天</td>
+          <td>P2</td>
+          <td class="action">催办完成二次复测力子工序配置</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><span class="type late">逾期</span> T-970eecfe5e</td>
+          <td class="name">生产报工-优化报工逻辑支持跨厂区工单进出站</td>
+          <td class="owner">姜楠</td>
+          <td class="days">35 天</td>
+          <td>P2</td>
+          <td class="action">催办，明确启动时间</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><span class="type block">阻塞</span> T-e1e2a9ce4a<br><span style="font-size:10px;color:var(--ink-faint)">RI-E1E2A9 · D-03</span></td>
+          <td class="name">U9上料次数卡控需求跟进</td>
+          <td class="owner">郑少青</td>
+          <td class="days">23 天</td>
+          <td>P2</td>
+          <td class="action">催办输出上料次数卡控需求文档</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><span class="type late">逾期</span> T-51430031c2</td>
+          <td class="name">数采IO采集请购</td>
+          <td class="owner">陈宇</td>
+          <td class="days">23 天</td>
+          <td>P2</td>
+          <td class="action">关联 IO 盒采购决策 D-01</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><span class="type block">阻塞</span> T-57cab476aa<br><span style="font-size:10px;color:var(--ink-faint)">RI-57CAB4</span></td>
+          <td class="name">1#冷卷自动线网络问题与盒子调试</td>
+          <td class="owner">陈宇</td>
+          <td class="days">9 天</td>
+          <td>P2</td>
+          <td class="action">催办完成网络调试</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><span class="type late">逾期</span> T-85d6edb613</td>
+          <td class="name">MES余料与借料处理方案落地</td>
+          <td class="owner">陆忠华</td>
+          <td class="days">8 天</td>
+          <td>P2</td>
+          <td class="action">催办补充借料环节操作流程</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><span class="type late">逾期</span> T-c8ec7e7345</td>
+          <td class="name">安灯管理-安灯模块改手机端培训</td>
+          <td class="owner">姜楠</td>
+          <td class="days">91 天</td>
+          <td>P3</td>
+          <td class="action">培训完成约两周未启用，确认启用计划</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><span class="type late">逾期</span> T-21e0264d</td>
+          <td class="name">设备二维码设计粘贴</td>
+          <td class="owner">黎建伟</td>
+          <td class="days">52 天</td>
+          <td>P3</td>
+          <td class="action">催办</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;gap:20px;margin-top:16px;font-size:12px;color:var(--ink-faint);flex-wrap:wrap">
+    <span>🔴 阻塞 7 条（均为 P2）</span>
+    <span>🟡 逾期 6 条（P2×4 · P3×2）</span>
+    <span>👤 陈宇 4 条 · 陈佳宇 3 条 · 姜楠 3 条</span>
+  </div>
+
+  <div class="footer">
+    <span>合并口径：RiskIssue（7条）+ 逾期任务（13条）→ 按关联ID去重 = 13条唯一事项 · 重叠率100%</span>
+    <span class="src">task-pool.json + risk-issue-pool.json · 2026-10-23</span>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+let current = 0;
+const total = 3;
+function go(i) {
+  document.querySelectorAll('.slide').forEach((s, idx) => {
+    s.classList.toggle('active', idx === i);
+  });
+  document.querySelectorAll('.nav-btn').forEach((b, idx) => {
+    b.classList.toggle('active', idx === i);
+  });
+  document.querySelectorAll('.dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx === i);
+  });
+  current = i;
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(Math.min(current + 1, total - 1));
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(Math.max(current - 1, 0));
+});
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 > 📖 想了解仓库**怎么建起来的、每个决策为什么** → 看 [BUILDING.md](BUILDING.md)（完整建设历程）。
 
+> ⚠️ **`base/` `manufacturing/` `operations/` `ai/` `shared/` 为预留骨架目录**：目录结构与部署模板已就位，当前无业务代码与业务数据。实际使用以 `delivery/`（客户交付）、`agent/`（AI 能力资产）、`docs/`（行业知识与方法论）为主。
+
 ---
 
 ## 🏗️ 层级结构
