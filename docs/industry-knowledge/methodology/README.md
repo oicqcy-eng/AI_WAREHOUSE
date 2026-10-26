@@ -16,6 +16,7 @@
 | **四、为人出事** | [`interpersonal-skills.md`](./interpersonal-skills.md) | 向上管理九原则、汇报 SOP、体系 > 灵感 |
 | **五、Mindset** | `../mindset/` | 认知提升、成长思维、个人品牌方法论 |
 | **5.1 副业方向对照** | [`../mindset/副业方向对照分析.md`](../mindset/副业方向对照分析.md) | 35+转型方向 × 资产思维对照（2026-10-25） |
+| **5.2 心理学连载沉淀** | [`../mindset/xiaohongshu-workbuddy-心理学连载.md`](../mindset/xiaohongshu-workbuddy-心理学连载.md) | WorkBuddy2026 14 期连载 × 资产思维/复利/四步法/体系>灵感映射（2026-10-26） |
 | **六、项目资产** | `../mes/` | MES 实施方法论（鼎捷服务3.0）、仪表盘开发教训 |
 | **使用记录** | [`usage-log.md`](./usage-log.md) | 已验证 / 待验证条目追踪，两周无 ★ 则标记待验证 |
 
