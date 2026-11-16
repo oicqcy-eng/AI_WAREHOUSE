@@ -6,7 +6,7 @@
 - [report-board-html-style](report-board-html-style.md) — 用户认可的控制台风 HTML 汇报版式：深墨蓝+青绿信号+琥珀警示，已沉淀 report-board skill，投影版汇报默认复用
 - [report-deliverables-default-md](report-deliverables-default-md.md) — 汇报文件默认只出 MD；DOCX/HTML 按需补，DOCX 本地脚本转换不耗模型 token 随时免费补
 - [worklog-dashboard-on-demand](worklog-dashboard-on-demand.md) — 写日志/任务后默认不生成 dashboard.html（本地脚本全量渲染不费模型 token），需要时再跑
-- [delegated-task-autonomy](delegated-task-autonomy.md) — 用户派发任务后离开时，授权我自主决定所有权限确认（推荐选择即可），不打断不追问；优先用PowerShell少弹窗
+- [dont-hedge-numbers-ask-first](dont-hedge-numbers-ask-first.md) — 不确定的数字不要写"约 X 个"糊弄；连库实测 > 直接问 > 留空白/区间，绝不编假数（2026-11-10 教训）
 - [cq-daily-report-means-report-data](cq-daily-report-means-report-data.md) — 重庆/报工语境"X日工作日报"=连库跑当日报工数据报表，非工作内容记录(8-19误解被纠正)
 - [module-onboarding-log](module-onboarding-log.md) — 模块上线进程日志：新功能模块单独列【模块上线进程】条，一眼看出全项目模块上线轨迹
 - [field-interpretation-priority](field-interpretation-priority.md) — 字段取值准则：尽可能从描述解读最合适选项，拿不准关键字段随时问用户选择，不硬猜不偷懒
@@ -39,7 +39,7 @@
 - [report-sections-user-select](report-sections-user-select.md) — 报工报表7节板块(2026-08-16)：每次输出前先展示清单让用户勾选，不默认全量必出
 - [query-limit-raise](query-limit-raise.md) — 跑报表取数遇limit截断提示主动调大(2026-08-16)：limit只截显示不拉内存，默认已1000，明细/人员500、全量导出6000+
 - [ocr-screenshot-read](ocr-screenshot-read.md) — 截图无法Read时用Windows内置OCR(WinRT)+InMemoryRandomAccessStream绕过StorageFile bug识别，SQL截图连库验证后再沉淀
-- [chongqing-shucai-32-scope](chongqing-shucai-32-scope.md) — 重庆数采一期范围权威口径=32台（《项目管理共识纪要》V1.0），初期规划50台超范围，48/43/24为错误口径；数采32台≠报工86台
+- [chongqing-shucai-32-scope](chongqing-shucai-32-scope.md) — 【2026-10-30 纠正】重庆数采范围=50台（合同附件一+盖章版共识），"32台"为2026-03未盖章版一期口径已作废
 - [customer-tool-source-disassembly](customer-tool-source-disassembly.md) — 客户侧工具源码/小程序可自由拆解分析并入库（用户确认不涉产权无纠纷），拆解产物沉淀解析规则卡
 - [cp-template-sip-mes-pipeline](cp-template-sip-mes-pipeline.md) — 三厂小簧CP标准作业流(2026-09-08确立)：7份最新CP(陈海林投喂,F-018)为模板基准→转换工具v4.5(F-025)生成SIP+产品流程→导入MES；清洗段Follow母表特性易误判计数需核对
 - [hwit-generation-workflow](hwit-generation-workflow.md) — HWIT工单表生成：定位=个人重复登记消除器(非项目沉淀)，真读worklog，影响度/紧急性按任务池优先级锚定，优先级G列恒空
@@ -67,5 +67,12 @@
 - [xiaohuang-mes-go-live](xiaohuang-mes-go-live.md) — 三厂小簧MES于2026-10-08正式切换上线运行
 - [cq-mes-m4-complete](cq-mes-m4-complete.md) — 重庆MES项目M4报告已签字盖章完毕
 - [yichang-shucai-schedule](yichang-shucai-schedule.md) — 一厂大簧数采安装调试10/14-15计划
-- [方法论手册](../docs/industry-knowledge/methodology/README.md) — 统一知识库：复利思维/二八原则/四步法排查/资产思维/蒸馏流程/排障卡模板/向上管理九原则
-- [warehouse-structure-constraint](warehouse-structure-constraint.md) — AI-WAREHOUSE 仓库为复合结构（交付+能力+知识+骨架），是刻意选择；拆分约束的触发条件（独立客户≥3 或 agent 模块≥4）和评估标准（检索成本/边界模糊/认知负担 三条中两条命中）
+- [monthly-performance-eval](monthly-performance-eval.md) — 月度考核表机制：归档位置/填写规则/评分口径/基线分；AI只出草稿；计划内容须含循环运维动作(服务器巡检/稳定性)+体系化规范(SOP制作)
+- [capability-catalog-lookup](capability-catalog-lookup.md) — 用户要任何文档输出（周报/报表/驾驶舱/管控卡/审计等）先查能力总目录匹配编号，勿凭记忆猜格式版本；90 项定版，A-F 区在 output/、G 区在 knowledge/
+- [project-control-agent-capability](project-control-agent-capability.md) — Project Control Agent 甲方项目经理能力：L2辅助分析级，Stage 1B 已完成（6处硬编码参数化），跨项目可生成但一厂/重庆 config 数据待补
+- [project-control-stage3-complete](project-control-stage3-complete.md) — PCA Stage 3 完成：逾期任务自动生成 RiskIssue 草稿，C4 8/8 行为测试通过，版本 v1.2.0-rc
+- [u9c-issue-check-ops-knowledge-first](u9c-issue-check-ops-knowledge-first.md) — 排查U9C发料/领料必须先grep ops-knowledge/找同类卡（2026-10-22 教训复盘）
+- [project-control-dashboard-stage4](project-control-dashboard-stage4.md) — Project Control Agent Stage 4（HTML仪表盘）：4.1三项目跑通/4.3v2改动/4.4来源证据自校验/4.5决策契约卡+跨项目概览/4.6里程碑区块+P1交付影响表，共9区块；一厂/重庆缺deadline+trackFile部分指标显示缺数据
+- [warehouse-structure-constraint](warehouse-structure-constraint.md) — AI-WAREHOUSE 仓库为复合结构（交付+能力+知识+骨架），是刻意选择；拆分约束触发条件：独立客户≥3个 或 agent模块≥4个；评估三标准（检索成本/边界模糊/认知负担）至少两条命中才可建议拆分；当前1客户3模块，未触发
+- [use-fixed-trace-not-adhoc-probing](use-fixed-trace-not-adhoc-probing.md) — 查工单/链路先跑固定链路脚本(trace-mes.js)或25个SQL模板，禁止逐步探测；探测式多轮试错是"查询很慢"根因（单查询实测<1s）
+- [shucai-decision-analysis-refreshed](shucai-decision-analysis-refreshed.md) — 三厂小簧数采决策分析已按11-02权威口径(30+47+24+4=105/前置未完成71)刷新落盘output/reports/；原"69台"框架作废
