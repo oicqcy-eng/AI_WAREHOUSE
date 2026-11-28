@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "R-20261019-C4-02",
+    "type": "风险",
+    "title": "双来源数据冲突",
+    "description": "两个来源对同一指标给出不同数值",
+    "impact": {
+      "deliverable": "影响进度判断的准确性",
+      "notes": "来源A说完成24台，来源B说完成30台"
+    },
+    "level": "P2",
+    "owner": "陈宇",
+    "status": "待决策",
+    "relatedDecisions": [],
+    "discoveryDate": "2026-10-19",
+    "resolutionPlan": "需人工确认哪个来源为准",
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  }
+]

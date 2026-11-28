@@ -14,6 +14,9 @@
 | 6 | U9C全量表清单.csv | U9C全量表数据（7554行） | `data/u9-sql/` | ✓ |
 | 7 | U9C用户手册-模块地图与分析.md | U9C手册分析（模块地图+对接流程+验证对照） | `data/u9-sql/` | ✓ |
 | 8 | 华纬科持用友U9C用户手册.pdf | U9C手册原件（105MB，raw/ 不入 git） | `data/u9-sql/raw/` | ✓ |
+| 9 | U9C-ESB对接场景清单.md | U9C↔WMS/MES 接口场景全集（10 项）+ 维护窗口记录 | `data/u9-sql/` | ✓ |
+| 10 | U9C工单炉号排查K卡.md | U9C/K卡（报工标签字段溯源） | `data/u9-sql/` | ✓ |
+| 11 | U9C工单炉号查询-SQL.sql | SQL-U9C查询 | `data/u9-sql/` | ✓ |
 
 ## 备注
 
@@ -22,3 +25,6 @@
 - **2026-08-21 U9C 连库启用**：服务器 192.168.200.16/HWAWAYU9CDB（SQL Server 2019），连接走 `--profile u9c`（凭据在 `config/db.local.json`，gitignore 不入库）；首次实测发现 `esb_iqc_receipt_outbox` IQC 到货单同步队列（含 8-21 测试单 TEST-IQC-20260821-001）
 - **2026-08-23 U9C 用户手册分析**：449 页扫描件 OCR 全量分析（`raw/华纬科持用友U9C用户手册.pdf`），沉淀模块地图/委外链路/对接流程 + 连库验证（组织/仓库/单号规则）；验证发现**手册培训单号格式与生产库实测不一致**（如手册 `101M02409100001` vs 实测 `MO1012608230001`），生产取数以实测为准
 - 后续 U9 侧新增查询（如领料/入库/条码相关接口）追加到本目录
+- **2026-10-16 客户-料品绑定口径纠正**：连库实测确认真正绑定关系在 `CBO_ItemMaster.DescFlexField_PrivateDescSeg13/Seg2`，旧口径 `MO_MOSourceDocRelation.SrcCustomer` 已验证错误。沉淀 [U9C客户编号取值-SQL.sql](U9C客户编号取值-SQL.sql)（4 视角）+ [U9C核心链路-表结构与排障.md](U9C核心链路-表结构与排障.md) 主数据章节标注
+- **2026-11-18 U9C 工单炉号来源沉淀**：ESB工单同步SQL（客户投喂+图表定性）确认 `MO_MO.DescFlexField_PrivateDescSeg1` = 炉号，经 `esb_mes_wo_create` 同步至 sMES；sMES 侧只读不维护。产出 [U9C工单炉号排查K卡.md](U9C工单炉号排查K卡.md) + [U9C工单炉号查询-SQL.sql](U9C工单炉号查询-SQL.sql)。排查路径：标签炉号空白 → 查 U9C `MO_MO.DescFlexField_PrivateDescSeg1`，不要往 sMES 里找原因
+- **2026-11-07 U9C 发料条码取数链（来自材料标签打印程序拆解，K-018）**：发料条码明细 = `T_U9_BarScanDetails`（`cvouchtype = N'生产领料单'`，`BarCode`/`sourcecode`=工单号/`invlot`/`iquantity`/`businessdate`）；条码扩展资料 = `Cust_U9CBarCode_BarCodeMain`（`InventoryUOM`/炉号 `CDefine1`/件号 `CDescFlexField_PrivateDescSeg4`）。与 MES 侧 `TBLWIPLOTBASIS`（按 CreateDate 取最新批次）配对。⚠️ 原程序 config.json 含 sa 明文密码，未入库（Q35）

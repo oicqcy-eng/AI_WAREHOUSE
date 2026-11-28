@@ -2,10 +2,11 @@
 name: dashboard-generator
 description: >
   标准化仪表盘生成流程——先验证数据源，再替换模板，最后检查一致性。
+  Also includes script: generate-v73-dashboards.js for automated V7.3 dashboard generation.
   Use when: 需要生成 V7.3 仪表盘、更新数采进度、生成汇报版时。
   核心原则：数据源 > 模板，一致性验证必做。
-version: 1.0.0
-lastUpdated: 2026-10-12
+version: 1.1.0
+lastUpdated: 2026-10-18
 ---
 
 # 仪表盘生成 Skill
@@ -58,6 +59,19 @@ for (const field of fields) {
 # 检查三个厂的数据是否来自同一统计口径
 grep "Worklog" delivery/projects/hw-spring-mes/output/*V7.3.html
 ```
+
+## 自动化脚本
+
+### 生成 V7.3 仪表盘
+```bash
+node .claude/skills/dashboard-generator/scripts/generate-v73-dashboards.js
+```
+
+**脚本说明**：
+- 输入：`delivery/projects/hw-spring-mes/output/` 下的 V7.3 HTML 模板
+- 输出：同日期的新仪表盘文件（覆盖原模板）
+- 依赖：`tmp/node_modules/` 中的 `xlsx`、`exceljs` 等
+- 注意：生成是**破坏性操作**，建议生成前备份
 
 ## 常见问题与规避
 

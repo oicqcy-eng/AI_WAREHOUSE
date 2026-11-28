@@ -110,6 +110,7 @@
 
 ### 判据与工具
 - **⚠️ 别用 `TBLOEMOMATERIALINBASIS_ERP` 查发料**（另一链路表，会误导「0 条=没同步」）——发料核对走 `Tbloemomateriallist`（[发料查询-SQL.sql](发料查询-SQL.sql) ①，`-p mono=工单号`）
+- **⚠️ 跨库表别连错 profile（2026-11-25）**：`esb_iqc_receipt_outbox`（U9C IQC 收货同步）是 **U9C ERP 库**（192.168.200.16/HWAWAYU9CDB）的表，**不在任何 sMES 库**——连 home/cq 查它必 `Invalid object name`；须走 `query-mes.js --profile u9c`，且 SQL 内**不能再 JOIN/子查 sMES 表**（如 `TBLOEMOBASIS`）。`scripts/trace-mes.js` 的 Step5 已按此路由（Step1 `--out` 收产品编码传 ctx，Step5 用 `item_code` 查 U9C），两 profile 双测通过
 - **TBLWIPEQPMATERIALSTATE 注意**：一条原料批次按设备各一行（同批分多设备），勿用 COUNT 当批次数；时间线看 `ReviseDate`（CreateDate 多为 NULL）
 - **TBLWIPCONT_MATERIAL 注意**：`LOTSERIAL`=原料批次序列号（**非生产批**）；生产批号在 `LOGGROUPSERIAL` 前缀，`LOGGROUPSERIAL LIKE BASELOTNO+'%'` 汇总
 - **三视角闭环**：①需求/已领 → ②扫码上料 → ③进站消耗；排障卡 `delivery/projects/hw-spring-mes/ops-knowledge/`（首站扫码上料 8-15「条码不存在」/ 8-16 上料量核对）

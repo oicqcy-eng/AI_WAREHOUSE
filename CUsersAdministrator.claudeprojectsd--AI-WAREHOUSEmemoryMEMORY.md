@@ -1,0 +1,1 @@
+- [复利思想](compound-interest-thinking.md) — 资产思维vs时间变现的决策过滤器，MES产品积累的真实价值在长期复利而非一次性销售

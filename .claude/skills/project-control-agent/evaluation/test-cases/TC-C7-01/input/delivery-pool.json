@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "DL-20261019-C7-01",
+    "所属项目": "三厂小簧sMES",
+    "type": "交付物",
+    "title": "设备上架与通电测试",
+    "acceptanceStandard": "设备通电且数据写入sMES",
+    "deliverableDate": "2026-10-15",
+    "location": "三厂小簧车间",
+    "acceptor": "陈宇",
+    "status": "已交付",
+    "evidence": [],
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  },
+  {
+    "_id": "VF-20261019-C7-01",
+    "所属项目": "三厂小簧sMES",
+    "type": "验证记录",
+    "title": "数据写入验证",
+    "verificationStandard": "抽检5台设备，确认sMES数据库有对应记录",
+    "verificationDate": "2026-10-16",
+    "verifier": "陈宇",
+    "result": "未通过",
+    "evidence": ["data/smes-621-sql/test-query.sql"],
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  },
+  {
+    "_id": "LF-20261019-C7-01",
+    "所属项目": "三厂小簧sMES",
+    "type": "遗留问题",
+    "title": "数据库写入延迟异常",
+    "description": "部分设备数据写入延迟超过5秒",
+    "impact": "影响生产报工实时性",
+    "owner": "陈宇",
+    "resolutionPlan": "优化数据库索引",
+    "status": "未解决",
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  }
+]

@@ -10,6 +10,21 @@
 const { execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
+
+// 简易 CSV 解析：query-mes.js --out 输出的首行表头，后续为数据行
+function parseCsv(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+  if (lines.length < 1) return [];
+  const header = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+  return lines.slice(1).map(line => {
+    // 字段带双引号包裹时剥离引号；简单按逗号切分（query-mes 字段本身无内嵌逗号）
+    const cells = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+    const row = {};
+    header.forEach((h, i) => { row[h] = cells[i] || ''; });
+    return row;
+  });
+}
 
 const QUERY_TOOL = path.join(__dirname, '..', 'agent', 'mes-implement-expert', 'tools', 'query-mes.js');
 
@@ -19,6 +34,8 @@ const STEPS = [
     id: 1,
     name: '工单主表查询',
     table: 'TBLOEMOBASIS',
+    // 声明 collect：让 query-mes 用 --out 写 CSV，供后续步骤读取结构化字段（如产品编码）
+    collect: ['MONO', 'PRODUCTNO'],
     sql: (mono) => `SELECT MONO, MOSTATE, PRODUCTNO, MOQTY, DESCRIPTION, CREATOR, CREATEDATE FROM TBLOEMOBASIS WHERE MONO LIKE '%${mono}%'`,
     interpret: (rows) => {
       if (rows.length === 0) return { ok: false, msg: '工单不存在' };
@@ -64,22 +81,50 @@ const STEPS = [
   },
   {
     id: 5,
-    name: 'ESB 同步查询',
+    name: 'U9C IQC 收货同步查询',
     table: 'esb_iqc_receipt_outbox',
-    sql: (mono) => `SELECT TOP 5 sync_status, last_error, created_time FROM esb_iqc_receipt_outbox WHERE item_code IN (SELECT PRODUCTNO FROM TBLOEMOBASIS WHERE MONO LIKE '%${mono}%') ORDER BY created_time DESC`,
+    profile: 'u9c', // esb_iqc_receipt_outbox 属 U9C ERP 库(192.168.200.16)，不在 sMES 库 → 固定走 u9c profile
+    // 用 Step1 拿到的产品编码 item_code 查 U9C IQC 收货同步，不回查 sMES 表（跨库不能 JOIN）
+    sql: (mono, ctx) => {
+      const products = ctx.products || [];
+      const cond = products.length
+        ? products.map(p => `item_code LIKE N'%${p}%'`).join(' OR ')
+        : `receipt_no LIKE N'%${mono}%'`;
+      return `SELECT TOP 5 item_code, receipt_no, qc_conclusion, sync_status, last_error,
+        CONVERT(varchar(19),created_time,120) AS sync_time
+        FROM esb_iqc_receipt_outbox WHERE ${cond} ORDER BY created_time DESC`;
+    },
     interpret: (rows) => {
-      if (rows.length === 0) return { ok: false, msg: 'ESB 无同步记录（可能走直接同步链路）' };
-      return { ok: true, msg: `sync_status=${rows[0].sync_status}，时间=${rows[0].created_time}` };
+      if (rows.length === 0) return { ok: false, msg: 'U9C 无该产品的 IQC 收货同步记录（材料未走 IQC 或未同步）' };
+      const s = rows[0].sync_status;
+      const st = { 0: '待同步', 1: '同步中', 2: '已同步', 3: '失败' }[s] ?? s;
+      return { ok: s === 2, msg: `产品=${rows[0].item_code}，收货单=${rows[0].receipt_no}，IQC=${rows[0].qc_conclusion}，同步状态=${st}，时间=${rows[0].sync_time}` };
     }
   }
 ];
 
 // ── 执行单个步骤 ──
-function runStep(step, mono, profile) {
-  const sql = step.sql(mono);
+function runStep(step, mono, profile, ctx) {
+  const sql = step.sql(mono, ctx);
+  // ESB 表属 U9C 库，跨服务器：步骤自身带 profile 则覆盖主 profile，否则用主 profile
+  const targetProfile = step.profile || profile;
   const start = Date.now();
   try {
-    const stdout = execFileSync('node', [QUERY_TOOL, '--profile', profile, '-q', sql], {
+    const args = ['node', [QUERY_TOOL, '--profile', targetProfile, '-q', sql]];
+    let csvText = null;
+    // 需要结构化行时，用 --out 写临时 CSV 再回读，避免解析 console.table
+    if (step.collect) {
+      const tmp = path.join(os.tmpdir(), `trace-step${step.id}-${process.pid}.csv`);
+      args[1].push('--out', tmp);
+      try {
+        execFileSync(args[0], args[1], { encoding: 'utf8', timeout: 30000, cwd: path.join(__dirname, '..') });
+        csvText = fs.readFileSync(tmp, 'utf8');
+      } finally {
+        try { fs.unlinkSync(tmp); } catch (e) {}
+      }
+      return { ...step, sql, elapsed: Date.now() - start, ok: true, rows: parseCsv(csvText || '') };
+    }
+    const stdout = execFileSync(args[0], args[1], {
       encoding: 'utf8',
       timeout: 30000,
       cwd: path.join(__dirname, '..')
@@ -106,9 +151,17 @@ function main() {
   }
 
   const results = [];
+  const ctx = { products: [] };
   for (const step of STEPS) {
-    const r = runStep(step, mono, profile);
+    const r = runStep(step, mono, profile, ctx);
     results.push(r);
+    // Step1 声明 collect 时，把结构化行里的产品编码收集进 ctx，供后续跨库步骤(Step5 U9C)使用
+    if (r.rows && r.rows.length) {
+      for (const row of r.rows) {
+        const p = (row.PRODUCTNO || '').replace(/['"]/g, '').trim();
+        if (p && !ctx.products.includes(p)) ctx.products.push(p);
+      }
+    }
   }
 
   if (jsonMode) {

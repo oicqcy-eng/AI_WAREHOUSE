@@ -1,0 +1,9 @@
+{
+  "三厂小簧sMES": {
+    "goal": "完成105台设备数据采集并通过业务验证",
+    "deadline": "2026-10-30",
+    "acceptance": "设备联网 → 数据写入sMES → 业务端抽样检验合格",
+    "projectName": "三厂小簧",
+    "totalDevices": 105
+  }
+}

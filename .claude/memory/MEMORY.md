@@ -76,3 +76,6 @@
 - [warehouse-structure-constraint](warehouse-structure-constraint.md) — AI-WAREHOUSE 仓库为复合结构（交付+能力+知识+骨架），是刻意选择；拆分约束触发条件：独立客户≥3个 或 agent模块≥4个；评估三标准（检索成本/边界模糊/认知负担）至少两条命中才可建议拆分；当前1客户3模块，未触发
 - [use-fixed-trace-not-adhoc-probing](use-fixed-trace-not-adhoc-probing.md) — 查工单/链路先跑固定链路脚本(trace-mes.js)或25个SQL模板，禁止逐步探测；探测式多轮试错是"查询很慢"根因（单查询实测<1s）
 - [shucai-decision-analysis-refreshed](shucai-decision-analysis-refreshed.md) — 三厂小簧数采决策分析已按11-02权威口径(30+47+24+4=105/前置未完成71)刷新落盘output/reports/；原"69台"框架作废
+- [verify-field-from-sql-not-guess](verify-field-from-sql-not-guess.md) — 【铁律】字段从SQL的alias读，不凭表名猜；"全库0条/从未生效"类强断言必须双向抽样+换字段复核；源头vs同步必须两端对照
+
+- [mes-trace-deployment-guide](mes-trace-deployment-guide.md) — MES链路追踪服务（8099端口）完整部署方案：Windows服务名唯一性、config.json结构、U9C空结果处理等关键坑点

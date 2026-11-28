@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>MES链路追踪面板（静态版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg:#1e1e1e;
+      --card:#2d2d2d;
+      --text:#e0e0e0;
+      --ok:#4caf50;
+      --warn:#ff9800;
+      --fail:#f44336;
+    }
+    body{margin:0;font-family:Consolas,Menlo,monospace;background:var(--bg);color:var(--text);padding:10px}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .header h1{margin:0;font-size:16px}
+    .header button{background:#0078d4;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer}
+    .header button:hover{background:#106ebe}
+    .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+    .card{background:var(--card);padding:8px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+    .card .label{font-size:12px;opacity:.7}
+    .card .value{font-size:14px;font-weight:bold}
+    .card .signal{color:var(--ok)}
+    .steps{display:flex;flex-direction:column;gap:6px}
+    .step{background:var(--card);border-radius:4px;cursor:pointer;transition:all .2s}
+    .step:hover{box-shadow:0 2px 6px rgba(255,255,255,.1)}
+    .step-header{display:flex;align-items:center;padding:6px 10px;border-radius:4px 4px 0 0;background:#333}
+    .step-num{width:24px;height:24px;line-height:24px;text-align:center;font-weight:bold;background:#0078d4;border-radius:4px;margin-right:8px}
+    .step-name{flex:1;font-size:13px}
+    .step-table{font-size:11px;opacity:.8}
+    .step-time{font-size:11px;opacity:.7}
+    .step-arrow{font-size:12px;transition:.2s}
+    .step.done .step-header{background:#2e4d2e}
+    .step.done .step-arrow{transform:rotate(90deg)}
+    .step.failed .step-header{background:#5d1f1f}
+    .step-body{display:none;padding:8px 10px;font-size:12px;line-height:1.4}
+    .sql-block{background:#1e1e1e;border:1px solid #444;padding:8px;border-radius:4px;overflow-x:auto;font-size:11px}
+    .result-block{margin-top:6px;padding:6px;border-radius:4px}
+    .result-block.pass{background:#1e3e1e;border:1px solid var(--ok)}
+    .result-block.fail{background:#3e1e1e;border:1px solid var(--fail)}
+    .raw{margin-top:4px;font-family:Consolas;font-size:11px;white-space:pre-wrap;opacity:.9}
+    .badge{font-size:10px;padding:2px 6px;border-radius:10px;font-weight:bold}
+    .badge.pass{background:#4caf50}
+    .badge.warn{background:#ff9800}
+    .badge.fail{background:#f44336}
+    #helpModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center}
+    #helpModal.show{display:flex}
+    #helpModal .modal-content{background:#2d2d2d;padding:20px;border-radius:8px;max-width:600px;width:90%;max-height:80vh;overflow:auto}
+    #jsonInput{width:100%;height:120px;font-family:Consolas;font-size:12px}
+    .help-btn{background:#0078d4;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔍 MES链路追踪面板（静态版）</h1>
+    <div>
+      <button onclick="toggleTheme()">🌓 深浅切换</button>
+      <button class="help-btn" onclick="showHelp()">帮助</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="card"><div class="label">工单号</div><div class="value signal" id="mono">—</div></div>
+    <div class="card"><div class="label">Profile</div><div class="value" id="profile">—</div></div>
+    <div class="card"><div class="label">链路状态</div><div class="value" id="status">—</div></div>
+    <div class="card"><div class="label">步骤</div><div class="value" id="stepCount">0</div></div>
+  </div>
+
+  <div class="steps" id="steps"></div>
+
+  <div id="helpModal" class="modal">
+    <div class="modal-content">
+      <h3>使用说明</h3>
+      <p>1. 在 URL 末尾加 <code>?mono=MO123456789</code> 参数<br>
+         2. 点击步骤卡片展开详情<br>
+         3. 绿色=正常，红色=异常</p>
+      <textarea id="jsonInput" placeholder='{
+  "mono":"MO123456",
+  "profile":"home",
+  "steps":[
+    {"id":1,"name":"工单主表查询","ok":true,"raw":"✅ 返回 1 行\nMONO=MO123..."}
+  ]
+}'></textarea>
+      <button onclick="loadFromJson()" style="margin-top:8px">加载 JSON</button>
+      <button onclick="closeHelp()" style="margin-top:8px">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    const STEP_DEFS = [
+      { id: 1, name: '工单主表查询', table: 'TBLOEMOBASIS' },
+      { id: 2, name: '生产批查询', table: 'TBLWIPLOTBASIS' },
+      { id: 3, name: '产品流程关联', table: 'TBLPRDPRODUCTPROCESS' },
+      { id: 4, name: '工序节点报工明细', table: 'TBLWIPLOTLOG_REPORT' },
+      { id: 5, name: '工艺路线详情', table: 'TBLPRSPROCESSBASIS' }
+    ];
+
+    function escapeHtml(str){ return str.replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+    function toggleTheme(){
+      const d=document.documentElement;
+      const c=d.getAttribute('data-theme')==='dark'?'light':'dark';
+      d.setAttribute('data-theme',c);
+    }
+    function showHelp(){ document.getElementById('helpModal').classList.add('show') }
+    function closeHelp(){ document.getElementById('helpModal').classList.remove('show') }
+
+    function loadFromJson(){
+      try{
+        const json=document.getElementById('jsonInput').value.trim();
+        const data=JSON.parse(json);
+        renderTrace(data);
+        closeHelp();
+      }catch(e){
+        alert('JSON解析失败: '+e.message);
+      }
+    }
+
+    function renderTrace(data){
+      const steps=data.steps||[];
+      const allPassed=steps.every(s=>s.ok);
+      document.getElementById('mono').textContent=data.mono||'—';
+      document.getElementById('profile').textContent=data.profile||'—';
+      document.getElementById('status').textContent=allPassed?'✅ 全部通过':'❌ 存在异常';
+      document.getElementById('status').style.color=allPassed?'var(--ok)':'var(--fail)';
+      document.getElementById('stepCount').textContent=steps.length;
+
+      const stepsEl=document.getElementById('steps');
+      stepsEl.innerHTML='';
+
+      for(const step of steps){
+        const statusClass=step.ok?'done':'failed';
+        const resultClass=step.ok?'pass':'fail';
+        const resultLabel=step.ok?'✅ 查询成功':'❌ '+ (step.error||'查询失败');
+        const rawText=step.raw||'';
+        const rowMatch=rawText.match(/✅ 返回 (\d+) 行/);
+        const rowCount=rowMatch?parseInt(rowMatch[1]):0;
+        const rowStatus=rowCount===0?'warn':'pass';
+
+        const stepEl=document.createElement('div');
+        stepEl.className='step '+statusClass;
+        stepEl.onclick=function(){ this.querySelector('.step-body').style.display=this.querySelector('.step-body').style.display==='none'?'block':'none'; this.querySelector('.step-arrow').style.transform=this.querySelector('.step-body').style.display==='block'?'rotate(90deg)':'rotate(0deg)' }
+        stepEl.innerHTML=`
+          <div class="step-header">
+            <div class="step-num">${String(step.id).padStart(2,'0')}</div>
+            <div class="step-name">${step.name}</div>
+            <div class="step-table">${step.table}</div>
+            <span class="badge badge-${rowStatus}">${rowCount} 行</span>
+            <div class="step-time">${step.elapsed||'--'}ms</div>
+            <div class="step-arrow">▶</div>
+          </div>
+          <div class="step-body">
+            <div class="sql-block">${escapeHtml(step.sql||'')}</div>
+            <div class="result-block ${resultClass}">
+              <strong>${resultLabel}</strong>
+              ${rowCount>0?`<div class="raw">${escapeHtml(rawText)}</div>`:''}
+            </div>
+          </div>
+        `;
+        stepsEl.appendChild(stepEl);
+      }
+    }
+
+    // 从 URL 参数读取 mono
+    const url=new URL(window.location);
+    const mono=url.searchParams.get('mono');
+    if(mono){
+      // 静态版不跑 SQL，直接用 DEMO 数据
+      const DEMO={
+        mono,
+        profile:'home',
+        steps:[
+          {id:1,name:'工单主表查询',table:'TBLOEMOBASIS',ok:true,elapsed:800,raw:`✅ 返回 1 行
+MONO=${mono}, MOSTATE=3(已下线), PRODUCTNO=21201-000063, MOQTY=15000, 炉号=353185 15`},
+          {id:2,name:'生产批查询',table:'TBLWIPLOTBASIS',ok:true,elapsed:700,raw:`✅ 返回 1 行
+BASELOTNO=${mono}-001, LOTSTATE=1(进行中), INPUTQTY=15000`},
+          {id:3,name:'产品流程关联',table:'TBLPRDPRODUCTPROCESS',ok:true,elapsed:900,raw:`✅ 返回 2 行
+PRODUCTNO=21201-000063, PROCESSNO=CS36(当前流程), ISSUESTATE=2(已签核)`},
+          {id:4,name:'工序节点报工明细',table:'TBLWIPLOTLOG_REPORT',ok:true,elapsed:1100,raw:`✅ 返回 2 行
+OPNO=LOTCREATE, 批号=${mono}-001, 设备=null, 投入=15000, 良品=null, COMPLETEFLAG=0
+OPNO=C01, 批号=${mono}-001, 设备=101-01-DH-BJ07(数控弹簧机BJ07), 投入=15000, 良品=16323, COMPLETEFLAG=1`},
+          {id:5,name:'工艺路线详情',table:'TBLPRSPROCESSBASIS',ok:true,elapsed:850,raw:`✅ 返回 3 行
+CS36: 卷簧→回火→强压缩→抛丸→负荷分组→表面处理→标识&包装`}
+        ]
+      };
+      renderTrace(DEMO);
+    }else{
+      renderTrace({mono:'请在 URL 加 ?mono=MO123',profile:'',steps:[]});
+    }
+  </script>
+</body>
+</html>

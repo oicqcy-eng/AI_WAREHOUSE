@@ -1,0 +1,21 @@
+[
+  {
+    "_id": "R-20261019-C4-01",
+    "type": "阻塞",
+    "title": "任务T-C4-01-01逾期5天",
+    "description": "任务T-C4-01-01计划完成日期2026-10-10，当前仍进行中，已逾期5天",
+    "impact": {
+      "deliverable": "影响数采进度，可能导致10-30目标不可达",
+      "notes": "逾期5天，需评估是否影响里程碑"
+    },
+    "level": "P1",
+    "owner": "陈宇",
+    "status": "待决策",
+    "relatedDecisions": [],
+    "triggerCondition": "计划完成日期 < 数据截止时间 且 任务状态≠已完成",
+    "discoveryDate": "2026-10-15",
+    "resolutionPlan": "评估是否需要升级",
+    "createdAt": "2026-10-15",
+    "updatedAt": "2026-10-15"
+  }
+]

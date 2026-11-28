@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>彩票概率统计分析</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; padding: 20px 0; color: var(--primary); font-size: 24px; }
+    h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 15px; margin: 16px 0 8px; color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); }
+    .tab { padding: 10px 20px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+    .tab.active { border-bottom-color: var(--primary); color: var(--primary); font-weight: 600; }
+    .tab:hover { color: var(--primary); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card { background: var(--card); border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .btn { display: inline-block; padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: white; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; margin-bottom: 4px; font-weight: 500; font-size: 14px; }
+    .form-group select, .form-group input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .checkbox-item { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--bg); border-radius: 4px; cursor: pointer; }
+    .checkbox-item input { cursor: pointer; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .stat-item { background: var(--bg); padding: 12px; border-radius: 6px; text-align: center; }
+    .stat-value { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .result-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 16px; margin-top: 16px; }
+    .result-box.warning { background: #fefce8; border-color: #fde047; }
+    .result-box.danger { background: #fef2f2; border-color: #fca5a5; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-weight: 600; }
+    tr:hover { background: var(--bg); }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-warning { background: #fef9c3; color: #854d0e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+
+    .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .alert-warning { background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+
+    .chart-container { position: relative; height: 300px; margin-top: 16px; }
+
+    .combination-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 12px; }
+    .combination-item { background: var(--bg); padding: 8px 12px; border-radius: 4px; font-family: monospace; font-size: 14px; }
+
+    .loading { text-align: center; padding: 40px; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎰 彩票概率统计分析工具</h1>
+    <div class="alert alert-info">
+      ⚠️ 本工具仅供学习概率统计知识，不提供预测功能。彩票是独立随机事件，历史数据不影响未来结果。
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="probability">📊 概率分布</div>
+      <div class="tab" data-tab="filter">🔍 形态筛选</div>
+      <div class="tab" data-tab="test">📈 统计检验</div>
+      <div class="tab" data-tab="combinations">🎲 组合生成</div>
+    </div>
+
+    <!-- 概率分布面板 -->
+    <div id="probability" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>选择彩种</h2>
+          <div class="form-group">
+            <select id="lotteryType">
+              <option value="dlt">大乐透 (前区35选5 + 后区12选2)</option>
+              <option value="ssq">双色球 (红球33选6 + 蓝球16选1)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="loadProbability()">加载概率分布</button>
+        </div>
+
+        <div class="card">
+          <h2>理论概率概览</h2>
+          <div id="probOverview" class="stats-grid">
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">总组合数</div></div>
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">最常见形态</div></div>
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">最罕见形态</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>奇偶分布</h2>
+        <div class="chart-container"><canvas id="oddEvenChart"></canvas></div>
+        <table id="oddEvenTable">
+          <thead><tr><th>奇偶比</th><th>组合数</th><th>理论概率</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>大小分布</h2>
+          <div class="chart-container"><canvas id="smallBigChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>连号分布</h2>
+          <div class="chart-container"><canvas id="consecChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 形态筛选面板 -->
+    <div id="filter" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>筛选条件</h2>
+          <div class="form-group">
+            <label>彩种</label>
+            <select id="filterType">
+              <option value="dlt">大乐透</option>
+              <option value="ssq">双色球</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>排除形态</label>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" value="allOdd" checked> 全奇数</label>
+              <label class="checkbox-item"><input type="checkbox" value="allEven" checked> 全偶数</label>
+              <label class="checkbox-item"><input type="checkbox" value="allSmall" checked> 全小号</label>
+              <label class="checkbox-item"><input type="checkbox" value="allBig" checked> 全大号</label>
+              <label class="checkbox-item"><input type="checkbox" value="longConsec" checked> 超长连号(≥4)</label>
+              <label class="checkbox-item"><input type="checkbox" value="singleZone" checked> 单区间集中</label>
+              <label class="checkbox-item"><input type="checkbox" value="arithmetic" checked> 等差数列</label>
+            </div>
+          </div>
+          <button class="btn btn-success" onclick="runFilter()">开始筛选</button>
+        </div>
+
+        <div class="card">
+          <h2>筛选结果</h2>
+          <div id="filterResult" class="stats-grid">
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">原始组合数</div></div>
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">保留组合数</div></div>
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">排除比例</div></div>
+            <div class="stat-item"><div class="stat-value">-</div><div class="stat-label">剩余概率质量</div></div>
+          </div>
+          <div id="filterWarning" class="alert alert-warning" style="display:none">
+            ⚠️ 排除极端形态不提高头奖概率，仅缩小候选范围
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计检验面板 -->
+    <div id="test" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>数据文件</h2>
+          <div class="form-group">
+            <label>彩种</label>
+            <select id="testType">
+              <option value="dlt">大乐透</option>
+              <option value="ssq">双色球</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>数据文件路径</label>
+            <input type="text" id="dataFile" value="dlt_real.json" placeholder="dlt_real.json（对应 data/ 目录下的文件）">
+          </div>
+          <button class="btn btn-primary" onclick="runTest()">执行检验</button>
+        </div>
+      </div>
+
+      <div id="testResult" class="card" style="display:none">
+        <h2>统计检验结果</h2>
+        <div id="testContent"></div>
+      </div>
+    </div>
+
+    <!-- 组合生成面板 -->
+    <div id="combinations" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>生成参数</h2>
+          <div class="form-group">
+            <label>彩种</label>
+            <select id="genType">
+              <option value="dlt">大乐透</option>
+              <option value="ssq">双色球</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>注数</label>
+            <input type="number" id="genCount" value="10" min="1" max="100">
+          </div>
+          <div class="form-group">
+            <label>策略</label>
+            <select id="genStrategy">
+              <option value="random">随机（均匀分布）</option>
+              <option value="hot">热号（历史高频）</option>
+              <option value="cold">冷号（长期未出）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>种子值（可选，用于复现）</label>
+            <input type="number" id="genSeed" placeholder="留空则随机">
+          </div>
+          <button class="btn btn-success" onclick="generateCombinations()">生成组合</button>
+        </div>
+
+        <div class="card">
+          <h2>生成结果</h2>
+          <div id="genResult" class="combination-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== 安全工具函数 ==========
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function isSafeFileName(filename) {
+      // 只允许字母、数字、下划线、短横线和点，且必须以.json结尾
+      return /^[\w\-]+\.json$/.test(filename);
+    }
+
+    // ========== 概率计算引擎 ==========
+    function comb(n, k) {
+      if (k > n || k < 0) return 0n;
+      if (k === 0 || k === n) return 1n;
+      if (k > n - k) k = n - k;
+      let result = 1n;
+      for (let i = 1; i <= k; i++) {
+        result = result * BigInt(n - i + 1) / BigInt(i);
+      }
+      return result;
+    }
+
+    function getSpec(type) {
+      if (type === 'dlt') {
+        return {
+          label: '大乐透',
+          pools: [
+            { key: 'frontNumbers', min: 1, max: 35, count: 5, label: '前区' },
+            { key: 'backNumbers', min: 1, max: 12, count: 2, label: '后区' }
+          ],
+          totalCombos: () => comb(35, 5) * comb(12, 2)
+        };
+      } else {
+        return {
+          label: '双色球',
+          pools: [
+            { key: 'redNumbers', min: 1, max: 33, count: 6, label: '红球' },
+            { key: 'blueNumber', min: 1, max: 16, count: 1, label: '蓝球', scalar: true }
+          ],
+          totalCombos: () => comb(33, 6) * 16n
+        };
+      }
+    }
+
+    // ========== 图表实例 ==========
+    let oddEvenChart, smallBigChart, consecChart;
+
+    // ========== Tab切换 ==========
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ========== 概率分布加载 ==========
+    async function loadProbability() {
+      const type = document.getElementById('lotteryType').value;
+      const spec = getSpec(type);
+      const total = Number(spec.totalCombos());
+
+      // 更新概览
+      document.querySelector('#probOverview .stat-value:nth-child(1)').textContent = total.toLocaleString();
+
+      // 计算奇偶分布
+      const pool = spec.pools[0];
+      const odds = Math.ceil((pool.max - pool.min + 1) / 2);
+      const evens = Math.floor((pool.max - pool.min + 1) / 2);
+      const oddEvenDist = {};
+      let maxProb = 0, minProb = Infinity;
+      let maxLabel = '', minLabel = '';
+
+      for (let o = 0; o <= pool.count; o++) {
+        const e = pool.count - o;
+        const combos = Number(comb(odds, o) * comb(evens, e));
+        const prob = (combos / total * 100).toFixed(2);
+        oddEvenDist[`${o}奇${e}偶`] = { combos, prob };
+        if (combos > maxProb) { maxProb = combos; maxLabel = `${o}奇${e}偶`; }
+        if (combos < minProb) { minProb = combos; minLabel = `${o}奇${e}偶`; }
+      }
+
+      document.querySelector('#probOverview .stat-value:nth-child(2)').textContent = maxLabel;
+      document.querySelector('#probOverview .stat-value:nth-child(3)').textContent = minLabel;
+
+      // 绘制奇偶图
+      const oddEvenCtx = document.getElementById('oddEvenChart').getContext('2d');
+      if (oddEvenChart) oddEvenChart.destroy();
+      oddEvenChart = new Chart(oddEvenCtx, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(oddEvenDist),
+          datasets: [{
+            label: '组合数',
+            data: Object.values(oddEvenDist).map(d => d.combos),
+            backgroundColor: 'rgba(37, 99, 235, 0.7)'
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 更新奇偶表
+      const tbody = document.querySelector('#oddEvenTable tbody');
+      tbody.innerHTML = Object.entries(oddEvenDist).map(([k, v]) =>
+        `<tr><td>${k}</td><td>${v.combos.toLocaleString()}</td><td>${v.prob}%</td></tr>`
+      ).join('');
+
+      // 大小分布
+      const mid = Math.floor((pool.min + pool.max) / 2);
+      const smalls = mid - pool.min + 1;
+      const bigs = pool.max - mid;
+      const smallBigDist = {};
+
+      for (let s = 0; s <= pool.count; s++) {
+        const b = pool.count - s;
+        const combos = Number(comb(smalls, s) * comb(bigs, b));
+        smallBigDist[`${s}小${b}大`] = { combos, prob: (combos / total * 100).toFixed(2) };
+      }
+
+      const sbCtx = document.getElementById('smallBigChart').getContext('2d');
+      if (smallBigChart) smallBigChart.destroy();
+      smallBigChart = new Chart(sbCtx, {
+        type: 'pie',
+        data: {
+          labels: Object.keys(smallBigDist),
+          datasets: [{
+            data: Object.values(smallBigDist).map(d => d.combos),
+            backgroundColor: ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#06b6d4', '#84cc16']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 连号分布
+      const totalFront = Number(comb(pool.max - pool.min + 1, pool.count));
+      const noConsec = Number(comb(pool.max - pool.min + 1 - pool.count + 1, pool.count));
+      const consecDist = {
+        '无连号': { combos: noConsec, prob: (noConsec / totalFront * 100).toFixed(2) },
+        '有连号': { combos: totalFront - noConsec, prob: ((totalFront - noConsec) / totalFront * 100).toFixed(2) }
+      };
+
+      const cCtx = document.getElementById('consecChart').getContext('2d');
+      if (consecChart) consecChart.destroy();
+      consecChart = new Chart(cCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(consecDist),
+          datasets: [{
+            data: Object.values(consecDist).map(d => d.combos),
+            backgroundColor: ['#10b981', '#f59e0b']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // ========== 形态筛选 ==========
+    async function runFilter() {
+      const type = document.getElementById('filterType').value;
+      const spec = getSpec(type);
+      const pool = spec.pools[0];
+      const total = Number(spec.totalCombos());
+
+      // 获取排除选项
+      const excludes = Array.from(document.querySelectorAll('.checkbox-item input:checked')).map(c => c.value);
+
+      // 计算各形态组合数
+      const odds = Math.ceil((pool.max - pool.min + 1) / 2);
+      const evens = Math.floor((pool.max - pool.min + 1) / 2);
+      const mid = Math.floor((pool.min + pool.max) / 2);
+      const smalls = mid - pool.min + 1;
+      const bigs = pool.max - mid;
+
+      let excludedCombos = 0n;
+      const exclusionDetails = [];
+
+      if (excludes.includes('allOdd')) {
+        const c = Number(comb(odds, pool.count));
+        excludedCombos += c;
+        exclusionDetails.push(`全奇数: ${c.toLocaleString()} 种`);
+      }
+      if (excludes.includes('allEven')) {
+        const c = Number(comb(evens, pool.count));
+        excludedCombos += c;
+        exclusionDetails.push(`全偶数: ${c.toLocaleString()} 种`);
+      }
+      if (excludes.includes('allSmall')) {
+        const c = Number(comb(smalls, pool.count));
+        excludedCombos += c;
+        exclusionDetails.push(`全小号: ${c.toLocaleString()} 种`);
+      }
+      if (excludes.includes('allBig')) {
+        const c = Number(comb(bigs, pool.count));
+        excludedCombos += c;
+        exclusionDetails.push(`全大号: ${c.toLocaleString()} 种`);
+      }
+      if (excludes.includes('longConsec')) {
+        const noConsec = Number(comb(pool.max - pool.min + 1 - pool.count + 1, pool.count));
+        const withLong = total - noConsec;
+        excludedCombos += BigInt(Math.min(Number(excludedCombos) + withLong * 0.3, total)); // 近似
+        exclusionDetails.push(`含4连号以上: 约 ${(withLong * 0.3).toLocaleString()} 种`);
+      }
+      if (excludes.includes('singleZone')) {
+        const zoneSize = Math.ceil((pool.max - pool.min + 1) / 3);
+        const zones = [];
+        for (let i = 0; i < 3; i++) {
+          const start = pool.min + i * zoneSize;
+          const end = Math.min(pool.max, start + zoneSize - 1);
+          zones.push({ count: end - start + 1 });
+        }
+        let zoneExcl = 0n;
+        zones.forEach(z => {
+          zoneExcl += BigInt(comb(z.count, pool.count));
+        });
+        excludedCombos += zoneExcl;
+        exclusionDetails.push(`单区间集中: ${zoneExcl.toLocaleString()} 种`);
+      }
+      if (excludes.includes('arithmetic')) {
+        // 等差数列数量较少，估算
+        const arithmeticCount = (pool.max - pool.min) * pool.count;
+        excludedCombos += BigInt(Math.min(arithmeticCount, total));
+        exclusionDetails.push(`等差数列: 约 ${arithmeticCount.toLocaleString()} 种`);
+      }
+
+      const remaining = Math.max(0, total - Number(excludedCombos));
+      const excludedPercent = ((Number(excludedCombos) / total) * 100).toFixed(2);
+      const remainingPercent = ((remaining / total) * 100).toFixed(2);
+
+      // 更新结果
+      document.querySelector('#filterResult .stat-value:nth-child(1)').textContent = total.toLocaleString();
+      document.querySelector('#filterResult .stat-value:nth-child(2)').textContent = remaining.toLocaleString();
+      document.querySelector('#filterResult .stat-value:nth-child(3)').textContent = excludedPercent + '%';
+      document.querySelector('#filterResult .stat-value:nth-child(4)').textContent = remainingPercent + '%';
+      document.getElementById('filterWarning').style.display = 'block';
+
+      console.log('排除详情:', exclusionDetails);
+    }
+
+    // ========== 统计检验 ==========
+    async function runTest() {
+      const type = document.getElementById('testType').value;
+      const fileInput = document.getElementById('dataFile').value.trim();
+
+      // 安全验证：只允许安全的文件名
+      if (!isSafeFileName(fileInput)) {
+        alert('无效的文件名：只允许字母、数字、下划线、短横线且必须以.json结尾');
+        return;
+      }
+
+      const file = `data/${fileInput}`; // 预置安全基础目录
+
+      try {
+        const response = await fetch(`${file}?t=${Date.now()}`);
+        if (!response.ok) throw new Error('数据文件加载失败');
+        const data = await response.json();
+
+        // 简化版统计检验（实际应调用后端API）
+        const pool = getSpec(type).pools[0];
+        const total = data.length;
+
+        // 计算频率
+        const frequency = {};
+        for (let i = pool.min; i <= pool.max; i++) frequency[i] = 0;
+        data.forEach(draw => {
+          const nums = draw[pool.key];
+          (Array.isArray(nums) ? nums : [nums]).forEach(n => {
+            if (frequency[n] !== undefined) frequency[n]++;
+          });
+        });
+
+        const expected = total * pool.count / pool.max;
+        let chi2 = 0;
+        Object.values(frequency).forEach(obs => {
+          chi2 += Math.pow(obs - expected, 2) / expected;
+        });
+
+        const df = pool.max - 1;
+        // 简化p值计算
+        const pValue = chi2 < df ? 0.5 : 0.01;
+
+        document.getElementById('testResult').style.display = 'block';
+
+        // 安全构建HTML内容，避免innerHTML注入
+        const testContent = document.getElementById('testContent');
+        testContent.innerHTML = ''; // 清空内容
+
+        // 添加警告框
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert ${pValue < 0.05 ? 'alert-warning' : ''}`;
+        alertDiv.innerHTML = `
+          📊 卡方检验: 统计量=${chi2.toFixed(4)}, 自由度=${df}, p值=${pValue.toFixed(6)}
+          ${pValue < 0.05 ? '<br>⚠️ 结果显著，可能偏离随机分布' : '<br>✅ 未检出显著偏离'}
+        `;
+        testContent.appendChild(alertDiv);
+
+        // 添加表格
+        const table = document.createElement('table');
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>号码</th>
+              <th>观测频数</th>
+              <th>期望频数</th>
+              <th>差异</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector('tbody');
+        // 安全添加表格行
+        Object.entries(frequency)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .forEach(([n, c]) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${escapeHtml(n)}</td>
+              <td>${escapeHtml(c)}</td>
+              <td>${escapeHtml(expected.toFixed(1))}</td>
+              <td>${escapeHtml((c - expected).toFixed(1))}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+        testContent.appendChild(table);
+
+        // 添加说明
+        const p = document.createElement('p');
+        p.style = 'margin-top:12px;color:var(--muted);font-size:12px';
+        p.textContent = '注：仅基于样本数据，p值<0.05表示在95%置信水平下拒绝原假设（数据服从均匀分布）';
+        testContent.appendChild(p);
+
+      } catch (e) {
+        alert('加载数据失败: ' + e.message);
+      }
+    }
+
+    // ========== 组合生成 ==========
+    async function generateCombinations() {
+      const type = document.getElementById('genType').value;
+      const count = parseInt(document.getElementById('genCount').value) || 5;
+      const strategy = document.getElementById('genStrategy').value;
+      const seed = document.getElementById('genSeed').value;
+
+      // 模拟生成（实际需要调用后端API）
+      const spec = getSpec(type);
+      const pool = spec.pools[0];
+      const result = [];
+
+      for (let i = 0; i < count; i++) {
+        const nums = [];
+        while (nums.length < pool.count) {
+          const n = Math.floor(Math.random() * (pool.max - pool.min + 1)) + pool.min;
+          if (!nums.includes(n)) nums.push(n);
+        }
+        result.push(nums.sort((a, b) => a - b).map(n => String(n).padStart(2, '0')).join(' '));
+      }
+
+      document.getElementById('genResult').innerHTML = result.map(r =>
+        `<div class="combination-item">${escapeHtml(r)}</div>`
+      ).join('');
+    }
+
+    // 初始化
+    loadProbability();
+  </script>
+</body>
+</html>

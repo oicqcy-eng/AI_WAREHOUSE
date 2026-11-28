@@ -1,0 +1,2 @@
+-- 整表规模（不带前缀）
+SELECT COUNT(*) AS E表总行数 FROM TBLWIPCONT_EQUIPMENT;

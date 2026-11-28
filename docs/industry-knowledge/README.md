@@ -18,6 +18,8 @@ docs/industry-knowledge/
 │   ├── README.md        ← MES 知识索引
 │   ├── v7-dashboard-lessons.md  ← 仪表盘开发方法论（含数据核验铁律）
 │   ├── equipment-checkup-control-modes.md  ← 点检控管模式定义
+│   ├── GB-T20720 (等同对应ISA-95，包含5个部分).zip  ← 国标 ISA-95 中文版5部分（2026-10-30 归档，通用参考，不入库）
+│   ├── ISA95权威官方标准.rar  ← ANSI/ISA-95 英文原版5部分（同上，不入库）
 │   └── cases/           ← 故障案例库
 ├── erp/                 ERP 领域知识（鼎捷U9 等）
 ├── automotive/          汽配行业知识与案例

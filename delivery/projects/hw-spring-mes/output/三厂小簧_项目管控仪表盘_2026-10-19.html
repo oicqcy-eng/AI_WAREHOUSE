@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三厂小簧 项目管控仪表盘</title>
+<meta name="description" content="三厂小簧 项目管控一页纸 · 数据截止 2026-10-19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1624; --bg-rail: #0a111c; --surface: #152238; --surface-2: #1b2e47;
+  --raised: #1f3352; --ink: #eaf0f8; --ink-dim: #93a7c4; --ink-faint: #5f7696;
+  --line: rgba(127, 163, 208, 0.18); --line-strong: rgba(127, 163, 208, 0.34);
+  --signal: #4fd1c5; --signal-soft: rgba(79, 209, 197, 0.12);
+  --warn: #ffb454; --warn-soft: rgba(255, 180, 84, 0.12);
+  --danger: #ff6b5e; --danger-soft: rgba(255, 107, 94, 0.12);
+  --ok: #5acb7c; --ok-soft: rgba(90, 203, 124, 0.12);
+  --ghost: #3c5678; --shadow: 0 18px 40px rgba(3, 8, 16, 0.5); --shadow-sm: 0 8px 22px rgba(3, 8, 16, 0.35);
+  --mono: 'IBM Plex Mono', 'Cascadia Mono', 'Consolas', monospace;
+  --sans: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f2f6fb; --bg-rail: #e9eff7; --surface: #ffffff; --surface-2: #eef3fa;
+    --raised: #ffffff; --ink: #14202e; --ink-dim: #52667f; --ink-faint: #8496af;
+    --line: rgba(24, 55, 90, 0.14); --line-strong: rgba(24, 55, 90, 0.26);
+    --signal: #0d7a82; --signal-soft: rgba(13, 122, 130, 0.10);
+    --warn: #a46500; --warn-soft: rgba(164, 101, 0, 0.10);
+    --danger: #c0392b; --danger-soft: rgba(192, 57, 43, 0.10);
+    --ok: #1e7a40; --ok-soft: rgba(30, 122, 64, 0.10);
+    --ghost: #a8bdd6; --shadow: 0 16px 34px rgba(20, 50, 84, 0.14); --shadow-sm: 0 8px 20px rgba(20, 50, 84, 0.10);
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); font-weight: 700; padding-top: 46px; }
+.eyebrow .tick { width: 26px; height: 2px; background: var(--signal); border-radius: 2px; }
+.hero { padding: 26px 0 34px; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(34px, 5.2vw, 52px); font-weight: 900; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; margin-top: 14px; }
+.hero h1 .accent { color: var(--signal); }
+.hero .sub { margin-top: 14px; font-size: clamp(14px, 1.6vw, 17px); color: var(--ink-dim); max-width: 62ch; text-wrap: balance; }
+.hero .sub b { color: var(--ink); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; color: var(--ink-dim); }
+.chip .k { color: var(--ink-faint); }
+.chip .v { color: var(--ink); font-weight: 700; }
+.chip .v.mono { font-size: 13px; letter-spacing: 0.02em; }
+.chip.warn { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-soft); }
+.chip.warn .v { color: var(--warn); }
+.chip.signal { border-color: color-mix(in srgb, var(--signal) 45%, transparent); background: var(--signal-soft); }
+.chip.signal .v { color: var(--signal); }
+.chip .src { display: block; font-size: 11px; color: var(--ink-faint); margin-top: 4px; font-weight: 500; }
+.gap-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.gap-tag { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); border-radius: 6px; padding: 5px 11px; line-height: 1.5; }
+.dev-bar-wrap { margin-top: 18px; }
+.dev-bar { display: flex; height: 32px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.dev-seg { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px; }
+.dev-seg.done { background: var(--ok); }
+.dev-seg.powered { background: var(--warn); }
+.dev-seg.uninstalled { background: var(--danger); }
+.dev-bar-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink-faint); }
+.dev-bar-foot .src { color: var(--ink-faint); }
+.dev-bar-foot .src b { color: var(--ink-dim); }
+.dev-incomplete { font-size: 13px; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); border-radius: 8px; padding: 12px 16px; }
+.imp { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.imp-q { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
+.imp-v { background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+.imp-u { background: var(--ghost-soft); color: var(--ghost); border: 1px solid color-mix(in srgb, var(--ghost) 40%, transparent); }
+.imp i { font-style: normal; font-weight: 400; opacity: 0.7; font-size: 10px; margin-left: 4px; }
+.p1.contract { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 20px; }
+.p1-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.p1.contract h3 { margin-bottom: 14px; font-size: 16px; }
+.p1.contract dl { display: grid; grid-template-columns: 88px 1fr; row-gap: 10px; font-size: 13px; }
+.p1.contract dt { color: var(--ink-faint); font-weight: 700; font-size: 12.5px; }
+.p1.contract dd { color: var(--ink-dim); line-height: 1.6; }
+.p1.contract dd.hl { color: var(--ink); font-weight: 700; }
+.p1.contract dd i { font-style: normal; color: var(--ink-faint); font-weight: 400; }
+.p1.contract dd .srcs { font-size: 11.5px; color: var(--ink-faint); }
+.opts { margin: 0; padding-left: 18px; list-style: disc; }
+.opts li { margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; }
+.opts li b { color: var(--ink); }
+.opts .opt-cost { display: block; margin-top: 4px; color: var(--warn); font-weight: 700; font-size: 12px; }
+.sec { margin-top: 46px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+.sec-index { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--signal); letter-spacing: 0.06em; }
+.sec-title { font-size: 21px; font-weight: 900; letter-spacing: -0.005em; }
+.sec-head .hint { font-size: 12.5px; color: var(--ink-faint); margin-left: auto; text-align: right; }
+.concl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.concl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; gap: 14px; box-shadow: var(--shadow-sm); transition: transform .15s ease, border-color .15s ease; }
+.concl-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.concl-card.wide { grid-column: 1 / -1; }
+.concl-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--signal); background: var(--signal-soft); border: 1px solid color-mix(in srgb, var(--signal) 30%, transparent); border-radius: 8px; min-width: 34px; height: 26px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.concl-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 5px; }
+.concl-card p { font-size: 13px; color: var(--ink-dim); line-height: 1.55; }
+.concl-card p b { color: var(--ink); font-weight: 700; }
+.timeline { position: relative; }
+.tl-row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; position: relative; padding-bottom: 4px; }
+.tl-date { font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--signal); text-align: right; padding-top: 10px; white-space: nowrap; }
+.tl-card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ghost); border-radius: 0 10px 10px 0; padding: 10px 14px 9px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tl-card .t { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.tl-card .o { font-size: 12.5px; color: var(--ink-dim); margin-left: auto; text-align: right; }
+.tl-row.hot .tl-date { color: var(--warn); }
+.tl-row.hot .tl-card { border-left-color: var(--warn); background: var(--warn-soft); }
+.tl-row.milestone .tl-card { border-left-width: 4px; border-left-color: var(--signal); }
+.tl-row.milestone .t { color: var(--signal); font-size: 15.5px; }
+.p1-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.p1 { background: var(--surface); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm); }
+.p1-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; border-radius: 6px; padding: 4px 10px; margin-bottom: 12px; }
+.p1-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.p1 h3 { font-size: 16.5px; font-weight: 900; margin-bottom: 12px; }
+.p1 dl { display: grid; grid-template-columns: 74px 1fr; row-gap: 8px; font-size: 13px; }
+.p1 dt { color: var(--ink-faint); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
+.p1 dd { color: var(--ink-dim); line-height: 1.55; }
+.p1 dd b { color: var(--ink); font-weight: 700; }
+.p1 dd.hl { color: var(--warn); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-sm); }
+thead th { text-align: left; font-size: 12px; letter-spacing: 0.05em; color: var(--ink-dim); background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--line-strong); font-weight: 700; white-space: nowrap; }
+tbody td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--signal-soft); }
+td.who { font-weight: 700; white-space: nowrap; }
+td.when { font-family: var(--mono); color: var(--signal); white-space: nowrap; font-size: 12.5px; }
+td.when.hot { color: var(--warn); font-weight: 700; }
+.readiness { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rdy { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; box-shadow: var(--shadow-sm); }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.dot.ok { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.dot.hot { background: var(--danger); box-shadow: 0 0 0 4px var(--danger-soft); }
+.dot.run { background: var(--warn); box-shadow: 0 0 0 4px var(--warn-soft); }
+.dot.plan { background: var(--ghost); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ghost) 30%, transparent); }
+.rdy .lab { flex: 1; font-size: 13.5px; font-weight: 700; }
+.rdy .val { font-size: 12.5px; color: var(--ink-faint); text-align: right; }
+.rdy .val.hot { color: var(--danger); font-weight: 700; }
+.rdy .val.okv { color: var(--ok); font-weight: 700; }
+.rdy .val.wv { color: var(--warn); font-weight: 700; }
+.closer { margin-top: 48px; background: var(--signal-soft); border: 1px solid color-mix(in srgb, var(--signal) 32%, transparent); border-radius: 14px; padding: 24px 26px; }
+.closer .lbl { font-size: 12px; letter-spacing: 0.14em; font-weight: 700; color: var(--signal); margin-bottom: 10px; }
+.closer ol { list-style: none; counter-reset: c; }
+.closer li { counter-increment: c; display: flex; gap: 14px; font-size: 15px; line-height: 1.6; padding: 7px 0; }
+.closer li::before { content: counter(c); font-family: var(--mono); font-weight: 700; color: var(--signal); background: var(--signal-soft); border: 1px solid color-mix(in srgb, var(--signal) 30%, transparent); border-radius: 7px; min-width: 26px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12.5px; margin-top: 3px; flex-shrink: 0; }
+.closer li b { font-weight: 900; }
+.closer li span { color: var(--ink-dim); }
+.cross-section { margin-top: 46px; }
+.cross-table { display: flex; flex-direction: column; gap: 6px; }
+.cross-header, .cross-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.cross-header { background: var(--surface-2); font-weight: 700; font-size: 12.5px; color: var(--ink-dim); letter-spacing: 0.04em; }
+.cross-proj { font-weight: 700; min-width: 70px; color: var(--ink); }
+.cross-metric { font-size: 13px; color: var(--ink-dim); min-width: 58px; }
+.cross-metric.risk-不可达 { color: var(--danger); font-weight: 700; }
+.cross-metric.risk-高风险 { color: var(--warn); font-weight: 700; }
+.cross-metric.risk-可控 { color: var(--ok); font-weight: 700; }
+.cross-metric.risk-观察 { color: var(--signal); font-weight: 700; }
+.cross-row .inc { color: var(--ink-faint); font-size: 11.5px; font-style: italic; }
+/* C6 行动执行与验证面板（两维度独立：执行状态 / 验证状态） */
+.c6-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.c6-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.c6-stat .lbl { font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.04em; font-weight: 700; }
+.c6-stat .val { font-size: 22px; font-weight: 900; font-family: var(--mono); margin-top: 2px; }
+.c6-stat.verify .val { color: var(--signal); }
+.c6-stat.exec .val { color: var(--ink); }
+.c6-stat.pending .val { color: var(--warn); }
+.c6-stat.overdue .val { color: var(--danger); }
+.c6-stat.failed .val { color: var(--danger); }
+.c6-table td.c6-ver { font-weight: 700; white-space: nowrap; }
+.c6-table td.c6-ver.ok { color: var(--ok); }
+.c6-table td.c6-ver.warn { color: var(--warn); }
+.c6-table td.c6-ver.bad { color: var(--danger); }
+.c6-table td.c6-ver.muted { color: var(--ink-faint); }
+.c6-table td.c6-ev { font-size: 12px; color: var(--ink-faint); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c6-note { font-size: 12px; color: var(--ink-faint); margin-top: 12px; line-height: 1.6; }
+.c6-note b { color: var(--warn); }
+@media (max-width: 860px) { .c6-grid { grid-template-columns: repeat(2, 1fr); } }
+/* C7 交付/验收/复盘面板（四层次严格区分） */
+.c7-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.c7-layer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.c7-layer .lbl { font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.04em; font-weight: 700; }
+.c7-layer .val { font-size: 15px; font-weight: 900; margin-top: 4px; line-height: 1.4; }
+.c7-layer.done .val { color: var(--ok); }
+.c7-layer.notdone .val { color: var(--danger); }
+.c7-blocker { font-size: 12px; color: var(--danger); background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 38%, transparent); border-radius: 8px; padding: 10px 14px; margin-top: 14px; line-height: 1.6; }
+.c7-blocker b { color: var(--danger); }
+@media (max-width: 860px) { .c7-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .cross-header, .cross-row { gap: 8px; padding: 10px 14px; }
+  .cross-metric { font-size: 12px; }
+}
+.foot { margin-top: 34px; font-size: 12px; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 16px; line-height: 1.7; }
+@media (max-width: 860px) {
+  .wrap { padding: 0 18px 80px; }
+  .concl, .p1-grid, .readiness { grid-template-columns: 1fr; }
+  .tl-row { grid-template-columns: 1fr; gap: 2px; }
+  .tl-date { text-align: left; padding-top: 2px; }
+  .sec-head .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span class="tick"></span>华纬科技 · 三厂小簧 · 项目管控</div>
+  <header class="hero">
+    <h1>三厂小簧<br><span class="accent">项目管控仪表盘</span></h1>
+    <p class="sub">完成三厂小簧MES项目正式上线运行，并完成105台设备数据采集通过业务验证 · 数据截止 <b>2026-10-19</b>，生成于 2026/10/20 09:27</p>
+    <div class="chips">
+      <span class="chip "><span class="k">交付目标</span><span class="v mono">105 台</span><span class="k">来源：已核实</span><span class="src">来源：客户汇报表 2026-10-16 定版（input/san-chang-xiao-huang/2026-10-16_华纬三厂小簧车间数采推进汇报表_审计优化版.xlsx） · 证据状态：已核实</span></span>
+      <span class="chip signal"><span class="k">已记录完成</span><span class="v mono">24 台</span><span class="k">需核实完成证据口径</span><span class="src">来源：数采轨迹文件 · 证据状态：待核实</span></span>
+      <span class="chip warn"><span class="k">逾期任务</span><span class="v mono">31 项</span><span class="k">按有效截止时间计算</span><span class="src">来源：任务池 · 证据状态：已核实</span></span>
+      <span class="chip warn"><span class="k">P1 逾期</span><span class="v mono">9 项</span><span class="k">风险分级规则未经批准（试算）</span><span class="src">来源：任务池 · 证据状态：试算</span></span>
+    </div>
+        <div class="dev-bar-wrap">
+      <div class="dev-bar">
+        <div class="dev-seg done" style="flex: 24">24 台 已完成</div>
+        <div class="dev-seg powered" style="flex: 56">56 台 已通电</div>
+        <div class="dev-seg uninstalled" style="flex: 25">25 台 未安装</div>
+      </div>
+      <div class="dev-bar-foot">
+        <span>合计 105 台 = 总量 105 台（23% / 53% / 24%）</span>
+        <span class="src">来源：数采轨迹文件 · 证据状态：待核实</span>
+      </div>
+    </div>
+    <div class="gap-strip">
+      <span class="gap-tag">⚠️ 预测参数缺来源（predictReady=false），正式预测日期暂无法计算</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">01</span><span class="sec-title">核心结论</span><span class="hint">数据截止 2026-10-19</span></div>
+    <div class="concl">
+      <div class="concl-card"><span class="concl-num">1</span><div><h3>进度态势（试算）：高风险</h3><p>任务完成率 <b>28%</b>（16/58），设备完成率 <b>23%</b>，时间进度 94%。瓶颈是责任缺失：28 项逾期任务无责任人，补责任人比推工作量更紧急。（试算：风险分级规则未经批准或校验失败，不作为正式判定）</p></div></div>
+      <div class="concl-card"><span class="concl-num">2</span><div><h3>责任缺口 28 项</h3><p>逾期且无责任人的任务 <b>28</b> 条，需立即指派负责人，否则无法追踪闭环。</p></div></div>
+      <div class="concl-card wide"><span class="concl-num">3</span><div><h3>决策窗口：无待决</h3><p>当前 0 项待决。正式预测日期暂无法计算（工期变量缺来源）。</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">02</span><span class="sec-title">里程碑与卡点</span><span class="hint">每个节点都是前置依赖</span></div>
+    <div class="timeline">
+      <div class="tl-row hot"><div class="tl-date">08-31</div><div class="tl-card"><span class="t">三厂小簧-设备数采-数采部署与设备参数提供</span><span class="o">P1 · 无责任人</span></div></div>
+      <div class="tl-row hot"><div class="tl-date">07-12</div><div class="tl-card"><span class="t">三厂小簧-蓝图规划-流程规划设计会</span><span class="o">P2 · 无责任人</span></div></div>
+      <div class="tl-row hot"><div class="tl-date">08-28</div><div class="tl-card"><span class="t">三厂小簧-主数据-10个产品控制计划导入（工艺/质量主数据）</span><span class="o">P1 · 无责任人</span></div></div>
+      <div class="tl-row hot"><div class="tl-date">09-11</div><div class="tl-card"><span class="t">三厂小簧-模拟测试-全流程模拟仿真执行（9/7-9/11）</span><span class="o">P1 · 无责任人</span></div></div>
+      <div class="tl-row hot"><div class="tl-date">09-11</div><div class="tl-card"><span class="t">三厂小簧-模拟测试-模拟复盘与需求确认清单</span><span class="o">P2 · 无责任人</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">02b</span><span class="sec-title">最近里程碑</span><span class="hint">已闭环任务中最晚的完成节点</span></div>
+    <div class="tl-row milestone"><div class="tl-date">10-19</div><div class="tl-card"><span class="t">诸暨厂区MES系统更新</span><span class="o">待定 · DLL和前端包更新完成，时长约5分钟</span></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">03</span><span class="sec-title">待决事项</span><span class="hint">当场认领，定死闭环</span></div>
+    <div class="p1-grid">
+      <div class="p1"><span class="p1-badge">无待决</span><h3>当前无待决策事项</h3><dl><dt>说明</dt><dd>所有决策已闭环或尚未录入决策池。</dd></dl></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">04</span><span class="sec-title">逾期 P1 行动清单</span><span class="hint">谁 / 交什么 / 何时</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>责任方</th><th>要交付</th><th>时间</th></tr></thead>
+        <tbody>
+          <tr><td class="who">（无责任人）</td><td>三厂小簧-设备数采-数采部署与设备参数提供</td><td class="when hot">08-31</td></tr>
+          <tr><td class="who">（无责任人）</td><td>三厂小簧-主数据-10个产品控制计划导入（工艺/质量主数据）</td><td class="when hot">08-28</td></tr>
+          <tr><td class="who">（无责任人）</td><td>三厂小簧-模拟测试-全流程模拟仿真执行（9/7-9/11）</td><td class="when hot">09-11</td></tr>
+          <tr><td class="who">（无责任人）</td><td>【三厂小簧-生产报工-模拟工单及品号基础资料缺失】暂无可模拟工单，需计划部提供花式/品号清单+工艺部导入品号基础资料</td><td class="when hot">09-30</td></tr>
+          <tr><td class="who">（无责任人）</td><td>国庆后MES上线准备（分组上线）</td><td class="when hot">10-08</td></tr>
+          <tr><td class="who">（无责任人）</td><td>品号基础资料导入（保障每组7个品号模拟）</td><td class="when hot">09-22</td></tr>
+          <tr><td class="who">（无责任人）</td><td>虚拟设备绑定无实体设备工序</td><td class="when hot">09-21</td></tr>
+          <tr><td class="who">（无责任人）</td><td>设备点检基础资料导入（全覆盖）</td><td class="when hot">09-30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">04b</span><span class="sec-title">P1 逾期交付影响分析</span><span class="hint">基于决策池「不决策的代价」提炼</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>影响来源</th><th>影响类型</th><th>影响描述</th></tr></thead>
+        <tbody>
+          <tr><td>—</td><td>—</td><td>当前无待决事项，无 P1 逾期交付影响可供分析</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+    <p class="impact-note">说明：脚本从决策池「备选方案 → 不决策的代价」提取影响信息；若决策记录未填写该字段，则显示「未登记，影响未知」。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">04c</span><span class="sec-title">风险登记册（RiskIssue）</span><span class="hint">风险/问题/阻塞，type 三分</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>风险 ID</th><th>类型</th><th>描述</th><th>影响（对目标）</th><th>等级</th><th>责任人</th><th>状态</th><th>关联决策</th></tr></thead>
+        <tbody>
+          <tr><td class="when">—</td><td>—</td><td>当前无登记的风险/问题/阻塞项</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+    <p class="impact-note">说明：C4 台账独立于任务池；状态=待决策时风险不自动推进决策。关联决策来自 R-xxx 的 relatedDecisions 字段。</p>
+  </section>
+
+    <section class="sec">
+    <div class="sec-head"><span class="sec-index">04d</span><span class="sec-title">行动执行与验证（C6）</span><span class="hint">两维度独立，不可合并</span></div>
+    <div class="c6-grid">
+      <div class="c6-stat exec"><div class="lbl">行动总数</div><div class="val">1</div></div>
+      <div class="c6-stat exec"><div class="lbl">已执行</div><div class="val">0</div></div>
+      <div class="c6-stat verify"><div class="lbl">已验证</div><div class="val">0</div></div>
+      <div class="c6-stat pending"><div class="lbl">待验证</div><div class="val">1</div></div>
+      <div class="c6-stat overdue"><div class="lbl">逾期</div><div class="val">1</div></div>
+      <div class="c6-stat failed"><div class="lbl">验证不通过</div><div class="val">0</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>决策 ID</th><th>责任人</th><th>承诺完成日</th><th>实际完成日</th><th>完成证据</th><th>验证状态</th><th>对目标的影响</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="who">D-20261019-C6-01</td>
+            <td>陈宇</td>
+            <td class="when">2026-10-15</td>
+            <td class="when muted">（待填）</td>
+            <td class="c6-ev">（无证据）</td>
+            <td class="c6-ver warn">⏳ 待验证</td>
+            <td>设备部署逾期</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+          <p class="c6-note">说明：「执行状态」由实际完成日驱动；「验证状态」由完成证据+验证人共同驱动。红线：无证据或无验证人的行动不得标「已验证」，脚本强制降级为「待验证」并记红线校验。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-index">05</span><span class="sec-title">就绪度一页纸</span><span class="hint">给领导</span></div>
+    <div class="readiness">
+      <div class="rdy"><span class="dot ok"></span><span class="lab">已闭环任务</span><span class="val okv">16 / 58</span></div>
+      <div class="rdy"><span class="dot run"></span><span class="lab">任务完成率</span><span class="val wv">28%</span></div>
+      <div class="rdy"><span class="dot run"></span><span class="lab">设备完成率</span><span class="val wv">23%</span></div>
+      <div class="rdy"><span class="dot hot"></span><span class="lab">逾期 P1</span><span class="val hot">9 项</span></div>
+      <div class="rdy"><span class="dot plan"></span><span class="lab">距截止日</span><span class="val ">10 天</span></div>
+      <div class="rdy"><span class="dot warn"></span><span class="lab">预测状态</span><span class="val hot">暂无法计算</span></div>
+    </div>
+  </section>
+
+  <section class="closer">
+    <div class="lbl">总结 · 三句话带走</div>
+    <ol>
+      <li><b>目标</b><span> —— 完成三厂小簧MES项目正式上线运行，并完成105台设备数据采集通过业务验证（截止 2026-10-30，剩余 10 天）</span></li>
+      <li><b>现状</b><span> —— 任务完成率 28%（16/58），设备完成率 23%，逾期 31 项（P1 9），时间进度 94%</span></li>
+      <li><b>行动</b><span> —— 0 项待决需 无待决；28 项逾期任务需补责任人。正式预测日期暂无法计算（工期变量缺来源）</span></li>
+    </ol>
+  </section>
+
+    <section class="sec">
+    <div class="sec-head"><span class="sec-index">04e</span><span class="sec-title">交付、验收与复盘（C7）</span><span class="hint">四层次严格区分，任一不满足即不可关闭</span></div>
+    <div class="c7-grid">
+      <div class="c7-layer notdone"><div class="lbl">层次1 · 任务完成</div><div class="val">❌ 仅 16/58 已闭环</div></div>
+      <div class="c7-layer notdone"><div class="lbl">层次2 · 交付完成</div><div class="val">❌ 0/0 已交付</div></div>
+      <div class="c7-layer notdone"><div class="lbl">层次3 · 业务验证通过</div><div class="val">❌ 0/0 已通过</div></div>
+      <div class="c7-layer notdone"><div class="lbl">层次4 · 项目正式关闭</div><div class="val">❌ 不可关闭</div></div>
+    </div>
+          <div class="c7-blocker"><b>关闭阻塞项（3 项）</b><ul>        <li>任务未全部闭环（16/58）</li>
+        <li>交付物未全部完成移交（0/0）</li>
+        <li>业务验证未全部通过（0/0）</li></ul></div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>交付物 ID</th><th>描述</th><th>交付日期</th><th>接受方</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td class="when">—</td><td>当前无登记的交付物</td><td class="when">—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>验证 ID</th><th>验证标准</th><th>验证日期</th><th>验证人</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td class="when">—</td><td>当前无登记的验证记录</td><td class="when">—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>问题 ID</th><th>描述</th><th>影响</th><th>责任人</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td class="when">—</td><td>当前无遗留问题</td><td class="when">—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section class="sec cross-section">
+    <div class="sec-head"><span class="sec-index">06</span><span class="sec-title">跨项目对比</span><span class="hint">口径差异已标注，仅同口径指标可比</span></div>
+    <div class="cross-table">
+      <div class="cross-header">
+        <span class="cross-proj">项目</span>
+        <span class="cross-metric">任务完成率</span>
+        <span class="cross-metric">设备完成率</span>
+        <span class="cross-metric">截止日</span>
+        <span class="cross-metric">剩余天数</span>
+        <span class="cross-metric">风险等级</span>
+        <span class="cross-metric">不可比较项</span>
+      </div>
+      
+    <div class="cross-row">
+      <span class="cross-proj">一厂大簧</span>
+      <span class="cross-metric">任务 43%</span>
+      <span class="cross-metric">设备 —</span>
+      <span class="cross-metric">截止 2027-01-18</span>
+      <span class="cross-metric">剩 90天</span>
+      <span class="cross-metric risk-观察">观察（试算）</span>
+      <i class="inc">不可比较：设备台数、截止日</i>
+    </div>
+    <div class="cross-row">
+      <span class="cross-proj">重庆</span>
+      <span class="cross-metric">任务 39%</span>
+      <span class="cross-metric">设备 —</span>
+      <span class="cross-metric">截止 2027-01-18</span>
+      <span class="cross-metric">剩 90天</span>
+      <span class="cross-metric risk-观察">观察（试算）</span>
+      <i class="inc">不可比较：设备台数、截止日</i>
+    </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    数据源：本地化工作日志 + 任务池 + 决策池 · 配套：delivery/projects/hw-spring-mes/knowledge/三厂小簧MES项目管控卡.md<br>
+    数据截止 2026-10-19，生成时间 2026/10/20 09:27。本页仅供投影展示，只读不修改项目基线/决策/风险。
+  </div>
+</div>
+</body>
+</html>

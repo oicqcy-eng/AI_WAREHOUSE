@@ -2,10 +2,11 @@
 name: knowledge-indexer
 description: >
   知识库索引自动维护——新增知识文件后自动更新 MEMORY.md 索引。
+  Also includes script: update-knowledge-index.js for automated index rebuilding.
   Use when: 新建 memory/*.md 文件、新增 docs/industry-knowledge/ 文件时。
   核心原则：知识入库必更新索引，否则等于未入库。
-version: 1.0.0
-lastUpdated: 2026-10-12
+version: 1.1.0
+lastUpdated: 2026-10-18
 ---
 
 # 知识库索引维护 Skill
@@ -49,6 +50,31 @@ if (match) {
 # 在 MEMORY.md 末尾添加索引行
 echo "- [文件名](文件名.md) — 描述" >> ~/.claude/projects/d--AI-WAREHOUSE/memory/MEMORY.md
 ```
+
+## 自动化脚本
+
+### 全量重建索引
+```bash
+node .claude/skills/knowledge-indexer/scripts/update-knowledge-index.js
+```
+
+### 监听模式（可选）
+```bash
+node .claude/skills/knowledge-indexer/scripts/update-knowledge-index.js --watch
+```
+
+**脚本说明**：
+- 扫描 `memory/` 目录下所有 `.md` 文件
+- 提取 frontmatter 中的 `name`、`description` 字段
+- 生成 `MEMORY.md` 索引文件
+- 输出扫描统计信息
+
+### 数据一致性校验
+```bash
+node scripts/validate-data-consistency.js [--json] [--detail]
+```
+
+**功能**：校验 Worklog 日志与任务池的引用一致性，检查枚举合法性。
 
 ## 检查清单
 

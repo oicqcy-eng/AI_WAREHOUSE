@@ -12,9 +12,14 @@ docs/industry-knowledge/mes/
 ├── README.md                    ← 本文件（索引）
 ├── v7-dashboard-lessons.md      ← 仪表盘开发方法论（数据来源核验铁律）
 ├── equipment-checkup-control-modes.md  ← 点检控管模式定义
+├── GB-T20720 (等同对应ISA-95，包含5个部分).zip  ← 【2026-10-30】国标 ISA-95 中文版5部分（06~15 年发布），企业系统与控制系统集成参考标准
+├── ISA95权威官方标准.rar        ← 【2026-10-30】ANSI/ISA-95 英文原版5部分（2000~2007），与上互补（中译 vs 原文）
+├── 帆软FineReport与MES集成方案要点.md ← 【2026-11-07】帆软报表集成三方式/9报表/SSO 要点（原件 docx 不入库）
 └── cases/                       ← 故障案例库
     └── device-inspection-pk-conflict-confirmed.md
 ```
+
+> **ISA-95 资料说明**（2026-10-30 用户投喂，跨项目通用参考）：MES 领域的国际基准标准（L0-L4 层级模型 / 活动模型 / 对象模型），sMES 的工单-生产批-作业站体系即 ISA-95 L3 制造运营管理的落地。原件留本地不入库（zip/rar 16.7MB），用时解压查阅。
 
 ---
 
@@ -54,4 +59,4 @@ docs/industry-knowledge/mes/
 
 ---
 
-*最后更新：2026-10-12*
+*最后更新：2026-10-30*

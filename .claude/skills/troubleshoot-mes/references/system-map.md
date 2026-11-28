@@ -13,7 +13,8 @@
 | 工单不存在 / 上不了料 / 条码不存在 | sMES_Home_Prod | `home` | 工单基础资料 → `TBLOEMOBASIS` → 生产批 → `TBLWIPLOTBASIS` → ESB | CONFIRMED |
 | 扫码上料数量核对 / 发料异常 | sMES_Home_Prod | `home` | 发料明细 → `Tbloemomateriallist` | CONFIRMED |
 | 页面空白 / 按钮消失 / 无权限 | sMES_Home_Prod | `home` | 用户群组权限 → `TBLOPUSERBASIS` → `TBLOPGROUPPERMISSION` | CONFIRMED |
-| License许可异常 / 序列号授权 | U9C | `u9c` | License 层校验 → 鼎捷支持 | CONFIRMED |
+| U9C | `u9c` | License 层校验 → 鼎捷支持 | CONFIRMED |
+| U9C 发料/领料查询 | U9C | `u9c` | **先 grep ops-knowledge/ 找同类卡** → 生产领料单（非 MO_IssueDoc） | CONFIRMED |
 | 重庆厂区报工 / 数采 | 重庆 sMES | `cq` | 工单/报工表 | CONFIRMED |
 | LIMS 检验 / 实验室数据 | LIMS | 待接入 | **NEEDS_CONFIRMATION** | NEEDS_CONFIRMATION |
 | 老 MES 玖坤点检表 | 玖坤 MES | 待接入 | **NEEDS_CONFIRMATION** | NEEDS_CONFIRMATION |
@@ -56,7 +57,7 @@
 | 场景 | 说明 |
 |------|------|
 | License 异常 | License 层校验在应用层，不在数据库。联系鼎捷支持。 |
-| 申购/采购/付款 | 参照 `ops-knowledge/U9C表映射速查.md` |
+| **发料/领料查询** | **⚠️ 先 grep ops-knowledge/ 找同类卡**。生产订单领料表名是"生产领料单"（不是 MO_IssueDoc）。参考 [排障卡 015](../../delivery/projects/hw-spring-mes/ops-knowledge/2026-10-22_U9C生产领料单表名纠正.md)。申购/采购/付款参照 `ops-knowledge/U9C表映射速查.md` |
 
 ---
 
@@ -75,4 +76,6 @@
 
 | 日期 | 更新内容 | 来源 |
 |------|---------|------|
+| 2026-10-22 | U9C 路由表新增"发料/领料查询"行；标注"生产领料单"为正确表名，警告先查 ops-knowledge/ | 排障卡 015（MO1012610160079 排查复盘） |
+| 2026-10-22 | **工具级强制执行**：`query-mes.js --profile u9c` 自动扫描 ops-knowledge/ 并打印高度相关排障卡（009/015），不再依赖记忆 | query-mes.js checkU9COpsKnowledge() |
 | 2026-09-25 | 初版建立，覆盖 sMES/重庆/U9C 三个 CONFIRMED 系统 + LIMS/玖坤 NEEDS_CONFIRMATION | ops-knowledge 现有排障资产 |

@@ -17,5 +17,6 @@ metadata:
 2. 常规查询（报工/发料/设备/生产批等）→ 先查 `agent/mes-implement-expert/data/smes-621-sql/` 的 25 个模板，`-p` 参数化直接跑，不重写 SQL
 3. 只有全新场景才手写 SQL 探测，且第一轮就把假设收窄（一次查多字段，而非逐步加列）
 4. home(192.168.200.18) 与 cq(172.16.64.11) 是两台独立库，遇 socket hang up 先确认 profile/网络而非改写 SQL
+5. **Step5 跨库（2026-11-25 修复）**：trace-mes.js 的 ESB 步已改为固定走 `u9c` profile——`esb_iqc_receipt_outbox` 是 **U9C ERP 库**（192.168.200.16/HWAWAYU9CDB）的表，不在 sMES 库，原实现连 home/cq 会 `Invalid object name`。现 Step1 用 `--out` CSV 收集产品编码传进 ctx，Step5 用 `item_code` 查 U9C（跨库不能 JOIN sMES 表）。sync_status 映射：0待同步/1同步中/2已同步/3失败。
 
-相关：[[mes-readonly-db-connected]] [[u9c-issue-check-ops-knowledge-first]]
+相关：[[mes-readonly-db-connected]] [[u9c-issue-check-ops-knowledge-first]] [[u9c-db-connected]]

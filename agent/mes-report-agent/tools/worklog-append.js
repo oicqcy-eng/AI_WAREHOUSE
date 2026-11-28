@@ -363,6 +363,7 @@ if (require.main === module) {
   const mode = process.argv[2];
   const jsonArg = process.argv[3];
   // --strict 覆盖环境变量（一次性试跑用）；resolveMode 读的就是这个变量
+  if (process.argv.includes('--noexpand')) { /* no-op */ }
   if (process.argv.includes('--strict')) process.env.WORKLOG_ENUM_MODE = 'strict';
 
   // 只读辅助：schema（字段契约）/ validate（全量契约校验）/ search-task（按关键词找关联任务）

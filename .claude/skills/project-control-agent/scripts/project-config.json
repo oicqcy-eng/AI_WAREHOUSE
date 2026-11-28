@@ -1,0 +1,54 @@
+{
+  "一厂大簧sMES": {
+    "cardPath": "delivery/projects/hw-spring-mes/knowledge/一厂大簧MES项目管控卡.md",
+    "goal": "完成一厂大簧MES项目正式上线运行，并完成设备数据采集通过业务验证",
+    "deadline": "2026-11-14",
+    "acceptance": "设备联网 → 数据写入sMES → 业务端抽样检验合格",
+    "goalOwner": "待确认",
+    "reportTo": "IT总监（决策人：陈宇）",
+    "trackFile": "delivery/projects/hw-spring-mes/input/yi_chang_da_huang/knowledge/2026-10-21_一厂大簧数采风险信息卡.md",
+    "trackStaleDays": 14,
+    "projectName": "一厂大簧",
+    "totalDevices": 28,
+    "totalDevicesSource": "F-046（2026-10-21_一厂大簧数采管控表.xlsx）",
+    "totalDevicesEvidence": "已核实"
+  },
+  "重庆sMES项目": {
+    "cardPath": "delivery/projects/hw-spring-mes/knowledge/重庆sMES项目管控卡.md",
+    "goal": "重庆sMES项目验收交付与运维保障（M4运行期→M5验收）",
+    "deadline": "2026-12-30",
+    "acceptance": "看板/报表/物料/追溯交付 + 验收通过",
+    "goalOwner": "郑少青（IT项目经理）/ 鼎捷王瑞",
+    "reportTo": "IT总监（决策人：陈宇）",
+    "trackFile": "delivery/projects/hw-spring-mes/input/c_q_mes/knowledge/项目计划.md",
+    "trackStaleDays": 14,
+    "projectName": "重庆"
+  },
+  "三厂小簧sMES": {
+    "cardPath": "delivery/projects/hw-spring-mes/knowledge/三厂小簧MES项目管控卡.md",
+    "goal": "完成三厂小簧MES项目正式上线运行，并完成105台设备数据采集通过业务验证",
+    "deadline": "2026-10-30",
+    "acceptance": "设备联网 → 数据写入sMES → 业务端抽样检验合格",
+    "goalOwner": "樊正毅（前置）/ 鼎捷（安装调试）",
+    "reportTo": "IT总监（决策人：陈宇）",
+    "trackFile": "delivery/projects/hw-spring-mes/input/san-chang-xiao-huang/knowledge/2026-10-16_三厂小簧数采进展轨迹.md",
+    "trackStaleDays": 14,
+    "projectName": "三厂小簧",
+    "totalDevices": 105,
+    "totalDevicesSource": "客户汇报表 2026-10-16 定版（input/san-chang-xiao-huang/2026-10-16_华纬三厂小簧车间数采推进汇报表_审计优化版.xlsx）",
+    "totalDevicesEvidence": "已核实",
+    "riskRules": {
+      "status": "unapproved",
+      "onTrackFactor": 0.9,
+      "atRiskDays": 14,
+      "criticalP1Count": 3,
+      "criticalDays": 7
+    },
+    "escalationRules": {
+      "status": "unapproved",
+      "escalateTo": "IT总监",
+      "escalateDays": 7,
+      "warnDays": 3
+    }
+  }
+}

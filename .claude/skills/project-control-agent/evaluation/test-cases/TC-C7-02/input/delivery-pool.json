@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "DL-20261019-C7-02",
+    "所属项目": "三厂小簧sMES",
+    "type": "交付物",
+    "title": "数采系统全量交付",
+    "acceptanceStandard": "105台设备全部通电且数据写入sMES",
+    "deliverableDate": "2026-10-18",
+    "location": "三厂小簧车间",
+    "acceptor": "樊正毅",
+    "status": "已交付",
+    "evidence": ["delivery/projects/hw-spring-mes/input/san-chang-xiao-huang/2026-10-18_验收报告.pdf"],
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  },
+  {
+    "_id": "VF-20261019-C7-02",
+    "所属项目": "三厂小簧sMES",
+    "type": "验证记录",
+    "title": "业务端验收验证",
+    "verificationStandard": "生产部门抽样检验合格，出具验收签字",
+    "verificationDate": "2026-10-19",
+    "verifier": "樊正毅",
+    "result": "已通过",
+    "evidence": ["delivery/projects/hw-spring-mes/input/san-chang-xiao-huang/2026-10-19_验收签字.pdf"],
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  },
+  {
+    "_id": "LF-20261019-C7-02",
+    "所属项目": "三厂小簧sMES",
+    "type": "遗留问题",
+    "title": "文档补录",
+    "description": "需补录设备SN码对照表",
+    "impact": "不影响生产，仅影响追溯效率",
+    "owner": "陈宇",
+    "resolutionPlan": "2026-10-25前完成补录",
+    "status": "已解决",
+    "createdAt": "2026-10-19",
+    "updatedAt": "2026-10-19"
+  }
+]

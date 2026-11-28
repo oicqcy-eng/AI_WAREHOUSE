@@ -78,7 +78,7 @@ function generateCQDashboard() {
   html = html.replace(/Worklog <b>69条<\/b> \+ Task Pool <b>34条<\/b> \+ Progress-Event <b>11项<\/b>/,
     'Worklog <b>553条</b> + Task Pool <b>237条</b> + Progress-Event <b>8项</b>');
 
-  // 重庆数采进度 100%（32台一期完成）- 用户确认
+  // 重庆数采进度 100%（50台范围，2026-10-30 用户纠正；曾误写 32台）
   html = html.replace(/数采进度 <b>50%<\/b>/g, '数采进度 <b>100%</b>');
 
   const outPath = path.join(OUTPUT_DIR, `2026-${TODAY.replace('-','')}_重庆sMES项目智能驾驶舱_V7.3.html`);
@@ -102,7 +102,7 @@ console.log('========================================');
 console.log('\n数据汇总:');
 console.log('  三厂小簧: 数采进度', sxhResult.progress, '(24台/105台)');
 console.log('  一厂大簧: 数采进度', ycdResult.progress, '(15台待请购)');
-console.log('  重庆:     数采进度', cqResult.progress, '(32台一期完成)');
+console.log('  重庆:     数采进度', cqResult.progress, '(50台范围)');
 console.log('\n文件位置:');
 console.log('  三厂小簧:', sxhResult.path);
 console.log('  一厂大簧:', ycdResult.path);

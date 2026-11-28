@@ -1,4 +1,4 @@
-﻿{
+{
   "hooks": {
     "Stop": [
       {
@@ -16,7 +16,6 @@
     "code-review@claude-code-plugins": true,
     "feature-dev@claude-code-plugins": true,
     "commit-commands@claude-code-plugins": true,
-    "security-guidance@claude-code-plugins": true,
     "frontend-design@claude-code-plugins": true,
     "context7@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
@@ -24,13 +23,22 @@
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
-      "source": { "source": "github", "repo": "anthropics/claude-code" }
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-code"
+      }
     },
     "claude-plugins-official": {
-      "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
     },
     "claude-community": {
-      "source": { "source": "github", "repo": "anthropics/claude-plugins-community" }
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-community"
+      }
     }
   }
 }

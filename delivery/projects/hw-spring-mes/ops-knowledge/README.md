@@ -52,6 +52,9 @@
 | 17 | 2026-10-24 | sMES | 一厂大簧 | 子作业报工「出站数量不可大于0」— 首道工序未报工（批次流程节点排查法） | TBLOEMOPROCESS, TBLWIPSUBOPCONT_PARTIALOUT | ✅ |
 | 16 | 2026-10-10 | sMES | 二厂大簧 | 二维码打印失败 — 流程未签核 | TBLPRDPRODUCTPROCESS | ✅ |
 | 17 | 2026-10-22 | sMES | 二厂大簧 | **流程卡打印失败 — 工单未同步**（MO1012610160096） | TBLOEMOBASIS, TBLWIPLOTBASIS, esb_mes_wo_create | ✅ 根因：ESB入队成功但同步从未执行（esbmodifytime=NULL）；U9C U9端工单已审核（DocState=2） |
+| 18 | 2026-11-05 | sMES | 一厂大簧 | 扫码上料「条码不存在ESB」— **配置限制：仅首张条码可上料**（Y1012611040039/40） | ESB_IssueWoItem_Queue, TBLSYSERPDOCUMENTLOG, TBLWIPEQPMATERIALSTATE | ✅ 根因：系统配置限制仅首张条码可上料；已修复为「已发料条码均可扫码上料」 |
+| 19 | 2026-11-19 | sMES+U9C | 二厂大簧 | 稳定杆标签炉号空白 | MO_MO.DescFlexField_PrivateDescSeg1, esb_mes_wo_create, TBLOEMOBASIS.USER_DEFINED10 | ✅ 根因：U9C源头未维护炉号，非MES代码问题；详见[022](2026-11-19_稳定杆标签炉号空白_根因确认.md) |
+| 23 | 2026-11-26 | sMES+U9C | 一厂大簧（DB 实测 FACTORYNO=101，口述二厂待确认） | 发料扫码失败「物料 11321-000043 有发料清单但无发料现况」— 发料料号与 BOM 不一致（实发 11314-000051，批次 U2611120） | Tbloemomateriallist, TBLOEMOMATERIALINBASIS_ERP, ESB_IssueWoItem_Queue, TBLWIPEQPMATERIALSTATE | ✅ 根因：实发料号 11314-000051 ≠ 清单期望 11321-000043，非发料未同步；详见[023](2026-11-26_一厂大簧_sMES_发料扫码失败_发料料号与BOM不一致.md) |
 
 ## 参考文档
 

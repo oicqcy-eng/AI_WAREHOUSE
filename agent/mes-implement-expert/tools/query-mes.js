@@ -13,6 +13,7 @@
  *   node query-mes.js <file.sql> --show 2   # 文件含多个查询时，显示第 2 个结果集
  *   node query-mes.js <file.sql> --out /tmp/result.csv  # 导出 CSV
  *   node query-mes.js <file.sql> --profile cq   # 多服务器切换（见 db.local.json 的 profiles；默认取第一个）
+ *   node query-mes.js <file.sql> --profile u9c  # U9C 查库：自动扫描 ops-knowledge/ 提示同类排障卡，避免踩坑
  *
  * 配置模板见 config/db.local.example.json
  */
@@ -85,6 +86,47 @@ function applyParams(sql, params) {
   return sql.replace(/\{\{\s*([A-Za-z_]+)\s*\}\}/g, (m, k) => (k in params ? params[k] : m));
 }
 
+// ---- U9C 查库前自动检查 ops-knowledge/ ----
+const OPS_KNOWLEDGE_DIR = path.join(__dirname, '..', '..', '..', 'delivery', 'projects', 'hw-spring-mes', 'ops-knowledge');
+// 核心关键词：命中即高度相关（表名纠正/领料单）
+const U9C_CORE_KEYWORDS = ['MO_IssueDoc', '生产领料单', '领料单'];
+// 通用关键词：命中仅表示沾边，需结合核心词判断相关性
+const U9C_KEYWORDS = ['领料', '发料', 'Issue'].concat(U9C_CORE_KEYWORDS);
+function checkU9COpsKnowledge() {
+  if (!fs.existsSync(OPS_KNOWLEDGE_DIR)) return;
+  try {
+    const files = fs.readdirSync(OPS_KNOWLEDGE_DIR).filter(f => f.endsWith('.md'));
+    const coreHits = [];
+    const otherHits = [];
+    for (const f of files) {
+      const content = fs.readFileSync(path.join(OPS_KNOWLEDGE_DIR, f), 'utf8');
+      const matchedKeywords = U9C_KEYWORDS.filter(kw => content.includes(kw));
+      if (matchedKeywords.length === 0) continue;
+      const header = content.split('\n').find(l => l.startsWith('# ')) || f;
+      const isCore = matchedKeywords.some(kw => U9C_CORE_KEYWORDS.includes(kw));
+      if (isCore) coreHits.push({ file: f, header, keywords: matchedKeywords });
+      else otherHits.push({ file: f, header, keywords: matchedKeywords });
+    }
+    if (coreHits.length === 0 && otherHits.length === 0) return;
+    console.log('▶ [U9C ops-knowledge 自动检查] 发现 ' + (coreHits.length + otherHits.length) + ' 张相关排障卡：');
+    if (coreHits.length > 0) {
+      console.log('  🔴 高度相关（含表名/领料单关键词）：');
+      for (const h of coreHits) {
+        console.log('    📄 ' + h.header);
+      }
+    }
+    if (otherHits.length > 0) {
+      console.log('  🟡 沾边（仅命中通用词，需自行判断相关性）：');
+      for (const h of otherHits) {
+        console.log('    📄 ' + h.header + '  (匹配: ' + h.keywords.join(', ') + ')');
+      }
+    }
+    console.log('  💡 建议：先看高度相关的排障卡，复用已验证的表名和 SQL，避免踩坑。');
+  } catch (e) {
+    // 静默失败，不影响主流程
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   let sqlSource = null, inline = false, limit = 1000, out = null, show = 1, profile = process.env.MES_DB_PROFILE || null;
@@ -100,6 +142,11 @@ async function main() {
     else if (a && !a.startsWith('-') && !sqlSource) sqlSource = a;
   }
   if (!sqlSource) { console.error('用法: node query-mes.js <file.sql> | -q "SELECT..." [--limit N] [-p key=value] [--show N] [--profile NAME] [--out file.csv]'); process.exit(1); }
+
+  // U9C profile 触发 ops-knowledge 自动检查
+  if (profile === 'u9c' || (args.includes('--profile') && args[args.indexOf('--profile') + 1] === 'u9c')) {
+    checkU9COpsKnowledge();
+  }
 
   let sql;
   if (inline) sql = sqlSource;

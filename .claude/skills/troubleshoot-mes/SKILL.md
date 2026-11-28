@@ -1,8 +1,8 @@
 ---
 name: troubleshoot-mes
 description: MES/U9C 报错诊断工作流——收到报错截图/信息后，提取证据、定位系统、只读排查、输出诊断结论。Use when: 用户发 MES/U9C 报错截图、说"排查""报错""异常""错误""为什么上不了料""为什么扫不了码""帮我查一下这个报错""帮我定位"等。需同时满足两个条件之一：(1) 消息含截图/图片 且 (2) 出现 MES/U9C/LIMS 相关报错语义。勿用于普通文档阅读、代码审查、数据报表（该用其他 skill）。
-version: 1.0.0
-lastUpdated: 2026-10-11
+version: 1.1.0
+lastUpdated: 2026-10-22
 ---
 
 # troubleshoot-mes — MES/U9C 报错诊断工作流
@@ -92,6 +92,20 @@ lastUpdated: 2026-10-11
 - 系统/厂区明确（CONFIRMED）
 - 查询关键字段明确（CONFIRMED）
 
+**U9C 发料/领料类查询的前置硬闸（2026-10-22 新增）**：
+
+> 查 U9C 发料、领料、`Issue` 相关数据前，**必须先执行**：
+> ```bash
+> grep -r "领料\|Issue\|发料" delivery/projects/hw-spring-mes/ops-knowledge/ --include="*.md" -l
+> ```
+> 找到同类排障卡 → 直接复用已验证的表名和 SQL
+> 找不到 → 再走 `INFORMATION_SCHEMA.TABLES` 确认表结构
+>
+> **违反此闸的规则，查询结果不得作为最终结论。**
+>
+> 参考：排障卡 015 `ops-knowledge/2026-10-22_U9C生产领料单表名纠正.md`
+> （之前误查 `MO_IssueDoc`，正确表名是**生产领料单**）
+
 示例：
 ```
 ✅ 系统=CONFIRMED + 工单号=CONFIRMED → 可以查库
@@ -106,6 +120,20 @@ lastUpdated: 2026-10-11
   - 重庆 sMES → `--profile cq`
   - U9C → `--profile u9c`
 - **只读查询**：禁止任何写操作（INSERT/UPDATE/DELETE）
+
+**U9C 发料/领料类查询的前置硬闸（2026-10-22 新增）**：
+
+> 查 U9C 发料、领料、`Issue` 相关数据前，**必须先执行**：
+> ```bash
+> grep -r "领料\|Issue\|发料" delivery/projects/hw-spring-mes/ops-knowledge/ --include="*.md" -l
+> ```
+> 找到同类排障卡 → 直接复用已验证的表名和 SQL
+> 找不到 → 再走 `INFORMATION_SCHEMA.TABLES` 确认表结构
+>
+> **违反此闸的规则，查询结果不得作为最终结论。**
+>
+> 参考：排障卡 015 `ops-knowledge/2026-10-22_U9C生产领料单表名纠正.md`
+> （之前误查 `MO_IssueDoc`，正确表名是**生产领料单**）
 
 **模糊匹配策略**：
 - 工单号/批号：先模糊匹配（`LIKE '%<后6位>%'`），避免位错
@@ -268,11 +296,13 @@ troubleshoot-mes 生成 Draft
 2. 字段是否正确（字段名拼写、大小写）
 3. 查询条件是否正确（LIKE vs =，主键 vs 外键）
 4. 业务链路是否正确（扫码上料不走 TBLESBTRANSACTIONLOG，走 TBLOEMOMATERIALINBASIS_ERP → TBLWIPEQPMATERIALSTATE）
-5. 是否存在其他实际使用的数据表
+5. **U9C 发料/领料类：是否先 grep ops-knowledge/ 找同类卡（参考排障卡 015）**
+6. 是否存在其他实际使用的数据表
 
 **确认查询路径正确后**，才能判断数据确实不存在。
 
 > 案例：TBLESBTRANSACTIONLOG 全表 0 条，但不能因此断定"ESB 同步失败"——扫码上料根本不读该表。
+> 案例：MO_IssueDoc 返回 0 行，不代表 U9C 无发料记录——正确表名是**生产领料单**（排障卡 015）。
 
 ### ② 已有 SQL 优先复用
 

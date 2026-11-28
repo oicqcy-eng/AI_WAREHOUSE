@@ -143,6 +143,15 @@
 | 表 | 列数 | 关键字段（实测） | 用途 |
 |----|:---:|----------------|------|
 | `CBO_ItemMaster` | 200+ | `Code`(156)/`Name`(157)/`SearchCode`/`ItemFormAttribute`/`Org`/`MasterOrg`/`InventoryUOM`/`PurchaseUOM`/`SalesUOM`/`ManufactureUOM`/`ItemSource` + NameSegmentN 弹性段 | 物料主数据（item_no ↔ Code 匹配） |
+
+> ⚠️ **客户-料品绑定关系口径纠正（2026-10-16 连库实测确认）**：
+> 真正记录「料品 ↔ 客户」绑定关系的是 **`CBO_ItemMaster`**，不是 `MO_MOSourceDocRelation`。
+> - `DescFlexField_PrivateDescSeg13` = 绑定的客户编码（如 `C-00501`）
+> - `DescFlexField_PrivateDescSeg2` = 绑定的客户名称（如「安徽中鼎密封件股份有限公司」）
+> - 定位方式：`Org + Code` 唯一定位一条料品记录
+>
+> **旧口径（`MO_MOSourceDocRelation.SrcCustomer` → `CBO_Customer.ID`）已验证为错误**：同一工单/料品，旧口径与新口径查出的客户编码不一致（实测案例：料品 `11321-000034` 新=`C-00501`，旧=`C-00558`；料品 `21101-009962` 新=`C-00305` 吉利，旧口径 8 个工单全=`C-00558`）。
+> **取数一律走新口径**，详见 [U9C客户编号取值-SQL.sql](U9C客户编号取值-SQL.sql)。
 | `Base_UOM` | 100 | `Code`/`ShortName`/`UOMClass`/`IsBase`/`RatioToBase`/`BaseUOM`/`Effective_IsEffective` + DescFlexField 弹性段 | 单位主数据（unit_no ↔ Code 匹配） |
 
 > 单位映射口径（已实测逻辑）：U9C 单位码 `公斤`→sMES `W013`、`公斤(5位)`→`W016`（见 [U9_ERP发料查询-SQL.sql](U9_ERP发料查询-SQL.sql)）。
@@ -157,5 +166,6 @@
 ## 关联资产
 
 - IQC 取数模板：[U9C_IQC到货单查询-SQL.sql](U9C_IQC到货单查询-SQL.sql)（4 视角）｜ 发料取数：[U9_ERP发料查询-SQL.sql](U9_ERP发料查询-SQL.sql)
+- **接口场景全集**：[U9C-ESB对接场景清单.md](U9C-ESB对接场景清单.md)（10 个已上线对接场景 + U9 维护窗口记录；排查发料类报错先确认是否处于 U9 停机窗口）
 - 库概况/已实测表：[U9C数据库字典-基础.md](U9C数据库字典-基础.md)｜ 连接方式：`config/db.local.json` → `--profile u9c`
 - 待验证项：sync_status 完整取值、PM_Receivement 行表、IQC 结果回传链路、source_receivement_id 正式关联
