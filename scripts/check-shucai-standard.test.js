@@ -261,6 +261,12 @@ t('LEAK: 出现台数计数报 LEAK-1', () => {
 t('LEAK: PLC 系列名不误判为设备编号（S7-1200 在白名单）', () => {
   assert.strictEqual(checkLeakage('常见 PLC：西门子 S7-1200、三菱 FX3U 系列。').length, 0);
 });
+t('LEAK: 两位数条款编号（C-10、G-16）不得被误判为设备编号', () => {
+  assert.strictEqual(checkLeakage('见条款 C-10、G-16、D-20 与 F1 表。').length, 0);
+});
+t('LEAK: 复选框与填空下划线不被误判为设备编号', () => {
+  assert.strictEqual(checkLeakage('□否 □有，数量___ | □已被厂商诊断占用 | □RS232 □RS485').length, 0);
+});
 
 // ---------- CLAUSE ----------
 t('CLAUSE: 主标准引用的编号在附件中全部有定义', () => {
