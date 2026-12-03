@@ -114,7 +114,7 @@ const BAD_MATRIX_B_MUST_L3 = GOOD_MATRIX_AB.replace(
 const GOOD_NEUTRAL = '本标准要求设备支持 OPC UA 或 Modbus TCP，并经采集网关上报 MES 报工。';
 const BAD_NEUTRAL_TIANSU = '本标准要求设备接入天枢平台，由鼎捷实施 sMES 对接。';
 
-const GOOD_LEAK = '示例设备：回火炉、卷簧机、抛丸机、探伤机。设备类别见第 5 章。';
+const GOOD_LEAK = '示例设备：回火炉、卷簧机、抛丸机、探伤机。设备类别见第 5 章。\n常见 PLC：西门子 S7-1200、欧姆龙 3G2PT01CPCP。条款编号 C-1、D-4、G-6。\n点位后缀 TG12-TG22、地址 DB1.DBD4、IEC 61107、DL/T 645-2007。';
 const BAD_LEAK_DEVICE_ID = '示例设备：XH01 回火炉已完成采集。';
 const BAD_LEAK_COUNT = '该产线共 15台 设备已完成数采。';
 
