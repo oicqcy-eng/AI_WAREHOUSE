@@ -2,11 +2,12 @@
 /**
  * validate-contract.js - V1r2 Contract Validator
  *
- * Four dimensions:
+ * Five dimensions:
  *   1. Data Schema (worklog-schema.js)
  *   2. Tool Contract (worklog-append.js validate --json)
  *   3. Knowledge Index (knowledge-index.json structure)
  *   4. Skills Reference (refs-check.js)
+ *   5. Registry Pointers (check-registry-pointers.js) — 定版登记表/能力总目录 文件指针存在性
  *
  * Usage:
  *   node validate-contract.js              # full check
@@ -14,6 +15,7 @@
  *   node validate-contract.js --phase tools
  *   node validate-contract.js --phase knowledge
  *   node validate-contract.js --phase skills
+ *   node validate-contract.js --phase registry
  *   node validate-contract.js --json       # JSON output
  */
 'use strict';
@@ -27,13 +29,13 @@ args.forEach(arg => {
   if (arg === '--json') jsonOutput = true;
   else if (arg.startsWith('--phase')) {
     phase = arg.split('=')[1] || args[args.indexOf(arg) + 1];
-  } else if (['schema', 'tools', 'knowledge', 'skills'].includes(arg)) {
+  } else if (['schema', 'tools', 'knowledge', 'skills', 'registry'].includes(arg)) {
     phase = arg;
   }
 });
 
 const results = {};
-const phases = phase ? [phase] : ['schema', 'tools', 'knowledge', 'skills'];
+const phases = phase ? [phase] : ['schema', 'tools', 'knowledge', 'skills', 'registry'];
 
 // Phase 1: Data Schema
 if (phases.includes('schema')) {
@@ -57,6 +59,12 @@ if (phases.includes('knowledge')) {
 if (phases.includes('skills')) {
   const { runSkillsCheck } = require('./refs-check');
   results.skills = runSkillsCheck();
+}
+
+// Phase 5: Registry Pointers (定版登记表/能力总目录)
+if (phases.includes('registry')) {
+  const { runRegistryPointerCheck } = require('./check-registry-pointers');
+  results.registry = runRegistryPointerCheck();
 }
 
 // Output
@@ -120,6 +128,21 @@ function printTextReport(results) {
   } else if (results.skills?.issues) {
     console.log('  [WARN] Some referenced files missing');
     totalWarn += results.skills.issues.length;
+  }
+
+  // Registry Pointers
+  if (results.registry) {
+    console.log('\n[REGISTRY] 定版登记表/能力总目录 文件指针');
+    const rIssues = results.registry.issues || [];
+    console.log(`  检查指针数: ${results.registry.checked}`);
+    if (results.registry.pass) {
+      console.log('  [OK] 全部指针存在');
+      totalPass++;
+    } else {
+      console.log(`  [FAIL] ${rIssues.length} 个指针指向不存在的文件`);
+      totalFail += rIssues.length;
+      rIssues.forEach((issue) => console.log(`    ${issue.file} → ${issue.msg}`));
+    }
   }
 
   console.log('');

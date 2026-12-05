@@ -79,3 +79,4 @@
 - [verify-field-from-sql-not-guess](verify-field-from-sql-not-guess.md) — 【铁律】字段从SQL的alias读，不凭表名猜；"全库0条/从未生效"类强断言必须双向抽样+换字段复核；源头vs同步必须两端对照
 
 - [mes-trace-deployment-guide](mes-trace-deployment-guide.md) — MES链路追踪服务（8099端口）完整部署方案：Windows服务名唯一性、config.json结构、U9C空结果处理等关键坑点
+- [transitional-files-cleanup-20261205](transitional-files-cleanup-20261205.md) — 2026-12-05 过渡性产出一次性清理定版口径：output 只留定版/模板/口径/活数据，旧实例迁 archive/transitional_20261205（附 _MANIFEST）；旧「历史版本保留不删」作废

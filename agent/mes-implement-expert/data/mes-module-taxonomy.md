@@ -122,7 +122,8 @@
 ④ 叠加 Worklog 实证触达 → 得到「范围 vs 实际」的差异（这才是管理视图的价值）
 ```
 
-**实例：** 三厂小簧 → `delivery/projects/hw-spring-mes/output/三厂小簧适用范围矩阵_v0.1_20260919.md`
+**实例：** 三厂小簧 → `delivery/projects/hw-spring-mes/archive/transitional_20261205/三厂小簧适用范围矩阵_v0.1_20260919.md`
+（2026-12-05 过渡产出清理后，该历史实例已迁至归档，不在 `output/`）
 
 ---
 
