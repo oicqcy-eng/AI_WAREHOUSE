@@ -20,6 +20,9 @@ const path = require('path');
 const fs = require('fs');
 
 const PROJECT = path.join(__dirname, '..', 'delivery', 'projects', 'hw-spring-mes');
+const REPO_ROOT = path.join(__dirname, '..');
+/** 仓库根相对层：跨项目标准/规范类指针从这里解析，不在 output/knowledge/archive 三集内 */
+const ROOT_LAYERS = ['docs/', '.claude/', 'scripts/', 'agent/', 'memory/', 'base/', 'manufacturing/', 'operations/', 'shared/', 'ai/'];
 const INDEX_FILES = ['output/定版登记表.md', 'output/能力总目录.md'];
 const FILE_EXT = /\.(md|xlsx|xls|csv|sql|html|png|jpg|jpeg|svg|pdf|docx|pptx|txt|js|py|json|xml)$/i;
 const IGNORE_TOKENS = [/SKILL\.md$/, /CLAUDE\.md$/, /README\.md$/, /\*/, /^\w[\w-]*$/];
@@ -52,6 +55,8 @@ function collectExisting() {
 
 function resolveRef(ref, sets) {
   const r = ref.trim().replace(/^\.\/+/, '');
+  // 仓库根相对层（跨项目标准/规范）：直接按仓库根存在性判定
+  if (ROOT_LAYERS.some((l) => r.startsWith(l))) return fs.existsSync(path.join(REPO_ROOT, r));
   if (r.startsWith('knowledge/')) return sets.know.has(r.replace(/^knowledge\//, ''));
   if (r.startsWith('archive/') || r.startsWith('transitional')) {
     const bare = r.replace(/^archive\//, '').replace(/^transitional[^/]*\//, '');
