@@ -94,6 +94,44 @@ ORDER BY created_time DESC;
 
 ---
 
+### 6. 生产工单/发料同步模块（U9C 侧，2026-12-08 连库实测）
+
+> 完整链条（U9C 定义 → 入队 → ESB 轮询 → MES 快照）见排障卡 `2026-12-08_三厂小簧_sMES_工单用料状态_数量不足.md` §4。
+
+| 表名 | 用途 | 关键字段 | 常用 SQL |
+|------|------|---------|---------|
+| `MO_MO` | U9C 生产工单主表 | ID, DocNo, ProductQty, DocState(2=已审核) | `SELECT DocNo, ProductQty FROM MO_MO WHERE DocNo='<工单号>'` |
+| `MO_MOPickList` | 工单用料清单（**替代料关系物理落点**） | MO, ItemMaster, IsSubstitute(0=主料/1=替代料), SubstitutedItem, BOMReqQty, ActualReqQty, IssuedQty | 见下方验证步骤 |
+| `ESB_IssueWoItem_Queue` | **发扣料同步队列**（仓库发料后入队，ESB 每 7s 轮询） | wo_no, item_no, qty, lot_no, sync_status(0=待推/1=成功), sync_msg, create_time, sync_time | 见下方验证步骤 |
+| `esb_mes_wo_create` | 工单创建同步队列 | wo_no, wo_state, esbmodifytime | `SELECT * FROM esb_mes_wo_create WHERE wo_no='<工单号>'`（esbmodifytime=NULL=同步从未执行，见卡 017） |
+
+**验证步骤**：
+```sql
+-- Step 1: 该工单实发料号 + 同步状态（发料料号与 MES 清单料号是否一致）
+SELECT wo_no, item_no, qty, lot_no, sync_status, sync_time, sync_msg
+FROM ESB_IssueWoItem_Queue WHERE wo_no='<工单号>' ORDER BY create_time;
+-- 0 行 → 仓库未发料；sync_status=0 → 卡在队列未推成功；有记录但 item_no ≠ MES 清单料号 → 发料料号不一致（排障卡 023/024/26 模式）
+
+-- Step 2: 替代料关系是否维护（鼎捷"维护替代料"方案的落地点）
+SELECT i.Code AS item_code, p.IsSubstitute, s.Code AS substituted_item_code,
+       p.BOMReqQty, p.ActualReqQty, p.IssuedQty
+FROM MO_MOPickList p
+JOIN MO_MO m ON m.ID=p.MO
+JOIN CBO_ItemMaster i ON i.ID=p.ItemMaster
+LEFT JOIN CBO_ItemMaster s ON s.ID=p.SubstitutedItem
+WHERE m.DocNo='<工单号>';
+-- 全 IsSubstitute=0 + SubstitutedItem=NULL → 替代料未维护
+-- 维护后 ESB 下次轮询会自动推进 MES TBLOEMOMATERIALLIST.SUBSTITUTEMATERIALNO
+
+-- Step 3: MES 侧对照（--profile home）
+SELECT MATERIALNO, REQUIREQTY, ORGMATERIALQTY, SUBSTITUTEMATERIALNO
+FROM TBLOEMOMATERIALLIST WHERE MONO='<工单号>';
+```
+
+**同步机制（2026-12-08 钉死）**：ESB 定时任务页实测 工单新增 `Production_u9c_wo_create1` 每 10s、发扣料 `Production_U9C_issue.wo.item.process` 每 7s 轮询 → **入队+定时轮询，非即时事件**。工单停推 = U9C 侧无新事件，不是链路断。已领数量(ORGMATERIALQTY)不进清单接口（镜像表恒 0），走 MES 侧领料/上料动作。
+
+---
+
 ## 二、快速排查流程
 
 ```
@@ -137,6 +175,7 @@ OCR 提取关键词（工单号/产品编码/错误码）
 
 | 日期 | 更新内容 | 来源 |
 |------|---------|------|
+| 2026-12-08 | 新增模块 6「生产工单/发料同步」：MO_MO / MO_MOPickList（替代料落点）/ ESB_IssueWoItem_Queue（发扣料队列）/ esb_mes_wo_create；钉死"入队+定时轮询"同步机制与三步验证 SQL | 排障卡 26 连库实测（home + u9c 双库 + ESB 监控中心） |
 | 2026-09-25 | 初版建立，覆盖申购/付款/采购订单/ESB/sMES 五大模块 | 实战排查积累 |
 
 ---
