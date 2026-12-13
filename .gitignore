@@ -7,6 +7,9 @@ agent/mes-implement-expert/config/db.local.json
 agent/mes-implement-expert/config/agent.local.yaml
 # MCP SQL Server 连接凭据（@qodalis/mcp-sqlserver --env-file，含只读库明文密码）
 agent/mes-implement-expert/config/*.env
+# 低代码平台（sMOMDev）账号凭据 + 会话缓存（真实值不入库；模板 smom.local.example.json 入库）
+agent/mes-implement-expert/config/smom.local.json
+agent/mes-implement-expert/config/.smom-session.cache.json
 # 换机配置真值（含明文 API key；由 bootstrap/deploy.ps1 部署到 ~/.claude/settings.json）
 # 只通过便携备份 zip 传递，绝不入库。模板 settings.user.example.json 入库。
 bootstrap/settings.user.local.json
@@ -49,9 +52,14 @@ Thumbs.db
 *.iml
 
 # ── 临时 / 备份 ──
+# 注：`tmp/` 匹配任意层级的 tmp 目录（含 agent/*/tmp、output/tmp），全部排除。
+#     tmp 下的 npm 清单因此也不入库，改由 backup-portable.ps1 单独收进 zip 的 _meta/tmp/，
+#     restore-new-pc.ps1 再放回 tmp/（见 scripts/README 资产表「tmp 的 npm 清单」行）。
 tmp/
 temp/
 *.bak
+# Playwright MCP 浏览器工具运行产物（页面快照/控制台日志/截图），每次调用自动生成，不入库
+.playwright-mcp/
 
 # ── 依赖目录（npm 运行时依赖，不入 git）──
 node_modules/
@@ -124,6 +132,29 @@ delivery/projects/hw-spring-mes/output/**/*.png
 delivery/projects/hw-spring-mes/output/**/*.xls
 delivery/projects/hw-spring-mes/output/**/*.ppt
 
+# Auto-generated media pipeline test artifacts
+.claude/skills/media-pipeline/tests/output/
+.claude/skills/media-pipeline/tests/__pycache__/
+.claude/skills/media-pipeline/scripts/__pycache__/
+
 # 覆盖 worklog/logs/ 例外：备份文件仍排除
 agent/mes-report-agent/data/worklog/logs/*.bak
 node_modules
+
+# 便携备份 zip 含 DB 凭据与客户资料，绝不入库（archive/ 本体入库，zip 排除）
+archive/**/*.zip
+AI-WAREHOUSE-portable-*.zip
+
+# ffmpeg-skill 自带 demo 媒体（约 51MB 厂商示例视频/GIF，非本项目资产，不入库）
+# 注意：被 gitignore 的资料仍会被 backup-portable.ps1 收进便携 zip，
+#       所以这批媒体走 zip 通道随备份走，不是丢掉。Skill 本体（SKILL.md/scripts/references/docs/*.md）仍入库。
+.claude/skills/ffmpeg-skill/demos/
+.claude/skills/ffmpeg-skill/site/
+.claude/skills/ffmpeg-skill/assets/
+.claude/skills/ffmpeg-skill/brand/
+.claude/skills/ffmpeg-skill/docs/demos/
+# Skill 评测临时工作区（skill-creator 跑分产物，留在本机）
+.claude/skills/knowledge-extractor-workspace/
+# Python 字节码缓存（全仓库，可重建，不入库）
+**/__pycache__/
+**/*.pyc
