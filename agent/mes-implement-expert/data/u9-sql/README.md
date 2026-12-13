@@ -23,6 +23,7 @@
 | [U9C核心链路-表结构与排障.md](U9C核心链路-表结构与排障.md) | **断连对冲手册**：U9C 核心链路（IQC到货单/发料/工单/物料/单位）+ 每表关键字段（超宽表提炼）+ 环节拆分 + 断连排障点 | PM_Receivement, esb_iqc_receipt_outbox, MO_MO, MO_MOPickList, ESB_IssueWoItem_Queue, CBO_ItemMaster, Base_UOM |
 | [U9C全量表清单.md](U9C全量表清单.md)（+ [csv](U9C全量表清单.csv)） | **断连地图**：7554 表完整清单 + 180 模块分布 + ESB 接口层 5 表清单；标准用友产品表不全量沉淀结构 | 全库 |
 | [U9C用户手册-模块地图与分析.md](U9C用户手册-模块地图与分析.md) | **U9C 用户手册分析**（449 页扫描件 OCR）：14 模块/流程编号地图 + 委外河南华纬链路 + 与 MES 对接 4 流程（收货检验→IQC/生产领料→发料/完工入库/工单同步）+ 连库验证对照（组织/仓库/单号规则——**手册培训数据 ≠ 生产库格式**） | Base_Organization, CBO_Wh, MO_MO, PM_Receivement |
+| [U9C委外单据口径-实测.md](U9C委外单据口径-实测.md) | **委外单据口径连库实测**（2026-12-02）：华纬委外走**采购侧**（外协服务采购 PO + 全程委外收货 RCV11 12,040 张），**工序委外类单据全库 0 张**、生产订单无委外专用类型；委外收货 43,266 行全部 `IsAllotTOMo=false`（不关联工单）；入库去向按仓库拆分；受托生产订单只在 Org 106。含 4 段可复用 SQL + 列名坑清单 | PM_Receivement, PM_RcvDocType, PM_RcvLine, CBO_Wh, PM_PurchaseOrder, MO_IssueDoc, MO_MODocType |
 
 ## 业务背景（为什么有这份 SQL）
 

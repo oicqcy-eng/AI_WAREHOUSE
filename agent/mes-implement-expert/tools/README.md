@@ -8,6 +8,7 @@
 |--------|------|------|-----------|
 | `mes_query` | 只读查询 | 查询鼎华SMES业务数据（工单/报工/质量） | MES 数据库只读账号 |
 | `sql_query` | 只读SQL | 通用只读 SQL 查询 | `shared/database/` 只读连接 |
+| `smom_platform_query` | 只读查询 | 查询低代码平台（sMOMDev）接口/任务/调度/模型/页面 | `tools/smom-api.js` + `data/smom-platform/` |
 | `report_generate` | 文档生成 | 生成方案/蓝图/差距分析文档 | `delivery/projects/<项目>/output/` 输出 |
 | `excel_export` | 导出 | 交付物导出 Excel | 生成后落 `delivery/projects/<项目>/output/` |
 | `checklist_check` | 内部 | 实施就绪度清单校验 | 关联 `knowledge/sop.md` |
@@ -37,6 +38,26 @@ node tools/query-mes.js <file.sql> --limit 500 -p schema=dbo -p start_date=2026-
 node tools/query-mes.js <file.sql> --out result.csv   # 导出 CSV
 node tools/query-mes.js <file.sql> --profile cq    # 多服务器切换（默认取 db.local.json profiles 第一个）
 ```
+
+## 低代码平台只读查询（smom-api.js）
+
+`smom-api.js` 是 **sMES 低代码平台（鼎华 sMOMDev）** 的只读查询入口，硬约束：
+
+- **写操作路径硬拦截**：动作名以 `Query/Read/Get/Info/Export` 结尾视为读；否则命中 `Create/Update/Delete/Execute/Test/Control/Sync/Restore/...` 一律拒绝，**无绕过开关**（含 `BPExecute`/`ScheduleControl`/`JobTest`）
+- **凭据不入库**：读 `config/smom.local.json`（gitignore），模板 `config/smom.local.example.json`；永不打印密码或 Session-Id
+- **响应脱敏**：落盘前对 `password/pwd/secret/token/connectionstring/session` 字段替换为 `<REDACTED>`
+
+用法：
+```bash
+node tools/smom-api.js login [--env prod|test|dev]                    # 检查凭据（不回显 token）
+node tools/smom-api.js call <env> <API路径> [bodyJsonOrFile] [--out f]
+node tools/smom-api.js ledger [--out-dir data/smom-platform]         # 重跑台账（接口/任务/调度/模型/页面）
+node tools/smom-api.js raw <path> [--env prod]                       # 探状态码，不取数据
+```
+
+产出与口径见 [../data/smom-platform/README.md](../data/smom-platform/README.md)。
+
+⚠️ **启停状态取「调度(ScheduleQuery)」的 state，不要取「任务(JobQuery)」的**——两者对 300002~300038 整段相反，取错会得出完全相反的结论（详见 K-SPM-02）。
 
 ## 维护规范
 

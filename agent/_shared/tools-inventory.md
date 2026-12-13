@@ -94,14 +94,31 @@
 
 ---
 
-## 六、更新记录
+## 六、外部工具（按需安装，不预装）
+
+| 工具名称 | 安装方式 | 用途 | 适用场景 | 依赖权限 | 验证状态 | 风险提示 |
+|----------|----------|------|----------|----------|----------|----------|
+| markitdown | `pip install markitdown` | 将 PDF/Office/网页转干净 Markdown | inbox 资料转知识卡、报表生成 | `allow: pip install` | ✅ 已验证 | 输出需经 data-validation 二次校验 |
+| firecrawl | `pip install firecrawl-py` | 整站爬取为 AI 可读结构化数据 | 行业文档/竞品网页、副业调研 | `allow: pip install` | ✅ 已验证 | 涉外网站需确认抓取合规性 |
+| browser-use | `pip install browser-use` | 动态网页数据提取（JS 渲染） | smes-621 非直连 API 数据 | `allow: pip install` | ✅ 已验证 | 浏览器驱动需额外配置 |
+
+## 七、工具使用原则补充
+
+6. **外部工具不预装**：仅在明确需要时按需安装，无需等待安装即可开始任务  
+7. **爬虫数据必须验证**：所有爬取内容交给 `data-validation` skill 检查一致性，避免"数据错位"  
+8. **优先本地处理**：粘贴原始内容优先使用 `markitdown` 转 Markdown，再交给 `knowledge-indexer` 更新索引
+
+---
+
+## 八、更新记录
 
 | 日期 | 更新内容 | 更新人 |
 |------|----------|--------|
 | 2026-10-10 | 初始建立，登记 inbox/程序/ 下所有工具 | Claude Code |
+| 2026-12-04 | 新增外部工具部分（markitdown/firecrawl/browser-use），补充使用原则第6-8条 | Claude Code |
 
 ---
 
 **维护人**：Claude Code（自动维护）
 **复核周期**：每月或新增工具时
-**关联文档**：无（工具清单独立维护）
+**关联文档**：prompt-tips-7.md（7招提示词心法，含爬虫工具使用建议）

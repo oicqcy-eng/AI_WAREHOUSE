@@ -14,6 +14,7 @@
 | `mes-module-taxonomy.md` | **鼎捷标准能力 ↔ Worklog 业务模块对照表**（三层结构：能力层/沉淀层/厂区适用层），跨厂区通用 |
 | `u9-sql/` | **U9 ERP（用友）接口查询 SQL 资产库**（MES←U9 发料取数），见下方说明 |
 | `iiot/` | **鼎华智能 IIoT 数采平台资产库**（重庆数采系统，独立于 sMES；时序数据在 InfluxDB 8086），见下方说明 |
+| `smom-platform/` | **sMES 低代码平台（DigiHua sMOMDev）资产库**——开发端/调度后台：接口清单、任务与调度台账、数据模型清单、页面清单、安全问题清单，见下方说明 |
 
 ## smes-621 数据字典（通用）
 
@@ -58,6 +59,17 @@
 
 - 入口: `iiot/README.md`（服务器拓扑/端口/凭据现状/待打通点）
 - 引用方式: 回答数采/采集数据类问题时查 `[iiot]`
+
+## smom-platform sMES 低代码平台资产库
+
+> `smom-platform/` 是 **sMES 低代码开发/调度后台**（鼎华智能 DigiHua sMOMDev v2.0.0）的资产库。用户口中「低代码平台也有 API 调度」即此系统。
+> 三个入口：开发端 `192.168.200.17:20191`、测试区 `/sMES_Test_backend/`、正式区 `/sMES_Prod_backend/`（同 AP 同 DB）。
+> 体系边界：本目录只记**平台层**（能力/调度/模型/页面）。业务表结构 → `smes-621/`；查询 → `smes-621-sql/`；U9 → `u9-sql/`；IIoT → `iiot/`。
+
+- 入口: `smom-platform/README.md`（体系定位 + 三条最该记住的结论）+ `file_index.md`（SPM-0xx）
+- 关键成果: 接口清单 1405 条 / 任务 69 + 调度 68（**启用 13**）/ 实体 2830（客制 140）/ 页面 265 / 安全问题 S-01~S-07
+- 只读工具: `tools/smom-api.js`（`login` / `call` / `ledger` / `raw`），写操作路径硬拦截无绕过开关；凭据 `config/smom.local.json`（gitignore）
+- 引用方式: 回答「平台有没有某能力」「定时任务为什么没跑」「MES↔ERP 接口入口」类问题时查 `[smom-platform]`
 
 ## 与业务模块数据的关系
 
