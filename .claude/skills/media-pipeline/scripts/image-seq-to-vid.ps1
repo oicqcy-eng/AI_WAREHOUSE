@@ -36,6 +36,20 @@ function Remove-TempDir {
     if (Test-Path $Path) { Remove-Item -Recurse -Force $Path }
 }
 
+# Native ffmpeg call, safe under $ErrorActionPreference="Stop".
+# PS5.1 turns a native command's stderr into ErrorRecord objects; combined with 2>&1/2>$null
+# and EAP=Stop, ffmpeg's normal stderr banner aborts the pipeline. Drop EAP for the call,
+# restore after, and let the caller verify the output file instead of trusting exit codes.
+# Note: never name a param $Args ($args is a case-insensitive automatic variable).
+function Invoke-Ffmpeg {
+    param([string[]]$FfmpegArgs)
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $out = & $FFMPEG @FfmpegArgs 2>&1
+    $ErrorActionPreference = $prev
+    $out | Select-Object -Last 5 | ForEach-Object { [string]$PSItem }
+}
+
 # Natural sort: img1, img2, img10 (not img1, img10, img2)
 function Sort-Naturally {
     param([string[]]$Strings)
@@ -92,8 +106,8 @@ try {
             '-an',
             $fragFile
         )
-        & $FFMPEG @zoomArgs 2>$null | Out-Null
-        if (-not (Test-Path $fragFile)) { throw "Fragment $i generation failed" }
+        $zoomOut = Invoke-Ffmpeg -FfmpegArgs $zoomArgs
+        if (-not (Test-Path $fragFile)) { throw ("Fragment $i generation failed: " + ($zoomOut -join ' | ')) }
         $fragments += $fragFile
         $totalDuration += $DurationPerSlide
     }
@@ -118,9 +132,9 @@ try {
             '-c:a', 'aac', '-b:a', '192k',
             $finalOutput
         )
-        & $FFMPEG @concatArgs 2>&1 | Out-Null
+        $concatOut = Invoke-Ffmpeg -FfmpegArgs $concatArgs
 
-        if (-not (Test-Path $finalOutput)) { throw "Concatenation failed" }
+        if (-not (Test-Path $finalOutput)) { throw ("Concatenation failed: " + ($concatOut -join ' | ')) }
 
         # Add background music if provided
         if ($BackgroundMusic -and (Test-Path $BackgroundMusic)) {
@@ -130,8 +144,9 @@ try {
                 '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest',
                 $withAudio
             )
-            & $FFMPEG @musicArgs 2>$null | Out-Null
+            $musicOut = Invoke-Ffmpeg -FfmpegArgs $musicArgs
             if (Test-Path $withAudio) { Move-Item $withAudio $finalOutput -Force }
+            else { Write-Host "  WARN: background music mix failed, keeping silent video" -ForegroundColor Yellow }
         }
 
         # Copy to output location

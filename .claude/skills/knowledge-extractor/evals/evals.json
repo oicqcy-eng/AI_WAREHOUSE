@@ -1,0 +1,26 @@
+{
+  "skill_name": "knowledge-extractor",
+  "evals": [
+    {
+      "id": 0,
+      "name": "method-doc-re-audit",
+      "prompt": "docs/industry-knowledge/数据口径验证方法.md 这份是我之前沉淀的方法论，帮我看一下里面有什么值得记的，另外它自己有没有被过度泛化的结论。",
+      "expected_output": "五区块提取卡；识别文档自身未论证的前提与边界缺口；每条挂原文证据+行号；不新增文档外的表名字段；不连库；落盘建议指向既有知识层。",
+      "files": ["docs/industry-knowledge/数据口径验证方法.md"]
+    },
+    {
+      "id": 1,
+      "name": "meeting-note-implicit-assumptions",
+      "prompt": "delivery/projects/hw-spring-mes/input/c_q_mes/knowledge/重庆MES卡顿及项目进度沟通纪要_2026-11-06.md 这份纪要我记下来了但没细读，帮我看一下有什么值得沉淀的，客户会上默认了什么成立。",
+      "expected_output": "五区块提取卡；区块2（隐含假设）与区块5（待确认）为主要产出；客户口述数字标注未落文档；grep 已有知识并标重复/冲突；不建任务不写日志。",
+      "files": ["delivery/projects/hw-spring-mes/input/c_q_mes/knowledge/重庆MES卡顿及项目进度沟通纪要_2026-11-06.md"]
+    },
+    {
+      "id": 2,
+      "name": "integration-plan-boundary",
+      "prompt": "docs/industry-knowledge/mes/帆软FineReport与MES集成方案要点.md 这份集成方案要点能给我什么启发？后面我们可能还要接别的报表工具。",
+      "expected_output": "五区块提取卡；区块4（适用边界）与区块3（反直觉）为主要产出；区分厂商能力/我方沉淀/厂区已实施三层；给出可迁移到其它报表工具的迁移场景。",
+      "files": ["docs/industry-knowledge/mes/帆软FineReport与MES集成方案要点.md"]
+    }
+  ]
+}

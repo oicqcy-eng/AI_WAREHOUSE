@@ -1,0 +1,22 @@
+{
+  "name": "新闻风格",
+  "description": "适合 MES 报工、培训等新闻风格视频",
+  "layout": {
+    "title_position": "top-center",
+    "title_font_size": 48,
+    "title_font_color": "#FFFFFF",
+    "title_bg_color": "#000000",
+    "title_bg_opacity": 0.8
+  },
+  "transitions": {
+    "default": "fade",
+    "duration": 0.5
+  },
+  "audio": {
+    "voiceover_volume": 1.0,
+    "background_volume": 0.2
+  },
+  "filters": {
+    "color": "cinematic"
+  }
+}
