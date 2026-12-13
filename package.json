@@ -3,6 +3,7 @@
     "defuddle": "^0.19.3",
     "docx": "^9.13.0",
     "mssql": "^12.7.2",
+    "pptxgenjs": "^4.0.1",
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {

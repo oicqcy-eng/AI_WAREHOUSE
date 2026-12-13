@@ -1,0 +1,93 @@
+{
+  "_purpose": "换机后重建 Claude Code 插件与 MCP 注册的机器可读清单（无密钥；凭据仍走 gitignore 的 env 文件）",
+  "_generated": "2026-12-11T08:01:25.089Z",
+  "_howToUse": "新电脑装好 Claude Code 后：1) 逐个 marketplace add 2) 逐个 plugin install 3) 把 mcpServers 条目加进新机器 ~/.claude/projects 注册或改用仓库 .mcp.json，然后补 agent/mes-implement-expert/config/mcp-sqlserver-home.env",
+  "enabledPlugins": {
+    "claude-md-management@claude-plugins-official": true,
+    "code-review@claude-code-plugins": true,
+    "code-simplifier@claude-plugins-official": true,
+    "commit-commands@claude-code-plugins": true,
+    "context7@claude-plugins-official": true,
+    "document-skills@anthropic-agent-skills": true,
+    "eli5@claude-community": true,
+    "feature-dev@claude-code-plugins": true,
+    "frontend-design@claude-code-plugins": true,
+    "playwright@claude-plugins-official": true,
+    "pr-review-toolkit@claude-code-plugins": true,
+    "session-report@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "data@knowledge-work-plugins": true,
+    "product-management@knowledge-work-plugins": true,
+    "drawio@drawio": true,
+    "ocr@aclarify": true
+  },
+  "extraKnownMarketplaces": {
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "claude-code-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-code"
+      }
+    },
+    "claude-community": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-community"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    },
+    "drawio": {
+      "source": {
+        "source": "github",
+        "repo": "jgraph/drawio-mcp"
+      }
+    },
+    "aclarify": {
+      "source": {
+        "source": "github",
+        "repo": "spencermarx/open-code-review"
+      }
+    }
+  },
+  "mcpServers": {
+    "mcp-sqlserver-home": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@qodalis/mcp-sqlserver@0.3.0",
+        "--env-file",
+        "agent/mes-implement-expert/config/mcp-sqlserver-home.env"
+      ],
+      "env": {}
+    }
+  },
+  "enabledMcpjsonServers": [],
+  "effortLevel": "high",
+  "modelSettings": {
+    "auto": {
+      "effortLevel": "xhigh"
+    },
+    "deepseek-flash": {
+      "effortLevel": "low"
+    }
+  },
+  "theme": "dark"
+}

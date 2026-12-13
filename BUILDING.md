@@ -27,6 +27,7 @@
 | 08-04 | 收尾 | BUILDING 动态更新(Stop hook) + create_History 底稿索引 |
 | 08-04 | 阶段13 | 四件套优化(新增 delivery_notes) + 提炼 L1 编码规范 |
 | 08-23 | 阶段14 | 换机迁移一键备份/还原：git+GitHub 已是核心迁移通道，补 `backup-portable.ps1`（打包 Claude 记忆+DB凭据+被忽略客户资料成 zip）+ `restore-new-pc.ps1`（新电脑一键还原），scripts/README 加指南 |
+| 12-11 | 阶段15 | C盘智能体资产↔仓库同步定版：新增 `scripts/check-memory-sync.js`（记忆卡片/索引/悬空链接/仅C盘 skill 四项漂移检测，--fix 按 mtime 补齐）；`report-to-pptx` skill 从 `~/.claude/skills/` 迁到仓库唯一维护源并改 `$PSScriptRoot` 相对定位；修 backup/restore 两脚本 MAX_PATH 缺陷（暂存目录改盘根短名、单文件失败不中断、跳过 node_modules/__pycache__ 可重建依赖，实测 zip 3.7GB 非旧文档"80MB"）；补 `bootstrap/claude-plugin-mcp-registry.json`（18 插件+7 marketplace+MCP 定义，插件本体不在 zip 内=已知缺口） |
 
 ---
 
@@ -322,6 +323,3126 @@ skills/            ★ 可复用 Claude Skills（SKILL.md 格式）
 ---
 
 ## 🗒️ 自动会话日志
+
+### 2026-12-13 10:51 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-13 10:46 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 23:45 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 19:46 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 15:24 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 12:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 11:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 10:49 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 10:48 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 10:30 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 10:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 09:53 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 09:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 09:48 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 08:41 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 08:05 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 03:54 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 03:34 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 01:08 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 01:02 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 00:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-12 00:08 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 23:27 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 22:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 12:58 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 12:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 12:44 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 09:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 09:16 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-11 08:44 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 23:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 22:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 22:09 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 21:34 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 18:59 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-10 10:38 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 15:32 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 15:29 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 14:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 11:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 10:37 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    f3356191 docs(排障卡): 卡026升V3.0 — U9C三点核实钉死根因（实发11399-000319≠清单11314-000767，替代未维护，发扣料同步成功证伪假设A）+ 数量口径钉死
+    3891ecb6 docs(ops-knowledge): 卡026入索引+P1.9判定分支+U9C发料同步模块表映射
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+```
+
+### 2026-12-09 01:43 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-09 01:09 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-08 22:03 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-08 21:15 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-08 21:13 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-08 20:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    73dc1882 docs(排障卡): 三厂小簧sMES工单用料数量不足—根因钉死（发料料号≠BOM料号+替代未维护）+ 同步机制实测
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+```
+
+### 2026-12-08 19:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 15:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 15:42 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 15:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 15:26 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 15:16 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 14:58 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 12:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-08 09:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 22:08 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 21:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 19:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 19:38 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 19:24 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 19:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 18:45 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 17:59 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 17:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-07 14:15 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 17:12 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 16:23 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 15:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 07:54 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 07:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 02:59 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 01:39 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 01:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:37 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:09 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:04 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:04 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-06 00:03 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-05 12:27 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    bcfc9b0b docs(memory): 能力总目录卡片补充跨层标准边界（数采标准真源在 docs/，不在 output 登记版本）
+    d4c5ac4e docs(索引): 修正 B5 标签矛盾，能力总目录增加跨层标准指向
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+```
+
+### 2026-12-05 12:19 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+```
+
+### 2026-12-05 12:14 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+```
+
+### 2026-12-05 12:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    d5f4010c chore(交付产出): 过渡性产出一次性清理，output 只留定版/模板/口径/活数据
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+```
+
+### 2026-12-05 10:10 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 10:07 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 09:45 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 08:56 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 08:54 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 08:42 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 08:39 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 08:38 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 01:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 00:44 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-05 00:41 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 23:35 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 23:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:44 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:39 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:37 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:35 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:29 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:29 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 22:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:54 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:41 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:14 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:12 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:10 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:10 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 21:03 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 20:53 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 20:51 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 20:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 20:46 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 20:42 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 10:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 09:35 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 09:29 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 09:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    82e75409 fix(media-pipeline): 修复talking-head.ps1编码导致PS执行失败
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+```
+
+### 2026-12-04 09:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    eeb65ace feat(media-pipeline): 自媒体视频生成 Skill（auto-pipeline / image-seq-to-vid / talking-head）
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+```
+
+### 2026-12-04 08:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-04 07:55 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 23:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 23:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 23:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 23:27 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 21:23 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 19:56 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    86133e75 docs(数采标准): 全量门禁通过并修正设计文档附件布局说明
+    81fcb75d docs(数采标准): 6份既有文档降级为厂区实例/历史版本并指向主标准；修正附件计数9→10
+    a755064d docs(数采标准): 映射册 鼎捷天枢+sMES（含待确认声明与验证计划）
+    a7de0241 docs(数采附件): G集成商准入条款 + H接口交接单 + I豁免申请表
+    9b5d3158 docs(数采附件): E到货验收单 + F1新建调查表 + F2存量摸底表；修 LEAK-1 把两位数条款编号误判为设备编号
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+```
+
+### 2026-12-03 19:10 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    56899084 docs(数采附件): C招标技术条款C-1..C-9 + D合同条款建议D-1..D-6（含费用单列）
+    ac9459d0 docs(数采附件): A供应商协议与点位开放确认书 + B标准点位表模板（唯一真源）
+    4064be63 docs(数采标准): 主标准第9-10章 存量降级路径与运维变更管理
+    5c6ce5e1 docs(数采标准): 主标准第8章 Gate0-6流程、归口与书面回应机制
+    5bb41328 docs(数采标准): 主标准第7章 到货验收判据（独立对账基准、见证演示+抽验）
+    3c6b1a52 docs(数采标准): 主标准第6章 基础架构（绿地/扩线两套 + OT安全 + 安全回路边界）
+    05061102 docs(数采标准): 主标准第5章 硬底线+豁免流+类别定义+分级矩阵A/B两版
+    ea00ad19 docs(数采标准): 主标准第4章 协议族对照（含过程控制与温控仪表整节）
+    1843295e docs(数采标准): 主标准第3章 数采方式全景与选型决策树
+    e62f18ac docs(数采标准): 主标准第1-2章（适用范围、L1-L5分层含消费方）
+```
+
+### 2026-12-03 18:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    46adc226 feat(scripts): 数采标准结构校验脚本（硬底线/矩阵/中立性/泄漏/条款引用）
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+```
+
+### 2026-12-03 15:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 15:00 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 13:57 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 12:47 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 12:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 12:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:51 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:34 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:13 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 11:08 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 09:14 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 08:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 08:30 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-03 00:33 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 20:57 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 19:35 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 18:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 18:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 16:56 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 11:39 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 11:11 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 10:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 09:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-02 09:43 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    7b1f374a docs: 升级 V3.4 → V3.5 版，修正 MOSTATE 定义、STATE 取值、班次规则、报工率及厂区差异化取数条件
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+```
+
+### 2026-12-01 19:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 19:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 19:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 19:03 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 18:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 18:49 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 18:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 18:10 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 17:07 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 16:56 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 13:04 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 12:59 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 12:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 12:09 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 11:54 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 11:52 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 11:06 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 11:05 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 10:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 10:27 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 10:13 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-12-01 10:11 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 17:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 16:17 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 15:37 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 15:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 15:31 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 14:42 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 14:07 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 13:25 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 13:21 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 12:37 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 11:36 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 09:50 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 09:48 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 09:24 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-30 08:02 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 21:28 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 21:22 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 20:39 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 20:38 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 20:27 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 20:11 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 18:40 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
+
+### 2026-11-29 18:38 (session: unknown)
+本次会话相关提交（去重，最近10条）:
+```
+    745d66d5 docs: add 副业平台深度盘点报告（2026）
+    fdd084d0 memory: 同步10-30后新增13条记忆+更新4条（C盘→仓库）
+    7f23a9cf audit-v5: 修正设备数量差异根因分析
+    2000a709 audit-v4: 修正设备数量版本差异说明
+    0c4fe60b audit-v3: 重庆MES硬件统计第三轮审计（用户确认归属+工控机截图）
+    c4646389 audit-v2: 重庆MES硬件统计第二轮审计（杂项新增5份文件扫描）
+    d59e1fcc audit+supplement: 重庆MES硬件统计审计修正 + 报工点位工控机待补全
+    fcc39f5d archive+report: 重庆 MES 硬件设施统计（52台设备清单+资产台账归档）
+    16b220c8 docs: 重庆华纬待确认项更新（用户 10-26 回复）
+    898fba04 archive: 重庆华纬 2026-10-26 杂项归档（合同/共识/验收/M1-M4产出/报工数据）
+```
 
 ### 2026-11-28 14:41 (session: unknown)
 本次会话相关提交（去重，最近10条）:
