@@ -1,0 +1,7 @@
+{
+  "tiktok":    { "aspect": "portrait",  "res": "portrait",  "dur_target": 60,  "fps": 30, "lufs": -16, "cover": "native" },
+  "yt_shorts": { "aspect": "portrait",  "res": "portrait",  "dur_target": 60,  "fps": 30, "lufs": -16, "cover": "native" },
+  "xhs":       { "aspect": "square",    "res": "square",    "dur_target": 60,  "fps": 30, "lufs": -16, "cover": "native" },
+  "bilibili":  { "aspect": "landscape", "res": "landscape", "dur_target": 120, "fps": 30, "lufs": -14, "cover": "native" },
+  "youtube":   { "aspect": "landscape", "res": "landscape", "dur_target": 0,   "fps": 30, "lufs": -14, "cover": "native" }
+}
