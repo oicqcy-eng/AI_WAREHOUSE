@@ -1,0 +1,25 @@
+{
+  "_note": "fail-fast 测试夹具：第 1 行故意坏（mode 非法 + 未知 variables 键），第 2 行正常。开 --batch-fail-fast 应在第 1 行停下，第 2 行标『跳过』不渲染。",
+  "rows": [
+    {
+      "brief": "故意坏：mode 非法 + 未知变量键",
+      "mode": "telepathy",
+      "format": "portrait",
+      "variables": { "headline": "X", "notAVariable": "Y" },
+      "segments": [
+        { "id": "s1", "start": 0, "duration": 5, "content": { "type": "headline" } }
+      ]
+    },
+    {
+      "brief": "正常行：应被 fail-fast 跳过",
+      "format": "portrait",
+      "mode": "manual",
+      "variables": { "headline": "正常行", "cta": "关注看更多" },
+      "segments": [
+        { "id": "s1", "start": 0, "duration": 5, "content": { "type": "headline" } },
+        { "id": "s2", "start": 5, "duration": 7, "content": { "type": "steps" } }
+      ],
+      "audio": { "loudness_lufs": -16 }
+    }
+  ]
+}

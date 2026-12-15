@@ -1,0 +1,47 @@
+{
+  "_note": "batch 模式 rows.json 样板：{ rows: [ 每行一个完整 storyboard ] }。行内 format 可指定形态，CLI --resolution 覆盖全部行。",
+  "rows": [
+    {
+      "brief": "三个清洁技巧（竖版）",
+      "format": "portrait",
+      "mode": "manual",
+      "variables": {
+        "kicker": "解压 · 满足感",
+        "headline": "三个清洁技巧",
+        "sub": "看完直接上手",
+        "step1": "缝隙一擦就净",
+        "step2": "水渍一刮即干",
+        "step3": "油污一喷即化",
+        "cta": "关注看更多",
+        "accent": "#2ed3c7"
+      },
+      "segments": [
+        { "id": "s1", "start": 0, "duration": 5, "content": { "type": "headline" } },
+        { "id": "s2", "start": 5, "duration": 7, "content": { "type": "steps" } },
+        { "id": "s3", "start": 12, "duration": 3, "content": { "type": "caption" } }
+      ],
+      "audio": { "loudness_lufs": -16 }
+    },
+    {
+      "brief": "三个收纳技巧（横版）",
+      "format": "landscape",
+      "mode": "manual",
+      "variables": {
+        "kicker": "解压 · 满足感",
+        "headline": "三个收纳技巧",
+        "sub": "看完直接上手",
+        "step1": "桌面一线归位",
+        "step2": "抽屉分区收纳",
+        "step3": "线材一卷即清",
+        "cta": "关注看更多",
+        "accent": "#f0b429"
+      },
+      "segments": [
+        { "id": "s1", "start": 0, "duration": 5, "content": { "type": "headline" } },
+        { "id": "s2", "start": 5, "duration": 7, "content": { "type": "steps" } },
+        { "id": "s3", "start": 12, "duration": 3, "content": { "type": "caption" } }
+      ],
+      "audio": { "loudness_lufs": -16 }
+    }
+  ]
+}

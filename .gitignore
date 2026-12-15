@@ -158,3 +158,18 @@ AI-WAREHOUSE-portable-*.zip
 # Python 字节码缓存（全仓库，可重建，不入库）
 **/__pycache__/
 **/*.pyc
+
+# media-pipeline v0.3：生成物与第三方媒体走备份 zip 通道，不入 git
+# （沿用本文件既有口径：Skill 本体入库，媒体/渲染产物/字体副本不入库）
+.claude/skills/media-pipeline/gen/output/
+.claude/skills/media-pipeline/gen/media/
+.claude/skills/media-pipeline/labs/hyperframes/*/renders/
+.claude/skills/media-pipeline/labs/hyperframes/*/.hyperframes/
+.claude/skills/media-pipeline/labs/hyperframes/*/local-fonts/
+.claude/skills/media-pipeline/labs/hyperframes/*/assets/*.mp4
+.claude/skills/media-pipeline/labs/hyperframes/*/assets/*.mp3
+# 例外：模板配音占位必须入库，否则渲染缺文件
+!*/assets/vo.mp3
+# 数据台账（metrics.json）是活数据，随仓库走，不忽略
+# Pixabay/Pexels key 不入 git：本机保留 gen/config.json，跨机走 config.example.json + 环境变量
+.claude/skills/media-pipeline/gen/config.json
