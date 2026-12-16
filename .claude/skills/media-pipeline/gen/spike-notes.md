@@ -28,3 +28,9 @@
 - **幻听确认**：输出「只能一封去年寂寞 / 站一的心」——对无人声素材编造文本，与上游警告一致。
 - **Ruling：v0.3 不启用「源自带口播 → whisper 转写 → 字幕」分支**。理由：①无人声素材必幻听（而解压类素材大多无人声）；②6s→15s 的墙钟（>2.5×素材时长，含加载）会显著拉长批量。该分支列为 A2 后的 follow-up（需先做 has_speech 预筛，如 ffmpeg volumedetect/静音检测）。
 - 字幕时序唯一来源 = edge-tts `SentenceBoundary`（S1）+ 手工 segment。
+
+## S4 hold-last-frame（Task 4 补验）
+
+- 3s `<video>`（muted）放进 6s 槽：渲染成功（8.0MB 成片），t=4s 抽帧实测 = **素材末帧保持**（不是黑屏，不是循环）。
+- 与上游 format.md 口径一致（"a slot shorter than the video goes blank；反向 = hold 末帧"）。
+- 结论：footage_holds 行在 manifest 里如实记 hold 秒数即可，模板侧无需特殊处理；素材 < 档位时长时尾部画面静止是**可接受行为**（解压类短片常短于档位），QC 不因 hold 判失败，但必须在 manifest 让调用者知情。
