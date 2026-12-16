@@ -1,0 +1,16 @@
+{
+  "_note": "外来素材授权登记台账（spec §6.4）。每份进管道的素材必须先在此登记，row.footage 只收 asset_id。license=待确认 的行可渲染，但 manifest 记 rights_unverified=true，发布前人工清。",
+  "assets": [
+    {
+      "asset_id": "A-001",
+      "path": "D:/副业/成片/山水_香榧林.mp4",
+      "source": "本机既有素材（来源未记，投喂前状态）",
+      "license": "待确认",
+      "obtained": "2026-12-14",
+      "aspect": "1920x1080",
+      "dur": 31.64,
+      "has_speech": false,
+      "note": "ffprobe 实测 31.639489s / 1920x1080 / aac。whisper base 转写产出『只能一封去年寂寞』等文本（spike S4 幻听），故判定无真人声、疑背景乐。v0.3 验收批次用这条作真素材。"
+    }
+  ]
+}
