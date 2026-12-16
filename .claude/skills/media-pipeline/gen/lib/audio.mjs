@@ -104,6 +104,81 @@ export function synthesizeTTS(storyboard, outFile, { voice, binPath } = {}) {
   return { ok: true, path: outFile, text, reason: '' };
 }
 
+/**
+ * 生成配音 + 句级时序（Task 6 字幕用）。
+ * 为什么不用 CLI 的 edge-tts.exe：CLI 只写 mp3、拿不到边界事件；
+ * edge-tts 的 Python API 才发 SentenceBoundary（spike S1 实测 7.4.2 只有句级，无词级）。
+ *
+ * 文本走 UTF-8 JSON 文件传，不进命令行 —— 中文进 argv 会被 Windows GBK 控制台截胡
+ * （repo 里多处踩过这个坑）。py 脚本体本身全 ASCII，读文件时用 encoding='utf-8'。
+ *
+ * 返回 { ok, outPath, sentences:[{start,dur,text}], reason }
+ *  失败（py 不存在 / 无网络 / 无边界事件）→ ok:false + reason，**不给时序**（review focus 3）。
+ */
+export function synthesizeTTSWithSentences(storyboard, outFile, { voice, pyBin = 'py' } = {}) {
+  const text = collectTtsText(storyboard);
+  if (!text) return { ok: false, outPath: null, reason: 'storyboard 声明了 audio 但没有任何可配音文本', sentences: null };
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  const voiceName = voice || 'zh-CN-YunxiNeural';
+
+  // 文本落 UTF-8 文件（无 BOM，Python 按 utf-8 读），避免中文进 argv
+  const textFile = `${outFile}.text-${process.pid}.json`;
+  fs.writeFileSync(textFile, JSON.stringify({ text }), 'utf8');
+
+  // py 脚本体全 ASCII；从 textFile 读中文
+  const pyFile = `${outFile}.edge-${process.pid}.py`;
+  const script = `
+import asyncio, json, sys
+with open(${JSON.stringify(textFile)}, encoding="utf-8") as f:
+    text = json.load(f)["text"]
+voice = ${JSON.stringify(voiceName)}
+out = ${JSON.stringify(outFile)}
+import edge_tts
+async def main():
+    comm = edge_tts.Communicate(text, voice)
+    sentences = []
+    async for chunk in comm.stream():
+        if chunk.get("type") == "audio":
+            with open(out, "ab") as f: f.write(chunk["data"])
+        elif chunk.get("type") == "SentenceBoundary":
+            sentences.append({"start": round(chunk["offset"]/10_000_000, 3), "dur": round(chunk["duration"]/10_000_000, 3), "text": chunk.get("text","")})
+    sys.stdout.write(json.dumps(sentences))
+asyncio.run(main())
+`;
+  fs.writeFileSync(pyFile, script, 'utf8');
+
+  // 清旧 mp3（edge-tts 追加写）
+  try { if (fs.existsSync(outFile)) fs.rmSync(outFile); } catch (_) {}
+
+  // 非 shell 起 py（避免 backslash 路径被 shell 转义）；py 启动器缺则退 python
+  const pyExe = pyBin || 'py';
+  let r = spawnSync(pyExe, [pyFile], { encoding: 'utf8', timeout: 3 * 60 * 1000, windowsHide: true });
+  let usedPy = pyExe;
+  if (r.error || r.status !== 0) {
+    // py 启动器缺省 → 退 python
+    r = spawnSync('python', [pyFile], { encoding: 'utf8', timeout: 3 * 60 * 1000, windowsHide: true });
+    usedPy = 'python';
+  }
+  try { fs.unlinkSync(pyFile); } catch (_) {}
+  try { fs.unlinkSync(textFile); } catch (_) {}
+
+  if (r.status !== 0 || !fs.existsSync(outFile) || fs.statSync(outFile).size === 0) {
+    const detail = (r.error ? String(r.error.message) : (r.stderr || '').trim().split(/\r?\n/).filter(Boolean).slice(-1)[0] || '');
+    return { ok: false, outPath: null, reason: `edge-tts(${usedPy}) 合成失败(status=${r.status}): ${String(detail).slice(0, 240)}`, sentences: null };
+  }
+  const lastLine = (r.stdout || '').trim().split(/\r?\n/).filter(Boolean).pop() || '[]';
+  let sentences;
+  try {
+    sentences = JSON.parse(lastLine);
+  } catch (_) {
+    sentences = null;
+  }
+  if (!Array.isArray(sentences) || sentences.length === 0) {
+    return { ok: false, outPath: outFile, reason: 'edge-tts 未返回 SentenceBoundary（版本/网络异常），无句级时序', sentences: null };
+  }
+  return { ok: true, outPath: outFile, sentences, reason: '' };
+}
+
 function loudnormPass(file, targetLufs, measured) {
   let filter = `loudnorm=I=${targetLufs}:TP=-1.5:LRA=11:print_format=json`;
   if (measured) {
