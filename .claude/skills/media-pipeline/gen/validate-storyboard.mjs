@@ -29,8 +29,24 @@ export const SCHEMA = {
   ],
   audio: {
     tts: '[{segment: 必须引用已存在的 segment id, text: string, voice?: "zh-CN-YunxiNeural"}]',
-    loudness_lufs: 'number，默认 -16',
+    loudness_lufs: 'number，默认 -16（有 platform 时以 platforms.json 的 lufs 为准）',
   },
+  // ── v0.3 新增 ──
+  // 音轨策略（spec §6.5）。缺省 strip：外来素材原声/原乐默认丢弃（Content ID 先打音频）。
+  audio_mode: 'enum: strip | keep_normalized | tts_narrate | source_low_mix（缺省 strip）',
+  // 字幕（spec §6.6）。模式名回答「时序从哪来」：
+  //   tts     取 edge-tts 的边界时序（实测 7.4.2 只有句级，无词级 —— 见 gen/spike-notes.md S1）
+  //   segment 取 segments 的 start/duration 整段烧，文案来自 segments[].captions
+  //   none    不烧（缺省）
+  // 注：模式名不叫 word —— edge-tts 证伪了词级时序，叫 word 就是撒谎。
+  captions: { mode: 'enum: tts | segment | none（缺省 none）', lang: 'string? 目标语言，如 en/zh' },
+  // 画幅适配（spec §6.7）。hyperframes 不代裁，故必须显式声明怎么适配。
+  fit: 'enum: crop（填充居中裁，缺省） | pad（模糊背景补边）',
+  // 素材引用：必须是 gen/assets/ledger.json 里的 asset_id，不接受裸路径（spec §6.4）。
+  // 存在性由 ledger 层校验，本层只管类型。
+  footage: 'string = asset_id',
+  // 平台（spec §6.1）。成员性由 batch 层（lib/platform.mjs）校验，本层只管类型。
+  platform: 'string，缺省 tiktok',
   media_source: 'enum: auto | local | coverr | pexels | pixabay | none（缺省 auto）',
   variables: 'object? 模板变量行：kicker/headline/sub/step1/step2/step3/cta/accent，键必须 ∈ 模板声明的 data-composition-variables，值必须是 string',
 };
@@ -102,6 +118,11 @@ const MODE = ['preset', 'llm', 'manual'];
 const CONTENT_TYPE = ['headline', 'steps', 'alerts', 'chart', 'caption', 'media', 'blank'];
 const MEDIA_KIND = ['video', 'image', 'audio'];
 const MEDIA_SOURCE = ['auto', 'local', 'coverr', 'pexels', 'pixabay', 'none'];
+// v0.3
+const AUDIO_MODE = ['strip', 'keep_normalized', 'tts_narrate', 'source_low_mix'];
+// 字幕模式名回答「时序从哪来」。没有 word：edge-tts 7.4.2 实测无词级边界（spike S1）。
+const CAPTION_MODE = ['tts', 'segment', 'none'];
+const FIT_MODE = ['crop', 'pad'];
 
 export function validateStoryboard(s) {
   const E = [];
@@ -163,11 +184,60 @@ export function validateStoryboard(s) {
   }
   if (s.media_source !== undefined && !MEDIA_SOURCE.includes(s.media_source))
     err(`media_source: ${MEDIA_SOURCE.join('/')}`);
+
+  // ── v0.3 audio_mode ──
+  if (s.audio_mode !== undefined && !AUDIO_MODE.includes(s.audio_mode))
+    err(`audio_mode: 必须是 ${AUDIO_MODE.join('/')}（缺省 strip）`);
+
+  // ── v0.3 footage（asset_id 引用；存在性归 ledger 层）──
+  if (s.footage !== undefined && typeof s.footage !== 'string')
+    err('footage: 必须是 ledger.json 里的 asset_id 字符串（不接受裸路径）');
+
+  // ── v0.3 platform（只校类型；成员性归 lib/platform.mjs）──
+  if (s.platform !== undefined && typeof s.platform !== 'string')
+    err('platform: 必须是字符串（缺省 tiktok）');
+
+  // ── v0.3 fit ──
+  if (s.fit !== undefined && !FIT_MODE.includes(s.fit))
+    err(`fit: 必须是 ${FIT_MODE.join('/')}`);
+
+  // ── v0.3 captions ──
+  const cap = s.captions;
+  if (cap !== undefined) {
+    if (Array.isArray(cap) || typeof cap !== 'object' || cap === null) {
+      err('captions: 必须是 {mode, lang?} 对象');
+    } else {
+      const mode = cap.mode === undefined ? 'none' : cap.mode;
+      if (!CAPTION_MODE.includes(mode)) {
+        // 特意把 "word" 挡在这里：edge-tts 7.4.2 无词级时序（spike S1），叫 word 就是撒谎
+        err(`captions.mode: 必须是 ${CAPTION_MODE.join('/')}（没有 word：edge-tts 无词级边界，用 tts）`);
+      }
+      if (cap.lang !== undefined && typeof cap.lang !== 'string') err('captions.lang: 字符串');
+      // tts 模式的时序只能来自 TTS 产物；没有 audio.tts 就没有时序来源
+      if (mode === 'tts') {
+        const tts = (s.audio && s.audio.tts) || [];
+        if (!Array.isArray(tts) || tts.length === 0)
+          err('captions.mode=tts 需要 audio.tts（词/句时序来自 TTS 边界，无 TTS 就没有时序）');
+      }
+      // segment 模式需要文案；没有文案还开 segment 就是「静默出无字幕片」（反目标）
+      if (mode === 'segment') {
+        const hasText = (s.segments || []).some(
+          (seg) =>
+            (Array.isArray(seg.captions) && seg.captions.some((c) => typeof c === 'string' && c.trim())) ||
+            (seg.content && typeof seg.content.text === 'string' && seg.content.text.trim())
+        );
+        if (!hasText)
+          err('captions.mode=segment 需要文案：segments[].captions 或 content.text 至少一处非空（否则等于没字幕）');
+      }
+    }
+  }
+
   if (s.variables !== undefined) {
     if (typeof s.variables !== 'object' || Array.isArray(s.variables) || s.variables === null)
       err('variables: 必须是 object（模板变量行）');
     else {
-      const known = ['kicker', 'headline', 'sub', 'step1', 'step2', 'step3', 'cta', 'accent', 'duration'];
+      // duration 已从白名单删除：没有任何模板消费它（spec §6.2 契约统一，A1 阶段删）。
+      const known = ['kicker', 'headline', 'sub', 'step1', 'step2', 'step3', 'cta', 'accent'];
       for (const [k, v] of Object.entries(s.variables)) {
         if (!known.includes(k)) err(`variables.${k}: 未知键（模板声明: ${known.join('/')}）`);
         if (typeof v !== 'string' && typeof v !== 'number') err(`variables.${k}: string/number`);
