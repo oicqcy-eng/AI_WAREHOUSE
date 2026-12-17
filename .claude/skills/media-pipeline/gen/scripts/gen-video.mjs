@@ -22,6 +22,8 @@ let workers = null;     // 若 null → 自动计算
 let batch = false;
 let rowsFile = '';
 let batchFailFast = false;
+let resumeSweep = false; // --resume-sweep：续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9）
+let resumeSweep = false; // --resume-sweep：续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9）
 // 输出形态。auto = 读 storyboard.format（缺省 portrait）；也可直接指定 hyperframes 预设名。
 // 真值表见 validate-storyboard.mjs 的 RESOLUTIONS。
 let resolution = 'auto';
@@ -50,12 +52,18 @@ for (let i = 0; i < args.length; i++) {
     // 与 hyperframes 原生 --batch-fail-fast 同语义：首行失败后不再启动后续行。
     // 这里是自研循环（未走原生 --batch），必须自己实现，否则文档写了等于没写。
     batchFailFast = true;
+  } else if (args[i] === '--resume-sweep') {
+    // 续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9：进程被强杀后无残留）
+    resumeSweep = true;
+  } else if (args[i] === '--resume-sweep') {
+    // 续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9：进程被强杀后无残留）
+    resumeSweep = true;
   }
 }
 
-// 自动计算 worker 数（RAM 守卫；可被 --workers 覆盖）
+// 自动计算 worker 数（node:os 实探 RAM/核，可被 --workers 覆盖）
 if (workers === null) {
-  workers = clampWorkers(13.8, 16); // 实测机器：13.8GB / 16核 → 8
+  workers = clampWorkers(); // 无参实探：读 os.cpus().length / os.totalmem()
 }
 
 // 运行配置（gen/config.json，可选）：edge_tts_path 等。Pixabay/Pexels key 走 fetch-media 各自读。
@@ -139,9 +147,9 @@ async function run() {
       console.error('rows.json 格式错误：期望 { rows: [ ... ] }');
       process.exit(1);
     }
-    // 调用 batch-gen.mjs，传入 batchFailFast 使其首行失败后不再启动后续行
+    // 调用 batch-gen.mjs，传入 batchFailFast + sweepOnStart（--resume-sweep 续跑前清残留）
     const { runBatch } = await import('../lib/batch-gen.mjs');
-    await runBatch({ rows: rows.rows, media, output, workers, resolution, batchFailFast, genConfig });
+    await runBatch({ rows: rows.rows, media, output, workers, resolution, batchFailFast, genConfig, sweepOnStart: resumeSweep });
     return;
   }
 

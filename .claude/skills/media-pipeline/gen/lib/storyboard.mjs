@@ -1,5 +1,6 @@
 import { validateStoryboard } from '../validate-storyboard.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -101,9 +102,12 @@ export function ffprobeDuration(file) {
   return d;
 }
 
-export function clampWorkers(ramGb = 13.8, cores = 16) {
-  // 设计文档 §7.2：每个 worker 一个 Chrome 进程 ~256MB，预留系统 3.5GB，封顶 8
-  return Math.max(1, Math.min(cores - 2, Math.floor((ramGb - 3.5) / 0.3), 8));
+export function clampWorkers(ramGb, cores) {
+  // 设计文档 §7.2：每个 worker 一个 Chrome 进程 ~256MB，预留系统 3.5GB，封顶 8。
+  // Task 10：无参时读 node:os 实探（不写死 13.8/16）；有参时兼容旧调用（可覆盖）。
+  const effectiveRam = typeof ramGb === 'number' && ramGb > 0 ? ramGb : os.totalmem() / 2 ** 30;
+  const effectiveCores = typeof cores === 'number' && cores > 0 ? cores : os.cpus().length;
+  return Math.max(1, Math.min(effectiveCores - 2, Math.floor((effectiveRam - 3.5) / 0.3), 8));
 }
 
 export function ensureHyperframesPinned() {
