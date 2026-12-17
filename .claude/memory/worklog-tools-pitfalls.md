@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 7c95a0f6-6397-49bb-a35f-dec01a2d40a7
-  modified: 2026-09-04T19:01:41.171Z
+  modified: 2026-12-08T07:24:34.269Z
 ---
 
 操作 worklog 数据/工具时的坑（完整清单在 `data/worklog-local.md` §10，这里记最易再犯的）：
@@ -19,6 +19,9 @@ metadata:
 5. **Git Bash `/tmp` ≠ node `D:\tmp`**：临时文件放工作区 `tmp/`。
 6. **改任务/日志后同步刷新三处**：周报 md → md-to-docx docx → generate-dashboard 仪表盘，计数要对上。
 7. **批量更新日志的 _id 必须从文件读取，别凭记忆/摘要复制**：审计翻转 240 条时 2 条因 ID 差一位匹配失败（`L-abfd18dc1b2` 实际是 `L-abd18dc1b2`，`L-90b43e3eb9` 实际是 `L-90b43e3baf`）。批量脚本的 ID 列表先读 json 生成，勿手抄。
+
+8. **JSON 参数只能用 Bash 工具传，PowerShell 工具会剥掉双引号**（2026-12-08 实测）：PowerShell 5.1 向 native 命令传参时 `'{..中文键..}'` 里的 `"` 被剥 → `JSON.parse` 报 `Expected property name`；改 `\"` 转义后仍会在字符串中途被截断（实测含 `%）` `；` 的长中文串只送达前半段）。可用做法：**Bash 工具 + 单引号内联 JSON 实测完整送达**（含全角括号/%/#//）；PowerShell 侧只能 `Get-Content -Raw` 存变量再传（也易被改），或直接 `require('worklog-append.js')` 用模块 API（`module.exports` 已导出 `appendLog/appendTask/updateTask`，`if (require.main === module)` 守卫，require 不会触发 CLI）。
+   替代建议（未实施，决策权在用户）：给 `worklog-append.js` 加 `@<file>` 或 stdin 读参支持，一次性消除该坑。
 
 **Why:** 2026-08-10 闭环 3 条 P1 时因坑1 破坏数据、坑2 算错日期，都当场发现并修复，但教训必须沉淀防再犯（[[always-settle-knowledge]]）。
 

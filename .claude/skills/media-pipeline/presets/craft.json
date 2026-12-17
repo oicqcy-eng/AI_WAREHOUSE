@@ -1,0 +1,24 @@
+{
+  "brief": "手工手作类短视频：展示手作过程的专注与成品呈现，主打「慢工出细活」的治愈感",
+  "mode": "manual",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "platform": "tiktok",
+  "segments": [
+    { "id": "s1", "start": 0, "duration": 3, "content": { "type": "headline", "title": "今天做一个只有 3 个人会的手工" } },
+    { "id": "s2", "start": 3, "duration": 10, "content": { "type": "media", "kicker": "材料", "title": "纯天然材料，源头可溯" }, "media": { "src": "auto:handmade craft", "kind": "video" } },
+    { "id": "s3", "start": 13, "duration": 12, "content": { "type": "media", "kicker": "过程", "title": "每一刀、每一折，都是与时间的对话" }, "media": { "src": "auto:handmade craft", "kind": "video" } },
+    { "id": "s4", "start": 25, "duration": 5, "content": { "type": "headline", "title": "成品虽小，匠心却大" } }
+  ],
+  "audio_mode": "tts_narrate",
+  "audio": {
+    "tts": [
+      { "segment": "s1", "text": "今天做一个只有 3 个人会的手工" },
+      { "segment": "s2", "text": "纯天然材料，源头可溯" },
+      { "segment": "s3", "text": "每一刀、每一折，都是与时间的对话" },
+      { "segment": "s4", "text": "成品虽小，匠心却大" }
+    ]
+  },
+  "captions": { "mode": "tts", "lang": "zh" },
+  "footage": "A-001",
+  "fit": "crop"
+}

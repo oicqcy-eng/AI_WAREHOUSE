@@ -33,7 +33,7 @@
 
 **系统/厂区资产归属（独立系统不混入 Home 通用资产）**：重庆/无锡泽根 sMES 为独立服务器，其**主数据/流程口径单独沉淀**（重庆 → `delivery/projects/hw-spring-mes/input/c_q_mes/`），不并入本目录；`设备编号前缀-厂区映射.md` 是跨厂区**判定总表**，各厂区前缀行（含重庆 `EQ-CQSPR-*`）作为判定依据保留在其中，与详细主数据分开。
 
-## 查询清单（25 个通用）
+## 查询清单（27 个通用）
 
 | 文件 | 查询内容 | 涉及核心表 |
 |------|---------|-----------|
@@ -59,9 +59,12 @@
 | [今日设备报工查询-SQL.sql](今日设备报工查询-SQL.sql) | 按厂区设备前缀+日期查报工(**7 视角**：①累计 ②按天 ③明细 ④工单 ⑤人员 ⑥设备 ⑦跨天收口, 2026-08-14 重庆模式通用化; 2026-08-22 增⑦跨天收口=当日出站非当日新开批, 当日实际交付=新开批产出+跨天收口产出; `-p prefix=101-01-DH -p date=2026-08-14`; date='' 全量) | TBLWIPCONT_EQUIPMENT, TBLWIPLOTLOG_REPORT, TBLWIPCont_Resource, TBLEQPEQUIPMENTBASIS, tblOPBasis, TBLPRDPRODUCTBASIS, TBLUSRUSERBASIS |
 | [报工完成度与漏报分析-SQL.sql](报工完成度与漏报分析-SQL.sql) | 报工流程完成度/漏出站(**6 视角**：①完成度总览 ②当日未完结明细 ③滞留清单 ④按设备 ⑤按工序 ⑥按天趋势; 进行中判据=L.ENDTIME 空, `-p prefix= -p date=`; 一厂 8-14 对账 27条/80,244) | TBLWIPCONT_EQUIPMENT, TBLWIPLOTLOG_REPORT, TBLEQPEQUIPMENTBASIS, tblOPBasis |
 | [点检记录查询-SQL.sql](点检记录查询-SQL.sql) | 设备点检执行情况(**6 视角**：①概览 ②按设备 ③记录明细 ④项目明细 ⑤NG清单 ⑥按天趋势; QCRESULT 0=OK/1=NG, QCTYPE 0标准值/1范围值/2显示信息/3输入数据, `-p prefix= -p date=`; 替换客户旧「点检项目-SQL.sql」) | TBLWIPEQPQCLISTLOG, tblWIPEQPQCListDetail, TBLEQPEQUIPMENTBASIS |
-| [发料查询-SQL.sql](发料查询-SQL.sql) | 工单材料领料/缺料核对(标准用量×工单数=理论领料, U9需求REQUIREQTY vs 已领ORGMATERIALQTY, `-p mono=`; 首站扫码上料报"条码不存在MES"排查核心, 用户提供) | Tbloemomateriallist, Tbloemobasis |
+| [发料查询-SQL.sql](发料查询-SQL.sql) | 工单材料领料/缺料核对(**5 视角**：①发料核对(标准用量×工单数=理论领料, REQUIREQTY需求 vs ORGMATERIALQTY已领) ②扫码上料状态 ③报工进站核对 ④ERP清单推送历史(按值去重判版本变化) ⑤三态分离+料号交叉核对, `-p mono=`; 首站扫码上料报"条码不存在MES"/进站报"数量不足"排查核心; ①②③用户提供(8-15/8-16), ④⑤为 2026-12-09 连库实测新增) | TBLOEMOMATERIALLIST, TBLOEMOBASIS, TBLWIPEQPMATERIALSTATE, TBLWIPCONT_MATERIAL, TBLOEMOMATERIALLIST_ERP, CUS_ESBIssueV2Event, CUS_ESBIssueBarcodeLink, TBLOEMOMATERIALSTATE |
 | [发料查询-SQL-SSMS直接执行.sql](发料查询-SQL-SSMS直接执行.sql) | 同一查询的 **SSMS 手动版**(2026-08-21 找回生成): 改顶部 `@mono` 变量值即查任意工单，整段 F5 执行返回 ①发料核对/②扫码上料/③进站核对 三表 | 同左 |
 | [用户权限查询-SQL.sql](用户权限查询-SQL.sql) | 用户作业群组权限排查(**4 视角**：①用户主档 ②群组关联 ③群组权限明细(PRIVTYPE 9=菜单/0=平台/8=按钮) ④控件禁用; `-p userno=HW0403`; H5端看不到功能按钮排查核心, 2026-08-21 三厂小簧派工无按钮实测归纳) | TBLUSRUSERBASIS, TBLUSRUSERGROUP, TBLUSRGROUPBASIS, TBLUSRGROUPPRIV, TBLUSRGROUPPRIVCONTROL |
+| [标签打印查询模板.sql](标签打印查询模板.sql) | 标签/流程卡打印模式盘点与排障(**10 查询**：①打印型别总览 ②标签模板清单 ③标签类别实装判定 ④片段来源分布 ⑤单标签字段构成(`-p labelno=BARCODE-007`) ⑥三粒度绑定关系 ⑦**出站vs入库区分**(OPNO 有值=出站/为空=入库) ⑧单条码打印履历(`-p barcode=`) ⑨类型二自定义报表检查 ⑩功能实装体检; 参数语法为 `{{name}}` 非 `@name`; 2026-11-30 依 PL108 官方手册 + 连库实测建立; 关联知识卡 [K-621-09](../smes-621/knowledge-cards.md)) | TBLWIPPRINTLOG, TBLPRDLABELBASIS, TBLPRDLABELDETAIL, tblPRDLabel_OP/_PRD/_PRDOP, TBLRPTREPORTBASIS, tblWIPBarCode(Detail) |
+| [检验单影响面核查-SQL.sql](检验单影响面核查-SQL.sql) | 删除/作废/重传控制计划前必跑的 10 维影响查询（2026-12-01 自研）：**①主表+6子表总数概览 ②检验单明细(STATUS/ERP抛转等) ③首检细查(经批关联) ④SPC日志细查 ⑤跨品号污染检测(防误删) ⑥厂别区域分布(防跨厂) ⑦数据价值评估(已填RESULT 行数) ⑧生产批在制状态(未出站拦截) ⑨CP基线核查(确认不丢) ⑩全库基准(STATUS=9 作废用没用过)**。华纬实测：STATUS=9 全库 0、首检~385/19630 行能在检验单主表找到（~2%）、CP 检验项目多前缀并存。关联 [K-621-10](../smes-621/knowledge-cards.md)、案例文件 F-072 | tblSPCQCForm, TBLWIPFIRSTCHECK, TBLWIPLOTSPCLOG, TBLWIPLOTBASIS, TBLSPCQCFORMQCITEMMAP, TBLSPCVARDETAILTEMP 等 6 张核心表 |
+| [报工趋势-按周按月-SQL.sql](报工趋势-按周按月-SQL.sql) | 报工趋势按周/按月汇总（**2026-11-30 登记补录**：该文件此前已在库但未登记于本清单，本次盘点索引时发现） | 见文件内注释 |
 | [sMES核心链路-表结构与排障.md](sMES核心链路-表结构与排障.md) | **断连对冲手册**：五链路（报工/权限/生产批/点检/发料）环节编排 + 判读核心 + 断连排障点，逐链路指路本目录查询模板 + `../smes-621/` 字典（2026-08-21 编制） | — |
 | [sMES全量表清单.md](sMES全量表清单.md)（+ [csv](sMES全量表清单.csv)） | **断连地图**：1472 表完整清单 + 分组分布 + **与 192 字典差异分析**（1281 未覆盖，其中 68 张为查询模板核心表已补录 [09-core-ops-补录.md](../smes-621/09-core-ops-补录.md)） | 全库 |
 

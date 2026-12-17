@@ -26,6 +26,7 @@ const EXPECTED_SKILLS = [
   'defuddle',
   'delivery-review',
   'report-board',
+  'report-to-pptx',
   'sxh-data-comparison',
   'troubleshoot-mes'
 ];

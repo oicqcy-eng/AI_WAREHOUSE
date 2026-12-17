@@ -1,0 +1,6 @@
+{
+  "pixabay_api_key": "",
+  "pexels_api_key": "",
+  "edge_tts_voice": "zh-CN-YunxiNeural",
+  "_note": "复制本文件为 gen/config.json 并填自己的 key（config.json 已 gitignore，不入仓）。也可改用环境变量 PIXABAY_API_KEY / PEXELS_API_KEY，fetch-media.mjs 优先读 config.json、缺失时读环境变量。"
+}

@@ -21,7 +21,11 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($RepoRoot -eq '') { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 $TimeStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$Staging = Join-Path $env:TEMP ('aiw-restore-' + $TimeStamp)
+# 暂存目录必须短：Expand-Archive + Copy-Item 受 Windows MAX_PATH=260 限制，
+# 仓库内已有 266 字符相对路径，用 %TEMP%（约 60 字符）拼路径必失败。
+$Staging = Join-Path (Split-Path -Qualifier $RepoRoot) ('aiwres-' + $TimeStamp)
+try { New-Item -ItemType Directory -Force -Path $Staging -ErrorAction Stop | Out-Null }
+catch { $Staging = Join-Path $env:TEMP ('aiwres-' + $TimeStamp); New-Item -ItemType Directory -Force -Path $Staging | Out-Null }
 
 Write-Host '=== AI-WAREHOUSE 新电脑还原 ===' -ForegroundColor Cyan
 Write-Host "仓库:   $RepoRoot"
@@ -92,17 +96,43 @@ if (Test-Path (Join-Path $Staging '_db\db.local.json')) {
     Write-Host '[2] DB 凭据还原 →' (Join-Path $dbDstDir 'db.local.json')
 }
 
+# ---- [2b] tmp 的 npm 清单放回 tmp/（还原后 cd tmp; npm install 要用）----
+if (Test-Path (Join-Path $Staging '_meta\tmp')) {
+    $tmpDst = Join-Path $RepoRoot 'tmp'
+    New-Item -ItemType Directory -Force -Path $tmpDst | Out-Null
+    Get-ChildItem (Join-Path $Staging '_meta\tmp') -File | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $tmpDst $_.Name) -Force
+        Write-Host "[2b] 清单还原 → tmp\$($_.Name)"
+    }
+}
+
+# ---- [2c] 插件/MCP 注册清单（插件本体不在 zip 内，按清单重装）----
+if (Test-Path (Join-Path $Staging '_claude\plugins')) {
+    $plugDst = Join-Path $HOME '.claude\plugins'
+    New-Item -ItemType Directory -Force -Path $plugDst | Out-Null
+    Copy-Item (Join-Path $Staging '_claude\plugins\*') $plugDst -Force
+    Write-Host '[2c] 插件注册表还原 → ~/.claude/plugins（仍需逐个 marketplace add + plugin install 装本体）' -ForegroundColor Yellow
+    Write-Host '     参考清单：bootstrap\claude-plugin-mcp-registry.json（18 插件 + 7 marketplace + MCP 定义）' -ForegroundColor Yellow
+}
+
 # ---- [3] 仓库内被忽略资料（raw/、inbox/ 等）按相对路径放回 ----
-$nRestored = 0
+$nRestored = 0; $nFail = 0
 Get-ChildItem $Staging -Recurse -File | ForEach-Object {
     $rel = $_.FullName.Substring($Staging.Length).TrimStart('\','/')
-    if ($rel -like '_claude*' -or $rel -like '_db*' -or $rel -eq '_manifest.txt') { return }
+    if ($rel -like '_claude*' -or $rel -like '_db*' -or $rel -like '_meta*' -or $rel -eq '_manifest.txt' -or $rel -eq '_skipped_deps.txt') { return }
     $dst = Join-Path $RepoRoot $rel
-    New-Item -ItemType Directory -Force -Path (Split-Path $dst -Parent) | Out-Null
-    Copy-Item $_.FullName $dst -Force
-    $nRestored++
+    try {
+        New-Item -ItemType Directory -Force -Path (Split-Path $dst -Parent) | Out-Null
+        Copy-Item -LiteralPath $_.FullName -Destination $dst -Force
+        $nRestored++
+    } catch {
+        # 单个文件失败（多为超 260 字符长路径）不得中断整轮还原
+        $nFail++
+        Write-Host "  [!] 还原失败: $rel" -ForegroundColor Yellow
+    }
 }
 Write-Host "[3] 被忽略资料还原 → $nRestored 个文件"
+if ($nFail -gt 0) { Write-Host "[3] ⚠ $nFail 个文件还原失败（长路径），已列出未中断" -ForegroundColor Yellow }
 
 Remove-Item $Staging -Recurse -Force
 
@@ -112,5 +142,7 @@ Write-Host '  1) cd tmp; npm install                    # 重建 Node 依赖（m
 Write-Host '  2) 数据库连接【可选】——还原成功与连库无关！' -ForegroundColor Yellow
 Write-Host '     继续用旧库:  node agent/mes-implement-expert/tools/query-mes.js -q "SELECT 1" --profile home' -ForegroundColor Yellow
 Write-Host '     换新公司/新库: 改 agent\mes-implement-expert\config\db.local.json 的 profiles（server/port/database/user/password）' -ForegroundColor Yellow
-Write-Host '  3) 若仍需装软件：git/node 用 winget；Claude Code 等 AI 会话内我全程辅助' -ForegroundColor Yellow
+Write-Host '  3) 插件本体（230MB 缓存不在 zip 里）：注册表已还原到 ~/.claude/plugins，settings.json 已带 enabledPlugins/marketplaces。' -ForegroundColor Yellow
+Write-Host '     开 Claude Code 会话让它按 bootstrap\claude-plugin-mcp-registry.json 逐个 marketplace add + plugin install 拉缓存（我不在此硬编码未验证的 CLI 参数）。' -ForegroundColor Yellow
+Write-Host '  4) 若仍需装软件：git/node 用 winget；Claude Code 等 AI 会话内我全程辅助' -ForegroundColor Yellow
 Write-Host '  详细教程见 scripts\换机迁移操作教程.md' -ForegroundColor Yellow

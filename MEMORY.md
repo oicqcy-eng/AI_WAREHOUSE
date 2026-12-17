@@ -14,3 +14,4 @@
 - [inbox资料审计](output/2026-09-25_inbox-资料审计验证报告.md) — 2026-09-25 对 inbox/资料/ 22 个文件的连库验证与归档建议
 - [排障卡定期复核](trcard-stale-detection.md) — 每30天复核 ops-knowledge/ 下排障卡的表名/字段/结论有效性（09-25 发现卡003结论已过期）
 - [FreeLLMAPI升级方法](freellmapi-upgrade.md) — git tag发布制+.env/data受gitignore保护，升级不丢密钥
+- [副业当前方向决定](memory/副业当前方向决定.md) — 2026-11-29两日副业长谈后锁定四方向（剪辑/UGC/闲鱼/软件产品化），策略以B为主并行C，供跨会话续接

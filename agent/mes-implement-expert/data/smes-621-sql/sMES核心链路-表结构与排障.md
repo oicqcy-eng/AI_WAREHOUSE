@@ -103,10 +103,12 @@
 
 | 环节 | 关键表 | 数据怎么走 | 断连排查点 |
 |------|--------|-----------|----------|
-| ① 工单材料需求 | `Tbloemobasis`(工单) → `Tbloemomateriallist`(材料清单) | U9C 发料需求 → sMES 材料表 | `REQUIREQTY`(U9需求) 有没有？ |
-| ② 领料 | `Tbloemomateriallist.ORGMATERIALQTY` | 已领料数量 | **主查**：REQUIREQTY>0 且 ORGMATERIALQTY=0 → 未发料/未同步（报「条码不存在」） |
+| ① 工单材料需求 | `Tbloemobasis`(工单) → `Tbloemomateriallist`(材料清单) | U9C 发料需求 → sMES 材料表 | `REQUIREQTY`(U9需求) 有没有？**主表 0 行 ≠ 工单未同步**（12-09 实测 11–12 月 915 单中 18 单主表 0 行但镜像有行）→ 查 ⑤推送历史 |
+| ② 领料 | `Tbloemomateriallist.ORGMATERIALQTY` | 已领料数量 | **主查**：REQUIREQTY>0 且 ORGMATERIALQTY=0 → 未发料/未同步（报「条码不存在」）**或料号错配**（12-09：MO101261% 460 单中 35 单实发料号不在清单）→ 跑 ⑥ 三态交叉区分 |
 | ③ 扫码上料 | `TBLWIPEQPMATERIALSTATE` | 首站扫码，写已上料 InputQty | 上料差异 (InputQty−Qty)≠0 → 数量/绑定对不上 |
 | ④ 报工进站消耗 | `TBLWIPCONT_MATERIAL` | 进站实际扣料 USEQTY | 消耗 < 需求 → 上料未执行或绑定异常 |
+| ⑤ 清单推送历史（2026-12-09 补） | `TBLOEMOMATERIALLIST_ERP` | U9C 清单/用量/替代料变更 → 追加式推流水 | 判"推了几次/值变没变"**必须按值 GROUP BY**：HEAP 零索引 639 万+ 行，去重后仅约 1.56 万组；COUNT(*) 当版本数必然误判。⚠️ 本表 `STDQTY` 有 4,444/7,766 组合等于主表 **SUBSTITUTESTDQTY** 而非 STDQTY → 算用量只认主表 |
+| ⑥ 匹配卡控三态（2026-12-09 补） | `CUS_ESBIssueV2Event` / `CUS_ESBIssueBarcodeLink` / `TBLOEMOMATERIALSTATE` | 已发料 ≠ 已匹配 ≠ 已上料 | MatchState=待匹配/已匹配/已保留；⛔ 勿用事件表 MATERIALNO vs SUBSTITUTE_MATERIALNO 判料号不一致（全库 3,019 行两列 100% 相同），须与清单侧交叉 |
 
 ### 判据与工具
 - **⚠️ 别用 `TBLOEMOMATERIALINBASIS_ERP` 查发料**（另一链路表，会误导「0 条=没同步」）——发料核对走 `Tbloemomateriallist`（[发料查询-SQL.sql](发料查询-SQL.sql) ①，`-p mono=工单号`）

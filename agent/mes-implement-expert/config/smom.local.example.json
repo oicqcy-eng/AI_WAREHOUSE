@@ -1,0 +1,26 @@
+{
+  "_comment": "复制为 smom.local.json 并填写。本文件为示例，不含真实凭据。",
+  "host": "192.168.200.17",
+  "account": "<平台账号>",
+  "password": "<平台密码>",
+  "primaryEnv": "prod",
+  "envs": {
+    "dev": {
+      "_comment": "低代码开发端（工作台/开发框架），端口 20191",
+      "port": 20191,
+      "prefix": ""
+    },
+    "test": {
+      "_comment": "sMES 测试区应用后端",
+      "port": 80,
+      "prefix": "/sMES_Test_backend",
+      "appGuid": "<从 Module_CMS/API/AppQuery 的 appGuid 取>"
+    },
+    "prod": {
+      "_comment": "sMES 正式区应用后端。谨慎：这是生产环境，本工具只读。",
+      "port": 80,
+      "prefix": "/sMES_Prod_backend",
+      "appGuid": "<从 Module_CMS/API/AppQuery 的 appGuid 取>"
+    }
+  }
+}

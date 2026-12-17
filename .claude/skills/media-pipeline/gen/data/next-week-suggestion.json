@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-17T09:00:52.456Z",
+  "baseMetricsCount": 1,
+  "suggestions": [
+    {
+      "niche": "cleaning",
+      "avgCompletionRate": 0.42,
+      "totalPlays": 12500,
+      "weightPct": 100
+    }
+  ]
+}

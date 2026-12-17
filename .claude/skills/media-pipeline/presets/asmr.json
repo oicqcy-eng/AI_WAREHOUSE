@@ -1,0 +1,15 @@
+{
+  "brief": "ASMR 类短视频：纯自然音/操作音，无人声，主打沉浸式放松体验",
+  "mode": "manual",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "platform": "tiktok",
+  "segments": [
+    { "id": "s1", "start": 0, "duration": 5, "content": { "type": "media", "kicker": "ASMR", "title": "纯粹的切菜声，无人声" }, "media": { "src": "auto:ASMR cutting", "kind": "video" }, "captions": ["切菜声"] },
+    { "id": "s2", "start": 5, "duration": 15, "content": { "type": "media", "kicker": "切菜", "title": "每一下都是治愈的节奏" }, "media": { "src": "auto:ASMR cutting", "kind": "video" }, "captions": ["切菜声持续"] },
+    { "id": "s3", "start": 20, "duration": 10, "content": { "type": "media", "kicker": "烹饪", "title": "油温、翻炒声、入味声" }, "media": { "src": "auto:ASMR cooking", "kind": "video" }, "captions": ["烹饪声"] }
+  ],
+  "audio_mode": "strip",
+  "captions": { "mode": "segment", "lang": "zh" },
+  "footage": "A-001",
+  "fit": "crop"
+}

@@ -1,0 +1,11 @@
+{
+  "brief": "TTS 配音链路验证：segments 带 content.title，应触发 edge-tts → 挂模板配音位 → 出口有可测响度的 AAC 音轨",
+  "mode": "manual",
+  "format": "portrait",
+  "segments": [
+    { "id": "s1", "start": 0, "duration": 5, "content": { "type": "headline", "kicker": "解压技巧", "title": "三个清洁技巧" } },
+    { "id": "s2", "start": 5, "duration": 7, "content": { "type": "steps", "title": "缝隙一擦就净，水渍一刮即干，油污一喷即化" } },
+    { "id": "s3", "start": 12, "duration": 3, "content": { "type": "caption", "title": "关注看更多" } }
+  ],
+  "audio": { "loudness_lufs": -16 }
+}

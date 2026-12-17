@@ -2,7 +2,7 @@
 
 > **定位**：本项目所有方法论、思维模型、处理问题框架的**统一知识库**。
 > **用法**：按关键词搜索，或按模块分类阅读。每次新问题出现时先来这里找，找不到再沉淀新条目。
-> **最后更新**：2026-10-25
+> **最后更新**：2026-12-11
 
 ---
 
@@ -18,6 +18,7 @@
 | **5.1 副业方向对照** | [`../mindset/副业方向对照分析.md`](../mindset/副业方向对照分析.md) | 35+转型方向 × 资产思维对照（2026-10-25） |
 | **5.2 心理学连载沉淀** | [`../mindset/xiaohongshu-workbuddy-心理学连载.md`](../mindset/xiaohongshu-workbuddy-心理学连载.md) | WorkBuddy2026 14 期连载 × 资产思维/复利/四步法/体系>灵感映射（2026-10-26） |
 | **六、项目资产** | `../mes/` | MES 实施方法论（鼎捷服务3.0）、仪表盘开发教训 |
+| **七、AI Agent 上生产** | [`anthropic-fde-agent-production-5x13.md`](./anthropic-fde-agent-production-5x13.md) | Anthropic FDE 5 阶段 13 步方法论：两检查点/可建清单/快照式评测集/影子模式/锁线。**适用边界：Agent 代客户执行业务动作时启用，当前个人复核场景不适用**（2026-12-11） |
 | **使用记录** | [`usage-log.md`](./usage-log.md) | 已验证 / 待验证条目追踪，两周无 ★ 则标记待验证 |
 
 ---
@@ -41,6 +42,8 @@
 | 不知道要不要投入时间做某件事 | `scientific-methods.md` → 复利思维 |
 | 向领导汇报不知道怎么组织语言 | `interpersonal-skills.md` → 汇报 SOP |
 | 想建立自己的方法论体系 | 本手册全部，重点读"蒸馏流程" |
+| 评估某场景该不该建 AI Agent / 怎么推上生产 | `anthropic-fde-agent-production-5x13.md` → 两检查点 + 13 步 |
+| AI 产出怎么建立信任（影子模式/评测集） | `anthropic-fde-agent-production-5x13.md` → Step 07/10 |
 
 ### 按关键词搜索
 

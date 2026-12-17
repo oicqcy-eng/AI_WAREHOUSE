@@ -1,5 +1,7 @@
 # Memory Index
 
+- [o2o-report-card-format](o2o-report-card-format.md) — 总监O2O汇报卡格式方向(未定版)：纯文字单页MD、每项目一段、关键数字标出处、四项目全覆盖、不主动转PPT
+- [report-to-pptx-skill](report-to-pptx-skill.md) — 自建 skill：周报/管控卡 MD/Excel 一键转深色投影 PPTX，34 页实测通过；PS1 用 py 启动器+BOM
 - [weekly-report-data-pack](weekly-report-data-pack.md) — 周报取数先跑 export-range.js 数据包（勿手工探测/整段打印卡点）；字段契约 data/worklog/SCHEMA.md
 - [not-responsible-er-chang](not-responsible-er-chang.md) — 二厂大簧sMES项目非用户职责范围，盘点/资产/优化默认排除该厂区
 - [knowledge-sedimentation-not-logged](knowledge-sedimentation-not-logged.md) — 知识沉淀/认知更新类动作无需默认登记日志或任务（文档/卡片本身即记录）；只有用户明确要求或属实际工作动作才记
@@ -32,6 +34,7 @@
 - [backfill-logs-data-only](backfill-logs-data-only.md) — 补录历史日志默认只更新原始数据层(日志+任务池+dashboard)，不动周报/月报/简报，除非用户明确要求
 - [delivery-project-per-customer](delivery-project-per-customer.md) — 客户交付项目目录：一个客户一个项目目录(delivery/projects/<客户>/)，厂区用input/子目录，跨厂区产出统一output/
 - [input-archive-ask-when-unclear](input-archive-ask-when-unclear.md) — 【铁律】提交的资料必须先判定归属(具体项目/厂区 or 共用项目)才进行下一步；判不了请用户判断，不硬猜不归错
+- [formal-minutes-override-oral-summary](formal-minutes-override-oral-summary.md) — 正式纪要 vs 口述纪要冲突以正式为准：正式独有→补入；口述独有→删除并挂待核实编号；文件名含被删主题一并改名
 - [db-asset-layering-policy](db-asset-layering-policy.md) — 连库资料沉淀策略(2026-08-14定版)：四类分层——结构按需验证/主数据抽口径(08-15例外:设备人员工序全量快照对冲断连)/流水不沉淀/查询知识必沉淀；用到即识别跑通即沉淀
 - [data-validation-methodology](data-validation-methodology.md) — 口径验证四坑清单(2026-08-14报工二轮审计)：证伪式审计/结论带适用条件/GROUP BY聚合防DISTINCT合并漏算/JOIN双侧时间过滤/字段语义实测；完整方法见docs/industry-knowledge/数据口径验证方法.md
 - [user-input-priority](user-input-priority.md) — 用户给建议时禁止直接动手：先分析批判→形成自己的结论→决策权归用户
@@ -41,7 +44,7 @@
 - [ocr-screenshot-read](ocr-screenshot-read.md) — 截图无法Read时用Windows内置OCR(WinRT)+InMemoryRandomAccessStream绕过StorageFile bug识别，SQL截图连库验证后再沉淀
 - [chongqing-shucai-32-scope](chongqing-shucai-32-scope.md) — 【2026-10-30 纠正】重庆数采范围=50台（合同附件一+盖章版共识），"32台"为2026-03未盖章版一期口径已作废
 - [customer-tool-source-disassembly](customer-tool-source-disassembly.md) — 客户侧工具源码/小程序可自由拆解分析并入库（用户确认不涉产权无纠纷），拆解产物沉淀解析规则卡
-- [cp-template-sip-mes-pipeline](cp-template-sip-mes-pipeline.md) — 三厂小簧CP标准作业流(2026-09-08确立)：7份最新CP(陈海林投喂,F-018)为模板基准→转换工具v4.5(F-025)生成SIP+产品流程→导入MES；清洗段Follow母表特性易误判计数需核对
+- [cp-template-sip-mes-pipeline](cp-template-sip-mes-pipeline.md) — 三厂小簧CP标准作业流(2026-09-08确立)：7份最新CP(陈海林投喂,F-018)为模板基准→转换工具(**默认v4.18**,F-071;此工具是鼎捷专为三厂小簧定制,opno_map全为XH_*)生成SIP+产品流程→导入MES；计量/计数**25条**转换规则见F-070/K-033(V2.1,含F-072外径/刚度增强6条,自测26/26;外径转计量写`下限~上限mm`勿填Φ单值)；清洗段Follow母表特性易误判计数需核对(v4.18已缓解未消除)
 - [hwit-generation-workflow](hwit-generation-workflow.md) — HWIT工单表生成：定位=个人重复登记消除器(非项目沉淀)，真读worklog，影响度/紧急性按任务池优先级锚定，优先级G列恒空
 - [worklog-data-model-decisions](worklog-data-model-decisions.md) — worklog数据模型定版(C1-C4，09-12已落地)：字段职责单一化/三条兜底已删/必填集以代码为准/计划完成日期保持不必填
 - [image-ocr-utility](image-ocr-utility.md) — Windows 内置 OCR 工具（.claude/skills/archive-learning/scripts/ocr.ps1），支持 PNG/JPG/GIF/BMP/WebP；Claude Code 对话中可直接粘贴/拖入图片
@@ -51,24 +54,27 @@
 - [capability-vs-sedimentation-gap](capability-vs-sedimentation-gap.md) — 勿把"我方沉淀进度"当成"鼎捷能力缺口"：能力存在≠已沉淀≠厂区已实施，三层必须分开
 - [v7-dashboard-lessons](v7-dashboard-lessons.md) — V7智能驾驶舱开发经验：三屏职责分离/进展事件量化/数据一致性铁律/版本冻结机制/双格式交付默认
 - [freellmapi-upgrade](freellmapi-upgrade.md) — FreeLLMAPI 升级：git tag 发布制+.env/data 受 gitignore 保护+/api/update 只提醒不自动升级+僵尸进程抢端口陷阱
-- [scada-point-table-structure](scada-point-table-structure.md) — 数采点位表CSV三文件结构：basic(点位属性33字段)/link(PLC地址映射)/his(历史采样)，GBK编码，命名规律5LLCX1_TG1，2026-10-10客户投喂已分析
-- [smes-cleanup-tool-config-audit](smes-cleanup-tool-config-audit.md) — SMES_TOOL.exe清库配置审计：4个JSON共1098张表(Oracle)，非SQL Server，配置为审计记录非执行授权
-- [self-developed-tools-inventory](tools-inventory.md) — 自研工具清单：流程卡打印.exe(34.7MB)/工单同步刷新.exe(11MB)/日志查看V0.4.exe(已验证)
+- [scada-point-table-structure](docs/industry-knowledge/数采点位表结构说明.md) — 数采点位表CSV三文件结构：basic(点位属性33字段)/link(PLC地址映射)/his(历史采样)，GBK编码，命名规律5LLCX1_TG1，2026-10-10客户投喂已分析
+- [smes-cleanup-tool-config-audit](docs/industry-knowledge/smes-pre-go-live-cleanup-scope.md) — SMES_TOOL.exe清库配置审计：4个JSON共1098张表(Oracle)，非SQL Server，配置为审计记录非执行授权
+- [self-developed-tools-inventory](agent/_shared/tools-inventory.md) — 自研工具清单：流程卡打印.exe(34.7MB)/工单同步刷新.exe(11MB)/日志查看V0.4.exe(已验证)
 - [node-signature-print-failure-verified](node-signature-print-failure-verified.md) — 节点签核与打印失败因果关系：数据库确认个案(21102-001168 CS11全未签核)，但TBLWIPPRINTLOG无PRODUCTNO字段，无法从数据库证明通用规则；用户决策：保持"个案验证"状态，不升级为通用规则
 - [video-reading-capability](video-reading-capability.md) — 视频识别组合(video-ocr.ps1抽帧OCR+video-analyze.ps1 Whisper转写)；两局限：中文OCR部分识别、Whisper静音幻听；PS5.1的Floor返回Double坑
 - [smes-equipment-checkup-fields](smes-equipment-checkup-fields.md) — sMES点检字段纠错：IsEnabled=是否执行点检(改否停用)≠ISSUESTATE(签核状态)；注意IsEnabled全库均为1，无0样本，结论来自业务逻辑推断
 - [new-product-process-binding-check](new-product-process-binding-check.md) — 新产品从ERP同步后必须检查TBLPRDPRODUCTPROCESS是否绑定作业流程，否则二维码打印/报工会失败；2026-10-11二厂大簧OTS件案例
 - [equipment-checkup-control-modes](equipment-checkup-control-modes.md) — sMES点检控管三种模式（检验/仅警告/不检验）区别：IsEnabled=配置是否存在，CheckControl=是否强制执行；2026-10-12 XY01主键冲突案例
 - [device-inspection-pk-conflict-confirmed](device-inspection-pk-conflict-confirmed.md) — 设备点检主键冲突根因：点检表导入时检查项名称重复导致PRIMARY KEY冲突；含二厂大簧(10-10)和三厂小簧XY01(10-12)两个案例及修复方案
-- [data-validation](data-validation.md) — 数据一致性自动校验 Skill：检查 Worklog/Task Pool/仪表盘数据一致性，避免"数据错位"问题
-- [dashboard-generator](dashboard-generator.md) — 标准化仪表盘生成 Skill：先验证数据源，再替换模板，最后检查一致性，防止"顾头不顾尾"
-- [knowledge-indexer](knowledge-indexer.md) — 知识库索引自动维护 Skill：新增知识文件后自动更新 MEMORY.md 索引，确保知识可检索
-- [lottery-stats-analyzer](lottery-stats-analyzer.md) — 彩票历史数据统计分析 Skill：大乐透/双色球频率统计、遗漏值计算、随机/热号/冷号组合生成，仅供娱乐参考- [progress-tracking-table-format](memory/progress-tracking-table-format.md) — 进度汇报按时间序列轨迹表格式，每次新增一列历史保留
+- [data-validation](.claude/skills/data-validation/SKILL.md) — 数据一致性自动校验 Skill：检查 Worklog/Task Pool/仪表盘数据一致性，避免"数据错位"问题
+- [dashboard-generator](.claude/skills/dashboard-generator/SKILL.md) — 标准化仪表盘生成 Skill：先验证数据源，再替换模板，最后检查一致性，防止"顾头不顾尾"
+- [knowledge-indexer](.claude/skills/knowledge-indexer/SKILL.md) — 知识库索引自动维护 Skill：新增知识文件后自动更新 MEMORY.md 索引，确保知识可检索
+- [lottery-stats-analyzer](lottery-stats-analyzer.md) — 彩票历史数据统计分析 Skill：大乐透/双色球频率统计、遗漏值计算、随机/热号/冷号组合生成，仅供娱乐参考
+- [progress-tracking-table-format](progress-tracking-table-format.md) — 进度汇报按时间序列轨迹表格式，每次新增一列历史保留
+
 - [xiaohuang-mes-go-live](xiaohuang-mes-go-live.md) — 三厂小簧MES于2026-10-08正式切换上线运行
 - [cq-mes-m4-complete](cq-mes-m4-complete.md) — 重庆MES项目M4报告已签字盖章完毕
 - [yichang-shucai-schedule](yichang-shucai-schedule.md) — 一厂大簧数采安装调试10/14-15计划
 - [monthly-performance-eval](monthly-performance-eval.md) — 月度考核表机制：归档位置/填写规则/评分口径/基线分；AI只出草稿；计划内容须含循环运维动作(服务器巡检/稳定性)+体系化规范(SOP制作)
 - [capability-catalog-lookup](capability-catalog-lookup.md) — 用户要任何文档输出（周报/报表/驾驶舱/管控卡/审计等）先查能力总目录匹配编号，勿凭记忆猜格式版本；90 项定版，A-F 区在 output/、G 区在 knowledge/
+- [vendor-update-ledger-g6](vendor-update-ledger-g6.md) — 鼎捷正式区更新登记口径(2026-12-10)：一律追加到活数据台账 knowledge/2026-12_鼎捷正式区更新记录.md(F-077/G6，沿用K-019表头)；共库PDA类按全厂区登记；只记日志不建任务；缺版本号/分级/验证结果不猜、挂待确认
 - [project-control-agent-capability](project-control-agent-capability.md) — Project Control Agent 甲方项目经理能力：L2辅助分析级，Stage 1B 已完成（6处硬编码参数化），跨项目可生成但一厂/重庆 config 数据待补
 - [project-control-stage3-complete](project-control-stage3-complete.md) — PCA Stage 3 完成：逾期任务自动生成 RiskIssue 草稿，C4 8/8 行为测试通过，版本 v1.2.0-rc
 - [u9c-issue-check-ops-knowledge-first](u9c-issue-check-ops-knowledge-first.md) — 排查U9C发料/领料必须先grep ops-knowledge/找同类卡（2026-10-22 教训复盘）
@@ -77,5 +83,21 @@
 - [use-fixed-trace-not-adhoc-probing](use-fixed-trace-not-adhoc-probing.md) — 查工单/链路先跑固定链路脚本(trace-mes.js)或25个SQL模板，禁止逐步探测；探测式多轮试错是"查询很慢"根因（单查询实测<1s）
 - [shucai-decision-analysis-refreshed](shucai-decision-analysis-refreshed.md) — 三厂小簧数采决策分析已按11-02权威口径(30+47+24+4=105/前置未完成71)刷新落盘output/reports/；原"69台"框架作废
 - [verify-field-from-sql-not-guess](verify-field-from-sql-not-guess.md) — 【铁律】字段从SQL的alias读，不凭表名猜；"全库0条/从未生效"类强断言必须双向抽样+换字段复核；源头vs同步必须两端对照
+- [smes-dict-flattens-tables](smes-dict-flattens-tables.md) — smes-621 字典把多张表摊平在同一 ### 标题下，字段"所属表"不可信（PRINTTYPE 实测只在 TBLWIPPRINTLOG）；引用前用 sys.columns 实测
+- [副业方案](副业方案文档.md) — 副业全维度深挖调研报告，DOCX执行方案归档docs/，以B为主并行C周对照执行
+- [副业全球深扒](副业全球深扒.md) — 2026-12 重做版全球副业深扒(docs/副业全球深扒普通人能做的真实途径.md)：14章=7类真实途径+灰产13条链+已核实判例库，独立于旧副业方案
+- [smes-backup-gap-fullmode](smes-backup-gap-fullmode.md) — sMES共库恢复模式已切FULL但备份链421条全无日志备份(L)，且库文件与全备同在E卷；两缺口待DBA整改(2026-11-30实测)
+- [issue-barcode-matching-tables](issue-barcode-matching-tables.md) — 发料条码卡控真值表是 CUS_ESBIssueV2Event/CUS_ESBIssueBarcodeLink；tblWIPBarCode 不含原材料Y开头条码，用它验证必误判；已发料≠已匹配≠已上料
+- [weiwai-u9c-purchase-side-only](weiwai-u9c-purchase-side-only.md) — 华纬委外在 U9C 走采购侧整程委外（委外订单 PO14 / 委外收货 RCV11），工序级委外单据全 0 张；收货不挂工单→MES 委外发货单只能自建（2026-12-02 实测）
+- [yichang-xiaohuang-is-location-not-project](yichang-xiaohuang-is-location-not-project.md) — "一厂小簧"只是物理位置（小簧借用一厂大簧车间），业务归三厂小簧sMES，不另建立项；硬件盘点计入三厂小簧勿重复
+- [prompt-tips-7](prompt-tips-7.md) — 7招AI提示词心法落地指南：目标夸张、先复述再执行、反向采访、不懂就认怂、深不大、加实证、裸跑再存Skill；对应worklog/field-interpretation/data-validation等既有机制
+- [transitional-files-cleanup-20261205](transitional-files-cleanup-20261205.md) — 2026-12-05 过渡性产出一次性清理定版口径：output 只留定版/模板/口径/活数据，旧实例迁 archive/transitional_20261205（附 _MANIFEST）；旧「历史版本保留不删」作废
+- [smom-platform-low-code-asset](smom-platform-low-code-asset.md) — sMES 低代码平台(sMOMDev:20191)资产在 data/smom-platform/；两陷阱：启停取调度 state 非任务 state、执行痕迹在 TBLSYSSCHEDULELOG 非平台界面
+- [esb-monitoring-u9c-sync](esb-monitoring-u9c-sync.md) — ESB监控中心(192.168.200.20:3301)是反查U9C↔sMES同步逻辑的取证入口：定时任务页看同步频率(工单10s/发扣料7s)+事件详情直接暴露U9C侧SQL；同步=入队+定时轮询非即时事件；凭据不入仓
+- [sediment-scope-before-depth](sediment-scope-before-depth.md) — 沉淀外部方法论前先判适用性+只记真新机制(3-5条)，勿按模板惯性出全量卡/挂大概率不跑的待验证项；写卡前先给区块清单(2026-12-11 用户反问后定版)
 
 - [mes-trace-deployment-guide](mes-trace-deployment-guide.md) — MES链路追踪服务（8099端口）完整部署方案：Windows服务名唯一性、config.json结构、U9C空结果处理等关键坑点
+- [memory-sync-before-backup](memory-sync-before-backup.md) — 换机/备份前必跑 node scriptscheck-memory-sync.js --fix --skills 对齐C盘记忆↔仓库.claude/memory（含仅C盘skill拉回仓库），再 -Capture，再 backup-portable；CaptureFree 须先停 FreeLLMAPI
+- [portable-backup-coverage-boundary](portable-backup-coverage-boundary.md) — 便携备份覆盖边界(2026-12-13定版)：inbox不备份/.venv跳过；「未跟踪且未忽略」文件git与zip两边都不收→备份前必须commit+push；脚本已加[3b]自检
+- [skill-ecosystem-video-toolchain-202612](skill-ecosystem-video-toolchain-202612.md) — 2026-12 全球Skill生态+自动视频工具链选型结论：已核实仓库/star、Sora2与Veo3 API已关停(作废口径)、剪映自动导出仅稳≤5.9、skill有效性对照数据(自生成无效/人工策展+16.6分)
+- [副业执行方案-解压类短视频双平台全流程](副业执行方案-解压类短视频双平台全流程.md) — 2026-12制定的副业执行方案：解压类短视频双平台全流程（TikTok + YouTube Shorts），包含30天冷启动计划、工具链配置、版权策略、数据追踪表

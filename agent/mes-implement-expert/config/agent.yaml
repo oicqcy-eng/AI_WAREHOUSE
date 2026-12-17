@@ -28,6 +28,7 @@ retrieval:
 tools_enabled:
   - mes_query              # 查询鼎华SMES业务数据(只读)
   - sql_query              # 只读 SQL 查询
+  - smom_platform_query    # 低代码平台(sMOMDev)只读查询：接口/任务/调度/模型/页面台账
   - report_generate        # 方案/蓝图文档生成
   - excel_export           # 交付物导出
 

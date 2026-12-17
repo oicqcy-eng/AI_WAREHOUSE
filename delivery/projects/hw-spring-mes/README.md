@@ -30,14 +30,19 @@ hw-spring-mes/
 │   ├── san-chang-xiao-huang/  三厂小簧厂区专属资料(知识卡 K-001~007 + 厂区限定SQL)
 │   └── lims_system/           LIMS 项目资料(独立系统: knowledge/提炼卡 + raw/原件区)
 ├── knowledge/                 项目专属知识/决策
-├── output/
-│   ├── reports/               跨厂区汇报(周报 W32/W33、月报、简报) md+docx
-│   ├── san-chang-xiao-huang/  三厂小簧厂区交付物(整体汇报 md+docx)
-│   ├── lims/                  实验室 LIMS 专属产出(IT总监汇报大纲→md+docx)
-│   ├── c_q_mes/               重庆厂区交付物(重庆MES项目汇报 md+docx)
-│   └── dashboard.html         仪表盘(跨厂区)
+├── output/                    只留定版/模板/口径/活数据/资产（2026-12-05 清理后 151 个文件）
+│   ├── reports/               口径真源 + 审计报告 + 通用模板（含 audit-evidence SQL 证据）
+│   ├── products/              可复用成品：管控卡模板 / 避坑指南 / 排查手册（md + pdf）
+│   ├── c_q_mes/               重庆现状 + M5 验收 + SSMS 运行版 SQL 资产
+│   ├── yi_chang_da_huang/     设备二维码清单 + qrcodes/ + SSMS 运行版 SQL
+│   ├── san-chang-xiao-huang/  M5 验收报告框架 v4（模板）
+│   ├── lims/                  LIMS 汇报（MD）
+│   ├── 附件/                  三厂数采设备明细快照（4 份）
+│   ├── dashboard/             集团项目管控 Dashboard
+│   └── 能力总目录.md / 定版登记表.md / 版本演进记录.md   ← 索引三件套
 ├── ops-knowledge/             运维排障知识库(报错截图→排障卡, 2026-08-15 建立)
-└── CHANGELOG.md               交付记录
+├── CHANGELOG.md               交付记录
+└── （历次周报/月报/日报/仪表盘/管控卡旧版 → archive/transitional_20261205/）
 ```
 
 ## 厂区/系统专属资料归属
