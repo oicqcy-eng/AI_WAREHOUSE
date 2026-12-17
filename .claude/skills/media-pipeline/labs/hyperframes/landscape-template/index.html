@@ -14,6 +14,21 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      /* 本地 @font-face（与 portrait-30 同一口径）：
+         只声明 LocalYahei —— 它就是 msyh.ttc 本身；再挂系统字体名会被 lint 判
+         font_family_without_font_face（spike S2 的 "No deterministic font mapping for Microsoft YaHei" 警告）。 */
+      @font-face {
+        font-family: "LocalYahei";
+        src: url("local-fonts/msyh.ttc") format("truetype-collection");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "LocalYahei";
+        src: url("local-fonts/msyhbd.ttc") format("truetype-collection");
+        font-weight: 700;
+        font-display: swap;
+      }
       :root {
         --ground: #0a1420;
         --panel: #122236;
@@ -21,7 +36,7 @@
         --muted: #8fa6ba;
         --signal: #2ed3c7;
         --warn: #f5a623;
-        --font-display: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        --font-display: "LocalYahei", sans-serif;
         --font-mono: Consolas, "Courier New", monospace;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
