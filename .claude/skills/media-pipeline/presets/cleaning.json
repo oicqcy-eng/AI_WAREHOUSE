@@ -1,0 +1,24 @@
+{
+  "brief": "解压清洁类短视频：展示清洁产品/技巧的满足感画面，主打「看一眼就想试」的视觉爽感",
+  "mode": "manual",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "platform": "tiktok",
+  "segments": [
+    { "id": "s1", "start": 0, "duration": 3, "content": { "type": "headline", "title": "这个清洁小技巧，你一定没试过" } },
+    { "id": "s2", "start": 3, "duration": 8, "content": { "type": "media", "kicker": "步骤 1", "title": "先喷再等，污垢自动分解" }, "media": { "src": "auto:cleaning satisfaction", "kind": "video" } },
+    { "id": "s3", "start": 11, "duration": 10, "content": { "type": "media", "kicker": "步骤 2", "title": "一擦即净，无需用力擦拭" }, "media": { "src": "auto:cleaning satisfaction", "kind": "video" } },
+    { "id": "s4", "start": 21, "duration": 9, "content": { "type": "headline", "title": "关注我，解锁更多解压清洁技巧" } }
+  ],
+  "audio_mode": "tts_narrate",
+  "audio": {
+    "tts": [
+      { "segment": "s1", "text": "这个清洁小技巧，你一定没试过" },
+      { "segment": "s2", "text": "先喷再等，污垢自动分解" },
+      { "segment": "s3", "text": "一擦即净，无需用力擦拭" },
+      { "segment": "s4", "text": "关注我，解锁更多解压清洁技巧" }
+    ]
+  },
+  "captions": { "mode": "tts", "lang": "zh" },
+  "footage": "A-001",
+  "fit": "crop"
+}

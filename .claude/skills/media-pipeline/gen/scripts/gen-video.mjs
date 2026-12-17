@@ -23,7 +23,7 @@ let batch = false;
 let rowsFile = '';
 let batchFailFast = false;
 let resumeSweep = false; // --resume-sweep：续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9）
-let resumeSweep = false; // --resume-sweep：续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9）
+let idea = ''; // --idea：一句话主题，Claude 现场写 storyboard.json 再跑
 // 输出形态。auto = 读 storyboard.format（缺省 portrait）；也可直接指定 hyperframes 预设名。
 // 真值表见 validate-storyboard.mjs 的 RESOLUTIONS。
 let resolution = 'auto';
@@ -55,6 +55,9 @@ for (let i = 0; i < args.length; i++) {
   } else if (args[i] === '--resume-sweep') {
     // 续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9：进程被强杀后无残留）
     resumeSweep = true;
+  } else if (args[i] === '--idea') {
+    // 用户一句话 → Claude 现场写 storyboard.json 再跑 manual
+    i++; idea = args[i] || idea;
   } else if (args[i] === '--resume-sweep') {
     // 续跑前先清 tmp/gen/<run>/ 残留行目录（验收 9：进程被强杀后无残留）
     resumeSweep = true;
@@ -110,6 +113,18 @@ async function run() {
     console.log(`ℹ️ mode=llm: 建议在对话里让 Claude 按 schema 生成 storyboard.json，再以 -Mode manual -Storyboard <file> 跑`);
     // 暂不实现真正的 LLM 调用，交给手动路径
     mode = 'manual'; // 降级，下面的 manual 分支会接着跑
+  }
+
+  // ---- B2. idea 模式：一句话主题 → 用户让 Claude 现场按 preset 写 storyboard 再跑 ---
+  if (mode === 'auto' && idea) {
+    console.log('ℹ️ --idea 模式：请在对话里让 Claude 按以下步骤生成 storyboard.json，再以 -Mode manual -Storyboard <file> 跑');
+    console.log('  1) 选定赛道 preset（cleaning / craft / asmr）');
+    console.log('  2) 用该 preset 的 brief/hook/CTA/keywords 骨架，结合你的主题 "' + idea + '" 生成完整 storyboard.json');
+    console.log('  3) 保存为文件，如 idea-storyboard.json');
+    console.log('  4) 运行: node gen/scripts/gen-video.mjs -Mode manual -Theme idea-storyboard.json');
+    console.log('');
+    console.log('可用 preset（在 presets/ 目录）：cleaning（解压清洁）、craft（手工手作）、asmr（沉浸式）');
+    process.exit(0);
   }
 
   // ---- C. manual 模式：读取用户准备好的 storyboard.json ---
