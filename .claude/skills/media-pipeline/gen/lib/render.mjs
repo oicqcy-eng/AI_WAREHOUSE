@@ -15,16 +15,16 @@ import { execSync } from 'node:child_process';
 import { LAB_HF, ensureHyperframesPinned } from './storyboard.mjs';
 import { synthesizeTTS, DEFAULT_LUFS } from './audio.mjs';
 import { planAudioMode, applyAudioMode } from './audio-mode.mjs';
-import { resolveRow, loadPlatforms } from './platform.mjs';
+import { resolveRow, loadPlatforms, pickGrade } from './platform.mjs';
 import { runQC } from './qc.mjs';
 import { resolveFormat, BELOW_SPEC } from '../validate-storyboard.mjs';
 
-/** 形态 → 模板目录。composition 的宽高比写死在 HTML 里，hyperframes --resolution 只缩放不换画幅，
- *  所以形态必须选模板，不能靠渲染参数（实测竖版 composition 传 landscape 直接拒渲染）。 */
-export function pickTemplate(fmt) {
-  if (fmt.orientation === 'landscape') return 'landscape-template';
-  if (fmt.orientation === 'portrait') return 'portrait-template';
-  return null; // square 等形态尚无模板
+/** 形态 + 档位 → 模板目录名（对应 labs/hyperframes/<dir>/，Task 4 建） */
+export function pickTemplate(fmt, grade = 30) {
+  if (fmt.orientation === 'landscape') return `landscape-${grade}`;
+  if (fmt.orientation === 'portrait') return `portrait-${grade}`;
+  if (fmt.orientation === 'square') return `square-${grade}`;
+  return null; // 形态尚无模板
 }
 
 /** 出口 ffprobe 实测的唯一实现已挪到 qc.mjs（Task 9「收编散落逻辑」），这里转发导出，
@@ -72,7 +72,6 @@ export async function renderStoryboard(opts) {
     lintCacheDir = null,
     ledger = null,
     asset = null,
-    outDur = null,
     log = console,
   } = opts;
 
@@ -85,8 +84,34 @@ export async function renderStoryboard(opts) {
     log.warn(`行 ${row}: --resolution ${fmt.resolution} 低于生成层目标规格（设计文档 G1），QC 按实际尺寸验收。`);
   }
 
-  // ── 2) 模板选择
-  const templateDir = pickTemplate(fmt);
+  // 先算档位 grade（需要用到平台 durTarget 和素材时长）
+  const platforms = loadPlatforms();
+  const platRow = resolveRow({ platform: storyboard.platform }, platforms);
+  const targetLufs =
+    (typeof lufsOverride === 'number' && lufsOverride) ||
+    (platRow.ok ? platRow.lufs : null) ||
+    (storyboard.audio && typeof storyboard.audio.loudness_lufs === 'number' ? storyboard.audio.loudness_lufs : DEFAULT_LUFS);
+
+  // 源音可用时的来源（优先级）：调用方显式传 > storyboard 自带的本地视频段。
+  const srcAudio =
+    sourceAudioFile ||
+    (storyboard.segments || [])
+      .map((s) => s.media && typeof s.media.src === 'string' && !s.media.src.startsWith('auto:') ? s.media.src : null)
+      .filter(Boolean)[0] || null;
+
+  // 模式先定（显式 > audio 声明推断 > strip），再决定要不要合成 TTS，最后用 planAudioMode 统一验收。
+  const modeGuess = planAudioMode({ storyboard, lufs: targetLufs, sourceAudioFile: srcAudio, footageAvailable: !!srcAudio });
+  const audioMode = modeGuess.mode;
+
+  // 档位计算：用 pickGrade 得到 outDur 和 grade
+  const assetDur = asset?.dur ?? 0;
+  const durTarget = platRow.ok ? platRow.durTarget : (storyboard.segments || []).reduce((a, s) => a + (s.duration || 0), 0);
+  const gradeInfo = pickGrade(durTarget > 0 ? durTarget : 0, assetDur);
+  const grade = gradeInfo.grade;
+  const outDur = gradeInfo.out_dur;
+
+  // ── 2) 模板选择（带档位）
+  const templateDir = pickTemplate(fmt, grade);
   if (!templateDir) {
     return { ok: false, entry: failEntry(row, `形态 ${fmt.orientation}（${fmt.resolution}）尚无对应模板：现有 portrait-template（9:16）与 landscape-template（16:9）`) };
   }
@@ -116,27 +141,6 @@ export async function renderStoryboard(opts) {
       }
     }
   }
-
-  // ── 4) 音轨策略（Task 7，spec §6.5）：先定模式，再决定要不要合成 TTS。
-  // 目标响度真值源 = platforms.json（ledger Task 0 Ruling：landscape 族 -14 不该被当 -16 判）。
-  const platforms = loadPlatforms();
-  const platRow = resolveRow({ platform: storyboard.platform }, platforms);
-  const targetLufs =
-    (typeof lufsOverride === 'number' && lufsOverride) ||
-    (platRow.ok ? platRow.lufs : null) ||
-    (storyboard.audio && typeof storyboard.audio.loudness_lufs === 'number' ? storyboard.audio.loudness_lufs : DEFAULT_LUFS);
-
-  // 源音可用时的来源（优先级）：调用方显式传 > storyboard 自带的本地视频段。
-  // 纯图形行没有源音，keep_normalized 会在这里被 planAudioMode 挡住（不出「保留原声」的静音片）。
-  const srcAudio =
-    sourceAudioFile ||
-    (storyboard.segments || [])
-      .map((s) => s.media && typeof s.media.src === 'string' && !s.media.src.startsWith('auto:') ? s.media.src : null)
-      .filter(Boolean)[0] || null;
-
-  // 模式先定（显式 > audio 声明推断 > strip），再决定要不要合成 TTS，最后用 planAudioMode 统一验收。
-  const modeGuess = planAudioMode({ storyboard, lufs: targetLufs, sourceAudioFile: srcAudio, footageAvailable: !!srcAudio });
-  const audioMode = modeGuess.mode;
 
   const hfVersion = ensureHyperframesPinned();
   const audioTmp = path.join(outDir, 'audio', `row${String(row).padStart(3, '0')}-vo-tts.mp3`);

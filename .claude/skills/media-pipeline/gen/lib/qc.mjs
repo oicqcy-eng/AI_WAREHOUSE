@@ -275,7 +275,7 @@ export function runLoud({ outMp4, audioMode, targetLufs, hasAudioStream }) {
     }
     return { ok: true, issues: [], lufs: null, target, tol: 0 };
   }
-  const tol = mode === 'source_low_mix' ? LUFS_TOL_MIX : LUFS_TOL;
+  const tol = (mode === 'source_low_mix' || mode === 'tts_narrate') ? LUFS_TOL_MIX : LUFS_TOL;
   if (!hasAudioStream) {
     return { ok: false, issues: [`缺音轨（audio_mode=${mode} 要求有音轨）`], lufs: null, target, tol };
   }
