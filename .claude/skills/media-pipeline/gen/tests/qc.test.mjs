@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { runQC, readDeclaredDims } from '../lib/qc.mjs';
+import { runQC, readDeclaredDims, readDeclaredDuration } from '../lib/qc.mjs';
 import { loadPlatforms } from '../lib/platform.mjs';
 import { loadLedger, validateAsset } from '../lib/ledger.mjs';
 import { normalizeAudio } from '../lib/audio.mjs';
@@ -333,5 +333,47 @@ test('row 无 platform 且画幅与 entry 不符 → 仍 fail（兼容不等于�
   });
   assert.strictEqual(r.status, 'qc_failed');
   assert.match(r.qc_reason, /1920|1080/);
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+// 单条模式（render.mjs）不知道档位时长：outDur 缺省应读模板声明的 data-duration，
+// 否则「时长关」在单条模式下要么永远不查、要么拿错数字查。
+test('outDur 缺省 → 读模板声明 data-duration（15s v0.2 模板 / 30s v0.3 模板）', () => {
+  assert.strictEqual(readDeclaredDuration(path.join(LAB_HF_DIR, 'portrait-template', 'index.html')), 15);
+  assert.strictEqual(readDeclaredDuration(path.join(LAB_HF_DIR, 'portrait-30', 'index.html')), 30);
+  assert.strictEqual(readDeclaredDuration(path.join(LAB_HF_DIR, 'portrait-60', 'index.html')), 60);
+  assert.strictEqual(readDeclaredDuration('/nope/index.html'), null);
+});
+
+test('outDur 未传 → 用声明时长判：15s 模板配 15s 片通过，配 30s 片 fail', () => {
+  const d = tmp();
+  const good = makeMp4(d, { w: 1080, h: 1920, dur: 15, fps: 30, audio: false, name: 'g.mp4' });
+  const bad = makeMp4(d, { w: 1080, h: 1920, dur: 30, fps: 30, audio: false, name: 'b.mp4' });
+  const common = { row: { row: 15 }, platforms: P, templateDir: 'portrait-template', projectDir: path.join(LAB_HF_DIR, 'portrait-template'), lintCacheDir: path.join(d, 'lint-cache'), asset: null, lintRunner: stubLint(true) };
+  const r1 = runQC({ entry: baseEntry(), outMp4: good, ...common });
+  assert.strictEqual(r1.status, 'qc_passed', r1.qc_reason);
+  assert.strictEqual(r1.out_dur, 15, '应把用的档位时长记进 manifest');
+  const r2 = runQC({ entry: baseEntry(), outMp4: bad, ...common });
+  assert.strictEqual(r2.status, 'qc_failed');
+  assert.match(r2.qc_reason, /时长/);
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+// ── 7) render.mjs 已路由到 qc.mjs（Task 9 brief 第二半：把散落的 QC 段换掉）────────────
+// renderStoryboard 产出的 entry 必须带 qc_detail 四关明细，不再只是裸 width/height/qc_reason。
+import { renderStoryboard } from '../lib/render.mjs';
+test('renderStoryboard 走 qc.mjs：strip 纯图形行 → qc_passed 且 qc_detail 四项齐全、out_dur=模板声明', async () => {
+  const d = tmp();
+  const r = await renderStoryboard({
+    storyboard: { format: { width: 1080, height: 1920, fps: 30 } },
+    outDir: d,
+    row: 1,
+    media: 'none',
+  });
+  assert.strictEqual(r.ok, true, r.entry && r.entry.qc_reason);
+  assert.ok(r.entry.qc_detail, '必须走 runQC（有 qc_detail）');
+  assert.ok(r.entry.qc_detail.lint && r.entry.qc_detail.probe && r.entry.qc_detail.loud && r.entry.qc_detail.rights, '四关明细都在');
+  assert.strictEqual(r.entry.audio_mode, 'strip');
+  assert.strictEqual(r.entry.out_dur, 15, '单条模式应落到 portrait-template 的 15s');
   fs.rmSync(d, { recursive: true, force: true });
 });

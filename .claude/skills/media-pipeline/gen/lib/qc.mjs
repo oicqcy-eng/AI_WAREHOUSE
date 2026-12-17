@@ -67,6 +67,23 @@ export function readDeclaredDims(htmlPath) {
   return { width: Number.parseInt(w[1], 10), height: Number.parseInt(h[1], 10) };
 }
 
+/**
+ * 读 composition 声明的根时长 data-duration（秒）。
+ * 单条模式（render.mjs）没有 batch 的档位概念，outDur 只能从这里来 ——
+ * 否则「时长关」在单条模式下要么永远不查、要么拿错数字查。
+ * @returns number | null
+ */
+export function readDeclaredDuration(htmlPath) {
+  if (!htmlPath || !fs.existsSync(htmlPath)) return null;
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const tag = html.match(/<[a-z][^>]*data-composition-id[^>]*>/i);
+  const scope = tag ? tag[0] : html;
+  const d = scope.match(/data-duration="([\d.]+)"/);
+  if (!d) return null;
+  const n = Number.parseFloat(d[1]);
+  return Number.isFinite(n) ? n : null;
+}
+
 /** 从混了进度日志的 stdout 里抠出 JSON 信封（hyperframes 的进度行走 stdout/stderr 两路）。 */
 function extractJson(text) {
   const s = String(text || '');
@@ -190,7 +207,24 @@ function describeEnvelope(env) {
  * probe 关：实测画幅/fps/时长 == 平台表与档位，且 composition 声明尺寸 == 实测。
  * @returns {ok, issues:string[], measured, declared, expected}
  */
-export function runProbe({ outMp4, row, platforms, entry, projectDir, outDur }) {
+/**
+ * 这一行真正渲染的那份 composition 在哪：
+ * 有物化目录用物化目录（Task 5），没有就用模板目录本身（v0.2 单条模式 cwd 就是模板目录）。
+ * probe 读它的声明值、lint 在它里面跑 check —— 两处必须看同一份文件。
+ */
+export function compositionHtml({ projectDir, templateDir }) {
+  if (projectDir) {
+    const p = path.join(projectDir, 'index.html');
+    if (fs.existsSync(p)) return p;
+  }
+  if (templateDir) {
+    const p = path.join(LAB_HF, templateDir, 'index.html');
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+export function runProbe({ outMp4, row, platforms, entry, projectDir, templateDir, outDur }) {
   const issues = [];
   // 只有行里**真的写了** platform 才用平台表；resolveRow 对空 row 会缺省 tiktok（1080×1920），
   // 直接吃它会让 v0.2 的横版单条模式被自己的门禁判死（brief 要求现有 manifest 语义不变）。
@@ -201,23 +235,29 @@ export function runProbe({ outMp4, row, platforms, entry, projectDir, outDur }) 
     : { width: entry.width, height: entry.height, fps: entry.fps_expected, platform: explicit ? row.platform : null };
 
   const m = ffprobeDims(outMp4);
+  const htmlPath = compositionHtml({ projectDir, templateDir });
   if (!m.video) {
-    return { ok: false, issues: ['ffprobe: 无视频流'], measured: m, declared: null, expected };
+    return { ok: false, issues: ['ffprobe: 无视频流'], measured: m, declared: null, expected, out_dur: null };
   }
   if (m.width !== expected.width) issues.push(`width ${m.width} ≠ ${expected.width}（平台 ${expected.platform}）`);
   if (m.height !== expected.height) issues.push(`height ${m.height} ≠ ${expected.height}（平台 ${expected.platform}）`);
   if (isFinite(m.fps) && isFinite(expected.fps) && Math.abs(m.fps - expected.fps) >= 1) {
     issues.push(`fps ${m.fps} 偏差超 1（期望 ${expected.fps}）`);
   }
-  if (typeof outDur === 'number' && outDur > 0 && isFinite(m.duration) && Math.abs(m.duration - outDur) > DUR_TOL_SEC) {
-    issues.push(`时长 ${m.duration.toFixed(2)}s 与档位 ${outDur}s 偏差 ${(m.duration - outDur).toFixed(2)}s`);
+
+  // 档位时长：batch 传 outDur；单条模式没档位概念 → 读 composition 声明的 data-duration。
+  // 不兜底成「不查」：时长关在单条模式下也必须成立，否则 15s 模板出 30s 片没人管。
+  const declaredDur = htmlPath ? readDeclaredDuration(htmlPath) : null;
+  const durTarget = typeof outDur === 'number' && outDur > 0 ? outDur : declaredDur;
+  if (typeof durTarget === 'number' && durTarget > 0 && isFinite(m.duration) && Math.abs(m.duration - durTarget) > DUR_TOL_SEC) {
+    issues.push(`时长 ${m.duration.toFixed(2)}s 与档位 ${durTarget}s 偏差 ${(m.duration - durTarget).toFixed(2)}s`);
   }
 
-  const declared = projectDir ? readDeclaredDims(path.join(projectDir, 'index.html')) : null;
+  const declared = htmlPath ? readDeclaredDims(htmlPath) : null;
   if (declared && (declared.width !== m.width || declared.height !== m.height)) {
     issues.push(`声明 data-width/height=${declared.width}x${declared.height} ≠ 实测 ${m.width}x${m.height}`);
   }
-  return { ok: issues.length === 0, issues, measured: m, declared, expected };
+  return { ok: issues.length === 0, issues, measured: m, declared, expected, out_dur: durTarget ?? null };
 }
 
 /**
@@ -289,7 +329,7 @@ export function runQC({ entry, outMp4, row, platforms, templateDir, projectDir, 
   const plat = explicitPlatform ? resolveRow(row, platforms) : { ok: false };
 
   const lint = runLint({ projectDir, templateDir, lintCacheDir, lintRunner });
-  const probe = runProbe({ outMp4, row, platforms, entry: e, projectDir, outDur });
+  const probe = runProbe({ outMp4, row, platforms, entry: e, projectDir, templateDir, outDur });
   const probeHasAudio = !!(probe.measured && probe.measured.audio);
   const loud = runLoud({ outMp4, audioMode: e.audio_mode || 'strip', targetLufs: e.loudness_target_lufs, hasAudioStream: probeHasAudio });
   const rights = runRights({ row, asset, ledger });
@@ -317,6 +357,8 @@ export function runQC({ entry, outMp4, row, platforms, templateDir, projectDir, 
   }
   e.qc_reason = issues.join('; ');
   e.status = issues.length ? 'qc_failed' : 'qc_passed';
+  // 这一行实际按哪个时长验收：batch 给的档位，或 composition 声明的时长（单条模式）
+  if (probe.out_dur != null) e.out_dur = probe.out_dur;
   if (e.qc_detail.probe.measured.width) {
     e.width = e.qc_detail.probe.measured.width;
     e.height = e.qc_detail.probe.measured.height;
